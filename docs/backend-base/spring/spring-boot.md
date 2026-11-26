@@ -1,6 +1,6 @@
-﻿# Spring Boot
+﻿# Spring Boot 学习文档
 
-## 第1章 First Spring Boot
+## 一、First Spring Boot
 
 Spring Boot倡导`约定优于配置`，将`简化开发`发挥到极致。使用Spring Boot框架可以快速构建Spring应用，再也不需要`大量的繁琐的`的各种配置。Spring Boot框架设计的目标是：程序员关注业务逻辑就行了，环境方面的事儿交给Spring Boot就行。
 
@@ -18,23 +18,23 @@ Spring Boot的开箱即用和约定优于配置：
 + 开箱即用：Spring Boot框架设计得非常便捷，开发者能够在几乎不需要任何复杂的配置的情况下，快速搭建并运行一个功能完备的Spring应用。
 + 约定优于配置：“约定优于配置”（Convention Over Configuration, CoC）是一种软件设计哲学，核心思想是通过提供一组合理的默认行为来减少配置的数量，从而简化开发流程。例如：Spring Boot默认约定了使用某个事务管理器，在事务方面不需要做任何配置，只需要在对应代码的位置上使用`@Transactional`注解即可。
 
-### 第一步：创建一个空的工程，并设置JDK版本21（Spring Boot 3要求JDK最低版本是17）
+### （一）创建一个空的工程，并设置JDK版本21（Spring Boot 3要求JDK最低版本是17）
 ![](./images/image_7.png)
 
 ![](./images/image_8.png)
 
-### 第二步：设置maven
+### （二）设置maven
 ![](./images/image_10.png)
 
-### 第三步：创建一个Maven模块 sb3-01-first-web
+### （三）创建一个Maven模块 sb3-01-first-web
 ![](./images/image_12.png)
 
-### 第四步：打开Spring Boot 3官方文档，按照文档一步一步进行
+### （四）打开Spring Boot 3官方文档，按照文档一步一步进行
 ![](./images/image_13.png)
 
 ![](./images/image_15.png)
 
-### 第五步：要使用Spring Boot 3，需要继承这个开源项目。从官方指导文档中复制以下内容：
+### （五）要使用Spring Boot 3，需要继承这个开源项目。从官方指导文档中复制以下内容：
 ![](./images/image_17.png)
 
 ```xml
@@ -48,7 +48,7 @@ Spring Boot的开箱即用和约定优于配置：
 
 我们开发的每一个项目其实可以看做是 Spring Boot 项目下的子项目。
 
-### 第六步：添加Spring Boot的web starter
+### （六）添加Spring Boot的web starter
 ![](./images/image_19.png)
 
 在parent下立即添加如下配置，让Spring Boot项目具备开发web应用的依赖：
@@ -69,7 +69,7 @@ Spring Boot的开箱即用和约定优于配置：
 
 可以看到spring mvc被引入了，tomcat服务器也被引入了。
 
-### 第七步：编写Spring Boot主入口程序
+### （七）编写Spring Boot主入口程序
 
 ```java
 package com.powernode.springboot3;
@@ -86,7 +86,7 @@ public class MyApplication {
 }
 ```
 
-### 第八步：编写controller
+### （八）编写controller
 
 ```java
 package com.powernode.springboot3.controller;
@@ -108,14 +108,14 @@ public class MyController {
 
 ```
 
-### 第九步：运行main方法就是启动web容器
+### （九）运行main方法就是启动web容器
 ![](./images/image_22.png)
 
-### 第十步：打开浏览器访问
+### （十）打开浏览器访问
 ![](./images/image_24.png)
 
-## 便捷的部署方式
-### 打jar包运行
+### （十一）便捷的部署方式
+#### 打jar包运行
 Spring Boot提供了打包插件，可以将Spring Boot项目打包为**可执行 jar 包**。Web服务器（Tomcat）也会连同一块打入jar包中。只要电脑上安装了Java的运行环境（JDK），就可以启动Spring Boot项目。
 ![](./images/image_25.png)
 根据官方文档指导，使用打包功能需要引入以下的插件：
@@ -157,7 +157,7 @@ server.port=8888
 
 ![](./images/image_34.png)
 
-## SpringBoot的jar包和普通jar包的区别
+### （十二）SpringBoot的jar包和普通jar包的区别
 Spring Boot 打包成的 JAR 文件与传统的 Java 应用程序中的 JAR 文件相比确实有一些显著的区别，主要体现在`依赖管理`和`可执行性`上。
 
 **依赖管理**：
@@ -180,17 +180,17 @@ SpringBoot的可执行jar包目录结构：
 
 ![](./images/image_36.png)
 
-# Spring Boot脚手架
-## 什么是脚手架
-### 建筑工程中的脚手架
+### （十三）Spring Boot脚手架
+#### 什么是脚手架
+##### 建筑工程中的脚手架
 在建筑工程领域，“脚手架”指的是临时性的结构，用于支撑建筑物以及建筑材料，同时为建筑工人提供工作平台。这种脚手架通常是由钢管、扣件、木板和其他配件组成的，可以根据施工需要搭建不同高度和形状的结构。
 
 ![](./images/image_38.png)
 
-### 软件开发中的脚手架
+##### 软件开发中的脚手架
 在软件开发领域，“脚手架”指的是用于快速创建项目基本结构的工具或模板。它帮助开发者初始化项目，设置必要的目录结构、文件模板以及依赖项。 
 
-### Spring Boot脚手架
+##### Spring Boot脚手架
 Spring Boot 脚手架（Scaffold）可以帮助开发者快速搭建一个Spring Boot项目结构，让开发者只专注于业务逻辑的开发，而不是在项目的初始阶段花费大量时间来配置环境或者解决依赖关系。
 
 Spring Boot 脚手架工具存在多种形式，以下是一些常见的 Spring Boot 脚手架工具和方法：
@@ -235,8 +235,8 @@ Visual Studio Code 社区提供了多个插件，如 Spring Boot Extension Pack�
 
 很多开发者也会根据自己的需求定制自己的脚手架工具，比如使用 Bash 脚本、Gradle 或 Maven 插件等。
 
-## 使用官方提供的
-### 使用官方脚手架生成Spring Boot项目
+#### 使用官方提供的
+##### 使用官方脚手架生成Spring Boot项目
 Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 ![](./images/image_40.png)
@@ -249,7 +249,7 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 ![](./images/image_42.png)
 
-### 将项目放到IDEA当中
+##### 将项目放到IDEA当中
 接下来将其导入到IDEA当中：直接将解压后的`sb3-02-use-spring-initializr`拷贝到我们新建的空工程`SpringBoot3`下，如图：
 
 ![](./images/image_44.png)
@@ -262,7 +262,7 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 ![](./images/image_47.png)
 
-### 脚手架生成的pom.xml文件
+##### 脚手架生成的pom.xml文件
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -326,12 +326,12 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 可以看到脚手架生成的`pom.xml`文件的内容和我们手动创建Spring Boot项目的`pom.xml`文件是一样的。
 
-### 脚手架生成的Spring Boot项目的结构
+##### 脚手架生成的Spring Boot项目的结构
 ![](./images/image_50.png)
 
 请仔细阅读上图来学习Spring Boot项目结构。
 
-### 编写controller并测试
+##### 编写controller并测试
 新建controller包，并新建HelloController类，如下图：
 
 ![](./images/image_52.png)
@@ -342,7 +342,7 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 ![](./images/image_53.png)
 
-## 使用阿里提供的
+#### 使用阿里提供的
 阿里巴巴提供的 Spring Boot 项目脚手架服务称为 DragonBoot（也被称为 Alibaba Cloud Spring Boot Initializr）。DragonBoot 基于 Spring Initializr，并在此基础上增加了更多的定制选项，特别是针对阿里巴巴云服务和中间件的支持。脚手架地址：[https://start.aliyun.com/](https://start.aliyun.com/)
 
 当下（2024年）阿里云提供的脚手架使用的版本较低，国内有一些公司在用。如果要求版本较高的，则阿里云脚手架不适用。
@@ -365,7 +365,7 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 ![](./images/image_59.png)
 
-## 使用IDEA工具的脚手架插件
+#### 使用IDEA工具的脚手架插件
  IDEA工具自带了Spring Boot脚手架的插件，使用它会更加的方便，让我们来操作一下：
 
 ![](./images/image_61.png)
@@ -380,10 +380,10 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 ---
 
-## 第2章 Spring Boot核心机制
+## 二、Spring Boot核心机制
 
-# 为何以继承方式引入SpringBoot
-## 提出疑问
+### （一）为何以继承方式引入SpringBoot
+#### 提出疑问
 以前我们在开发项目时，需要什么，引入对应的依赖就行，比如我们需要连接mysql数据，则引入mysql驱动的依赖，如下：
 
 ```xml
@@ -416,7 +416,7 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 **\<font style="color:#DF2A3F;"\>为什么？\</font\>**
 
-## 作为父项目和作为依赖的区别
+#### 作为父项目和作为依赖的区别
 **继承父工程的优势**
 
 + 依赖管理：可以在父工程中定义依赖的版本，子模块可以直接引用而不必指定版本号。
@@ -438,7 +438,7 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 **\<font style="color:#DF2A3F;"\>\</font\>**
 
-## 原理揭晓
+#### 原理揭晓
 通过源码来分析一下：
 
 ![](./images/image_66.png)
@@ -449,7 +449,7 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 通过上图源码可以看到Spring Boot预先对开发中需要用到的依赖进行了版本的统一管理。我们需要和SpringBoot框架共享这个构建配置。因此官方推荐使用继承的方式引入SpringBoot框架。
 
-## 依赖统一管理的好处
+#### 依赖统一管理的好处
 Spring Boot 框架的一个重要特性就是简化了项目依赖管理。它通过提供一个叫做“依赖管理”的功能来帮助开发者更容易地管理和使用第三方库和其他 Spring 组件。具体来说，Spring Boot 提供了一个包含多个 Spring 和其他常用库的依赖版本配置文件（通常是在 `spring-boot-dependencies` 文件中），这使得开发者不需要在自己的项目中显式指定这些依赖的版本号。
 
 这样做有以下几个好处：
@@ -500,14 +500,14 @@ Spring Boot 框架的一个重要特性就是简化了项目依赖管理。它�
 
 ![](./images/image_70.png)
 
-# Starter-启动器
+### （二）Starter-启动器
 在 Spring Boot 中，启动器（Starter）本质上是一个简化依赖管理的概念。
 
 Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们被组织成一个个 Maven的依赖，以方便开发者快速集成特定的功能模块。
 
 如果你想做web开发，只需要引入web启动器。web启动器会自动引入web开发所需要的子依赖。
 
-## 启动器实现原理
+#### 启动器实现原理
 1. **依赖聚合**：  
 每个启动器通常对应一个特定的功能集或者一个完整的应用模块，如 `spring-boot-starter-web` 就包含了构建 Web 应用所需的所有基本依赖项，如 Spring MVC, Tomcat 嵌入式容器等。
 2. **依赖传递**：  
@@ -534,37 +534,37 @@ Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们�
 
 这就是 Spring Boot 启动器的基本实现原理，它简化了依赖管理，让开发者能够更专注于业务逻辑的实现。
 
-## 都有哪些启动器
+#### 都有哪些启动器
 启动器通常包括：
 
 + SpringBoot官方提供的启动器
 + 非官方提供的启动器
 
-### 官方提供的启动器
+##### 官方提供的启动器
 启动器命名特点：spring-boot-starter-*
 
 ![](./images/image_72.png)
 
-### 非官方的启动器
+##### 非官方的启动器
 启动器命名特点：*-spring-boot-starter
 
 ![](./images/image_73.png)
 
-# Spring Boot核心注解
+### （三）Spring Boot核心注解
 创建一个新的模块，来学习Spring Boot核心注解：
 
 ![](./images/image_74.png)
 
 只加入web启动器。
 
-## @SpringBootApplication注解
+#### @SpringBootApplication注解
 Spring Boot的主入口程序被`@SpringBootApplication`注解标注，可见这个注解的重要性，查看它的源码：
 
 ![](./images/image_75.png)
 
 可以看出这个注解属于`组合注解`。拥有`@SpringBootConfiguration`、`@EnableAutoConfiguration`、`@ComponentScan`的功能。
 
-## @SpringBootConfiguration注解
+#### @SpringBootConfiguration注解
 @SpringBootConfiguration注解的源码如下：
 
 ![](./images/image_76.png)
@@ -596,7 +596,7 @@ public class Sb305CoreApplication {
 
 这个`配置类`也可以称为`源`，起源的意思，SpringBoot从这个配置类开始加载项目中所有的bean。
 
-## @EnableAutoConfiguration注解
+#### @EnableAutoConfiguration注解
 该注解表示`启用自动配置`。
 
 Spring Boot 会根据你引入的依赖自动为你配置好一系列的 Bean，无需手动编写复杂的配置代码。
@@ -615,7 +615,7 @@ spring.datasource.password=123456
 + **SqlSessionFactory**: MyBatis的核心工厂SqlSessionFactory会被自动配置。这个工厂负责创建SqlSession实例，后者用来执行映射文件中的SQL语句。
 + **TransactionManager**: DataSourceTransactionManager会被自动配置来管理与数据源相关的事务。
 
-## @ComponentScan注解
+#### @ComponentScan注解
 这个注解的作用是：启动组件扫描功能，代替spring框架xml文件中这个配置：
 
 ```xml
@@ -624,7 +624,7 @@ spring.datasource.password=123456
 
 因此被`@SpringBootApplication`注解标注之后，会启动组件扫描功能，扫描的包是`主入口程序所在包及子包`，因此如果一个bean要纳入IoC容器的管理则必须放到主入口程序所在包及子包下。放到主入口程序所在包之外的话，扫描不到。测试一下：
 
-### 扫描到
+##### 扫描到
 ![](./images/image_78.png)
 
 `HelloController`代码如下：
@@ -643,7 +643,7 @@ public class HelloController {
 
 ![](./images/image_79.png)
 
-### 扫描不到
+##### 扫描不到
 ![](./images/image_80.png)
 
 可以看到`UserController`没有在`sb305core`包下。
@@ -668,14 +668,14 @@ public class UserController {
 
 最终结论：要让bean纳入IoC容器的管理，必须将类放到主入口程序同级目录下，或者子目录下。
 
-# Spring Boot的单元测试
-## 不使用单元测试怎么调用service
-### 创建模块
+### （四）Spring Boot的单元测试
+#### 不使用单元测试怎么调用service
+##### 创建模块
 使用脚手架创建sb3-06-test模块，不添加任何启动器：
 
 ![](./images/image_82.png)
 
-### 编写service
+##### 编写service
 ![](./images/image_83.png)
 
 ```java
@@ -693,7 +693,7 @@ public class UserServiceImpl implements UserService {
 }
 ```
 
-### 直接在入口程序中调用service
+##### 直接在入口程序中调用service
 ```java
 @SpringBootApplication
 public class Sb306TestApplication {
@@ -711,8 +711,8 @@ public class Sb306TestApplication {
 
 这种方式就是手动获取Spring上下文对象`ConfigurableApplicationContext`，然后调用getBean方法从Spring容器中获取service对象，然后调用方法。
 
-## 使用单元测试怎么调用service
-### test-starter引入以及测试类编写
+#### 使用单元测试怎么调用service
+##### test-starter引入以及测试类编写
 使用单元测试应该如何调用service对象上的方法呢？
 
 在使用脚手架创建Spring Boot项目时，为我们生成了单元测试类，如下：
@@ -731,7 +731,7 @@ public class Sb306TestApplication {
 </dependency>
 ```
 
-### @SpringBootTest注解
+##### @SpringBootTest注解
 `@SpringBootTest` 会创建一个完整的 Spring 应用程序上下文（Application Context），这个上下文包含了应用程序的所有组件和服务。以下是 `@SpringBootTest` 做的一些主要工作：
 
 1. **创建 ApplicationContext**：
@@ -745,7 +745,7 @@ public class Sb306TestApplication {
 
 总的来说，`@SpringBootTest` 为你的测试提供了尽可能接近实际运行时环境的条件，这对于验证应用程序的行为非常有用。
 
-### 注入service并调用
+##### 注入service并调用
 ```java
 @SpringBootTest
 class Sb306TestApplicationTests {
@@ -765,11 +765,11 @@ class Sb306TestApplicationTests {
 
 ![](./images/image_87.png)
 
-# 外部化配置
-## 什么是外部化配置
+### （五）外部化配置
+#### 什么是外部化配置
 外部化配置是指：将`配置信息`存储在`应用程序代码`之外的地方。这样`配置信息`可以独立于代码进行管理。这样方便了配置的修改，并且修改后不需要重新编译代码，也不需要重新部署项目。
 
-### 外部化配置的方式
+##### 外部化配置的方式
 SpringBoot支持多种外部化配置方式，包括但不限于：
 
 + properties文件
@@ -778,7 +778,7 @@ SpringBoot支持多种外部化配置方式，包括但不限于：
 + 命令行参数
 + ......
 
-### 外部化配置的优势
+##### 外部化配置的优势
 1. **灵活性**：配置文件可以独立于应用程序部署，这使得可以根据运行环境的不同来调整配置，而无需修改代码。
 2. **易于维护**：配置变更不需要重新构建和部署应用程序，降低了维护成本。
 3. **安全性**：敏感信息如数据库密码、API密钥等可以存储在外部，并且可以限制谁有权限访问这些配置信息。
@@ -787,12 +787,12 @@ SpringBoot支持多种外部化配置方式，包括但不限于：
 
 总之，外部化配置使得配置更加灵活、安全、易于管理和共享，是现代云原生应用中非常推荐的做法
 
-### 外部化配置对比传统配置
+##### 外部化配置对比传统配置
 在传统的SSM三大框架中，如果修改XML的配置后，需要对应用重新打包，重新部署。
 
 使用SpringBoot框架的`外部化配置`后，修改配置后，不需要对应用重新打包，也不需要重新部署，最多重启一下服务即可。
 
-## application.properties
+#### application.properties
 `application.properties`配置文件是SpringBoot框架默认的配置文件。
 
 `application.properties`不是必须的，SpringBoot对于应用程序来说，都提供了一套默认配置（就是我们所说的自动配置）。
@@ -821,7 +821,7 @@ java -jar sb3-01-first-web-1.0-SNAPSHOT.jar --spring.config.location=file:///E:\
 
 注意：以上的`--spring.config.location=file:///E:\a\b\application.properties`就属于命令行参数，它将来会被传递到main方法的(String[] args)参数上。
 
-## 使用@Value注解
+#### 使用@Value注解
 @Value注解可以将`application.properties`/`application.yml`文件中的配置信息注入/绑定到java对象的属性上。
 
 **\<font style="color:#DF2A3F;"\>语法格式：@Value("${key}")\</font\>**
@@ -937,8 +937,8 @@ myapp.password=666666
 
 通过这个测试也验证了我们之前所说：SpringBoot会优先加载**classpath:/config/**目录下的`application.properties`。
 
-## YAML
-### YAML概述
+#### YAML
+##### YAML概述
 SpringBoot采用集中式配置管理，所有的配置都编写到一个配置文件中：`application.properties`
 
 如果配置非常多，层级不够分明，因此SpringBoot为了提高配置文件可读性，也支持YAML格式的配置文件：`application.yml`
@@ -947,7 +947,7 @@ YAML（YAML Ain't Markup Language）是一种人类可读的数据序列化格�
 
 **\<font style="color:#DF2A3F;"\>YAML文件的扩展名可以是\</font\>**`**<font style="color:#DF2A3F;">.yaml</font>**`**\<font style="color:#DF2A3F;"\>或\</font\>**`**<font style="color:#DF2A3F;">.yml</font>**`**\<font style="color:#DF2A3F;"\>。\</font\>**
 
-### 常见的数据存储和交换格式
+##### 常见的数据存储和交换格式
 `properties`、`XML`、`JSON`、`YAML`这几种格式确实是用来存储和交换数据的常见方式，但它们各有特点和适用场景：
 
 **Properties**
@@ -972,7 +972,7 @@ YAML（YAML Ain't Markup Language）是一种人类可读的数据序列化格�
 
 总结来说，这四种格式都可以用来存储和交换数据，但它们的设计初衷和最佳使用场景有所不同。选择哪种格式取决于具体的应用需求、数据复杂度、性能要求等因素。
 
-### YAML的语法规则
+##### YAML的语法规则
 YAML的语法规则如下：
 
 1. 数据结构：YAML支持多种数据类型，包括：
@@ -1011,7 +1011,7 @@ myapp:
 6. 注释：使用`#`进行注释。
 7. 大小写敏感
 
-### YAML的使用小细节
+##### YAML的使用小细节
 第一：普通文本也可以使用单引号或双引号括起来：（当然普通文本也可以不使用单引号和双引号括起来。）
 
 + 单引号括起来：单引号内所有的内容都被当做普通文本，不转义（例如字符串中有\n，则\n被当做普通的字符串）
@@ -1027,7 +1027,7 @@ myapp:
 
 **\<font style="color:#DF2A3F;"\>\</font\>**
 
-### application.yml
+##### application.yml
 Spring Boot框架同时支持`properties`和`yaml`。
 
 **\<font style="color:#DF2A3F;"\>强调：在同一个目录下同时存在\</font\>**`**<font style="color:#DF2A3F;">application.properties</font>**`**\<font style="color:#DF2A3F;"\>和\</font\>**`**<font style="color:#DF2A3F;">application.yml</font>**`**\<font style="color:#DF2A3F;"\>时，SpringBoot优先解析\</font\>**`**<font style="color:#DF2A3F;">application.properties</font>**`**\<font style="color:#DF2A3F;"\>文件。\</font\>**
@@ -1050,10 +1050,10 @@ myapp:
 
 ![](./images/image_94.png)
 
-## 配置文件合并
+#### 配置文件合并
 一个项目中所有的配置全部编写到`application.properties`文件中，会导致配置臃肿，不易维护，有时我们会将配置编写到不同的文件中，例如：`application-mysql.properties`专门配置mysql的信息，`application-redis.properties`专门配置redis的信息，最终将两个配置文件合并到一个配置文件中。
 
-### properties文件
+##### properties文件
 `application-mysql.properties`
 
 ```properties
@@ -1104,7 +1104,7 @@ public class UserServiceMulti {
 
 ![](./images/image_95.png)
 
-### yaml文件
+##### yaml文件
 `application-mysql.yml`
 
 ```yaml
@@ -1138,7 +1138,7 @@ spring:
 
 ![](./images/image_96.png)
 
-## 多环境切换
+#### 多环境切换
 在Spring Boot中，多环境切换是指在一个应用程序中支持多种运行环境配置的能力。这通常用于区分开发（development）、测试（testing）、预生产（staging）和生产（production）等不同阶段的环境。
 
 这种功能使得开发者能够在不同的环境中使用不同的配置，比如数据库连接信息、服务器端口、环境变量等，而不需要更改代码。这对于维护一个可移植且易于管理的应用程序非常重要。
@@ -1182,8 +1182,8 @@ spring.datasource.url=jdbc:mysql://localhost:3306/prod
 
 ****
 
-## 将配置绑定到bean
-### 绑定简单bean
+#### 将配置绑定到bean
+##### 绑定简单bean
 SpringBoot配置文件中的信息除了可以使用`@Value注解`读取之外，也可以将配置信息一次性赋值给Bean对象的属性。
 
 例如有这样的配置：
@@ -1264,7 +1264,7 @@ public class AppBean {
 
 ![](./images/image_98.png)
 
-### @Configuration注解
+##### @Configuration注解
 以上操作中使用了`@Component注解`进行了标注，来纳入IoC容器的管理。也可以使用另外一个注解`@Configuration`，用这个注解将Bean标注为配置类。多数情况下我们会选择使用这个注解，因为该Bean对象的属性对应的就是配置文件中的配置信息，因此这个Bean我们也可以将其看做是一个配置类。
 
 ```java
@@ -1305,7 +1305,7 @@ public class AppBean {
 
 ![](./images/image_101.png)
 
-### 绑定嵌套bean
+##### 绑定嵌套bean
 当一个Bean中嵌套了一个Bean，这种情况下可以将配置信息绑定到该Bean上吗？当然可以。
 
 有这样的一个配置：
@@ -1430,7 +1430,7 @@ public class Address {
 
 ![](./images/image_102.png)
 
-### \<font style="color:#080808;background-color:#ffffff;"\>@EnableConfigurationProperties与@ConfigurationPropertiesScan\</font\>
+##### \<font style="color:#080808;background-color:#ffffff;"\>@EnableConfigurationProperties与@ConfigurationPropertiesScan\</font\>
 将`AppBean`纳入IoC容器的管理，之前我们说了两种方式：第一种是使用`@Component`，第二种是使用`@Configuration`。SpringBoot其实还提供了另外两种方式：
 
 + 第一种：@EnableConfigurationProperties
@@ -1464,7 +1464,7 @@ public class Sb307ExternalConfigApplication {
 
 ![](./images/image_103.png)
 
-### 将配置赋值到Bean的Map/List/Array属性上
+##### 将配置赋值到Bean的Map/List/Array属性上
 代码如下：
 
 ```java
@@ -1609,7 +1609,7 @@ vips:
 
 ![](./images/image_104.png)
 
-### 将配置绑定到第三方对象
+##### 将配置绑定到第三方对象
 将配置文件中的信息绑定到某个Bean对象上，如果这个Bean对象没有源码，是第三方库提供的，怎么办？
 
 此时可以单独编写一个方法，在方法上使用以下两个注解进行标注：
@@ -1689,7 +1689,7 @@ public class ApplicationConfig {
 
 ![](./images/image_105.png)
 
-### 指定数据来源
+##### 指定数据来源
 之前所讲的内容是将Spring Boot框架默认的配置文件`application.properties`或`application.yml`作为数据的来源绑定到Bean上。如果配置信息没有在默认的配置文件中呢？可以使用@PropertySource注解指定配置文件的位置，这个配置文件可以是`.properties`，也可以是`.xml`。这里重点掌握`.properties`即可。
 
 在`resources`目录下新建`a`目录，在`a`目录下新建`b`目录，`b`目录中新建`group-info.properties`文件，进行如下的配置：
@@ -1763,7 +1763,7 @@ public class Group {
 
 ![](./images/image_106.png)
 
-## @ImportResource注解
+#### @ImportResource注解
 创建Bean的三种方式总结：
 
 + 第一种方式：编写applicationContext.xml文件，在该文件中注册Bean，Spring容器启动时实例化配置文件中的Bean对象。
@@ -1849,7 +1849,7 @@ class Sb307ExternalConfigApplicationTests {
 
 因此，项目中如果有类似于Spring的这种xml配置文件，要想纳入IoC容器管理，需要在入口类上使用`@ImportResource("classpath:applicationContext.xml")`注解即可。
 
-## Environment
+#### Environment
 **\<font style="color:#DF2A3F;"\>SpringBoot框架在启动的时候会将系统配置，环境信息全部封装到\</font\>**`**<font style="color:#DF2A3F;">Environment</font>**`**\<font style="color:#DF2A3F;"\>对象中，如果要获取这些环境信息，可以调用\</font\>**`**<font style="color:#DF2A3F;">Environment</font>**`**\<font style="color:#DF2A3F;"\>接口的方法。\</font\>**
 
 在Spring Boot中，`Environment`接口提供了访问应用程序环境信息的方法，比如活动配置文件、系统环境变量、命令行参数等。`Environment`接口由Spring框架提供，Spring Boot应用程序通常会使用Spring提供的实现类`AbstractEnvironment`及其子类来实现具体的环境功能。
@@ -1894,8 +1894,8 @@ public class SomeBean {
 
 通过这种方式，你可以根据环境的不同灵活地配置你的应用程序。`Environment`是一个非常有用的工具，它可以帮助你管理各种类型的配置信息，并根据不同的运行时条件做出相应的调整。
 
-# Spring Boot中如何进行AOP的开发
-## Spring Boot AOP概述
+### （六）Spring Boot中如何进行AOP的开发
+#### Spring Boot AOP概述
 面向切面编程AOP在Spring教程中已经进行了详细讲解，这里不再赘述，如果忘记的同学，可以重新听一下Spring教程中AOP相关的内容。这里仅带着大家在Spring Boot中实现AOP编程。
 
 Spring Boot的AOP编程和Spring框架中AOP编程的唯一区别是：引入依赖的方式不同。其他内容完全一样。Spring Boot中AOP编程需要引入aop启动器：
@@ -1915,10 +1915,10 @@ Spring Boot的AOP编程和Spring框架中AOP编程的唯一区别是：引入依
 + aop依赖：如果只有这一个依赖，也可以实现AOP编程，这种方式表示使用了纯Spring AOP实现aop编程。
 + aspectj依赖：一个独立的可以完成AOP编程的AOP框架，属于第三方的，不属于Spring框架。（我们通常用它，因为它的功能更加强大）
 
-## Spring Boot AOP实现
+#### Spring Boot AOP实现
 实现功能：项目中很多service，要求执行`任何service中的任何方法之前`记录日志。
 
-### 创建Spring Boot项目引入aop启动器
+##### 创建Spring Boot项目引入aop启动器
 项目名：sb3-08-aop
 
 ```xml
@@ -1929,7 +1929,7 @@ Spring Boot的AOP编程和Spring框架中AOP编程的唯一区别是：引入依
 </dependency>
 ```
 
-### 编写service并提供方法
+##### 编写service并提供方法
 ```java
 package com.powernode.aop.service;
 
@@ -1967,7 +1967,7 @@ public class OrderServiceImpl implements OrderService {
 
 ```
 
-### 编写切面
+##### 编写切面
 ```java
 package com.powernode.aop;
 
@@ -2015,7 +2015,7 @@ public class LogAspect {
 
 ```
 
-### 测试
+##### 测试
 ```java
 package com.powernode.aop;
 
@@ -2046,11 +2046,11 @@ class Sb308AopApplicationTests {
 
 ---
 
-## 第3章 SSM整合
+## 三、SSM整合
 
-# 整合持久层框架MyBatis
+### （一）整合持久层框架MyBatis
 
-## 准备数据库表及数据
+#### 准备数据库表及数据
 创建数据库：springboot
 
 ![](./images/image_110.png)
@@ -2069,7 +2069,7 @@ class Sb308AopApplicationTests {
 
 ![](./images/image_115.png)
 
-## 创建SpringBoot项目
+#### 创建SpringBoot项目
 使用脚手架创建Spring Boot项目
 
 ![](./images/image_116.png)
@@ -2100,7 +2100,7 @@ class Sb308AopApplicationTests {
 + **\<font style="color:#DF2A3F;"\>Spring Boot官方提供的启动器的名字规则：spring-boot-starter-xxx\</font\>**
 + **\<font style="color:#DF2A3F;"\>第三方（非Spring Boot官方）提供的启动器的名字规则：xxx-spring-boot-starter\</font\>**
 
-## 编写数据源配置
+#### 编写数据源配置
 前面提到过，Spring Boot配置统一可以编写到application.properties中，配置如下：
 
 ```properties
@@ -2117,7 +2117,7 @@ spring.datasource.password=123456
 
 以上的配置属于连接池的配置，连接池使用的是Spring Boot默认的连接池：HikariCP
 
-## 编写实体类Vip
+#### 编写实体类Vip
 表`t_vip`中的字段分别是：
 
 + id
@@ -2205,7 +2205,7 @@ public class Vip {
 
 以上代码可以使用第三方库Lombok进行改造，后面再说。
 
-## 编写Mapper接口
+#### 编写Mapper接口
 创建`repository`包，在该包下新建`VipMapper`接口，代码如下：
 
 ```java
@@ -2252,7 +2252,7 @@ public interface VipMapper {
 }
 ```
 
-## 编写Mapper接口的XML配置文件
+#### 编写Mapper接口的XML配置文件
 在`resources`目录下新建`mapper`目录，将来的`mapper.xml`配置文件放在这个目录下。
 
 安装`MyBatisX`插件，该插件可以根据我们编写的`VipMapper`接口自动生成mapper的XML配置文件。
@@ -2303,19 +2303,19 @@ public interface VipMapper {
 </mapper>
 ```
 
-## 添加Mapper的扫描
+#### 添加Mapper的扫描
 在Spring Boot的入口程序上添加如下的注解，来完成`VipMapper`接口的扫描：
 
 ![](./images/image_125.png)
 
-## 告诉MyBatis框架MapperXML文件的位置
+#### 告诉MyBatis框架MapperXML文件的位置
 在`application.properties`配置文件中进行如下配置：
 
 ```properties
 mybatis.mapper-locations=classpath:mapper/*.xml
 ```
 
-## 测试整合MyBatis是否成功
+#### 测试整合MyBatis是否成功
 在Spring Boot主入口程序中获取Spring上下文对象`ApplicationContext`，从Spring容器中获取`VipMapper`对象，然后调用相关方法进行测试：
 
 ```java
@@ -2383,7 +2383,7 @@ mapper的xml文件中的sql语句仍然使用`*`的方式：
 
 ![](./images/image_130.png)
 
-## 测试其他方法是否正常
+#### 测试其他方法是否正常
 测试程序如下：
 
 ```java
@@ -2440,7 +2440,7 @@ public class Sb305SpringbootMybatisApplication {
 
 到此为止，我们已经完成了Spring Boot整合MyBatis的操作。
 
-# Lombok库
+### （二）Lombok库
 Lombok 是一个 Java 库，它可以通过注解的方式减少 Java 代码中的样板代码。Lombok 自动为你生成构造函数、getter、setter、equals、hashCode、toString 方法等，从而避免了手动编写这些重复性的代码。这不仅减少了出错的机会，还让代码看起来更加简洁。
 
 **\<font style="color:#DF2A3F;"\>Lombok只是一个编译阶段的库，能够帮我们自动补充代码，在Java程序运行阶段并不起作用。（因此Lombok库并不会影响Java程序的执行效率）\</font\>**
@@ -2558,7 +2558,7 @@ public class com.powernode.lomboktest.model.User {
 
 通过字节码可以看到Lombok库的`@Data`注解可以帮助我们生成`无参构造器`、`setter`、`getter`、`toString`、`hashCode`、`equals`。
 
-## Lombok 的主要注解
+#### Lombok 的主要注解
 **@Data**：
 
 + 等价于 `@ToString`, `@EqualsAndHashCode`, `@Getter`，`@Setter`, `@RequiredArgsConstructor`.
@@ -2589,12 +2589,12 @@ public class com.powernode.lomboktest.model.User {
 
 **\<font style="color:#DF2A3F;background-color:#ffffff;"\>\</font\>**
 
-## 如何使用 Lombok？
+#### 如何使用 Lombok？
 创建一个普通的Maven模块来快速测试一下Lombok库的使用：
 
 ![](./images/image_132.png)
 
-### 添加依赖
+##### 添加依赖
 在 Maven 的 `pom.xml` 文件中添加 Lombok 依赖：
 
 ```xml
@@ -2606,7 +2606,7 @@ public class com.powernode.lomboktest.model.User {
 </dependency>
 ```
 
-### IDEA中安装Lombok插件
+##### IDEA中安装Lombok插件
 高版本的IntelliJ IDEA工具默认都是绑定Lombok插件的，不需要再额外安装：
 
 ![](./images/image_133.png)
@@ -2629,7 +2629,7 @@ public class com.powernode.lomboktest.model.User {
 
 程序会有很好的提示功能。
 
-### 使用 Lombok 注解
+##### 使用 Lombok 注解
 在 Java 类中使用 Lombok 提供的注解。
 
 ```java
@@ -2679,7 +2679,7 @@ public class Test {
 
 **\<font style="color:#DF2A3F;"\>注：Lombok只能帮助我们生成无参数构造方法和全参数构造方法，其他定制参数的构造方法无法生成。\</font\>**
 
-## Lombok的其他常用注解
+#### Lombok的其他常用注解
 @Value
 
 @Builder
@@ -2690,7 +2690,7 @@ public class Test {
 
 ......
 
-### @Value
+##### @Value
 该注解会给所有属性添加`final`，给所有属性提供`getter`方法，自动生成`toString`、`hashCode`、`equals`
 
 **通过这个注解可以创建不可变对象。**
@@ -2736,8 +2736,8 @@ public class CustomerTest {
 
 可以查看一下字节码，你会发现，@Value注解的作用只会生成：全参数构造方法、getter方法、hashCode、equals、toString方法。（没有setter方法。）
 
-### @Builder
-#### GoF23种设计模式之一：建造模式
+##### @Builder
+###### GoF23种设计模式之一：建造模式
 建造模式（Builder Pattern）属于创建型设计模式。GoF23种设计模式之一。
 
 用于解决对象创建时参数过多的问题。它通过将对象的构造过程与其表示分离，使得构造过程可以逐步完成，而不是一次性提供所有参数。建造模式的主要目的是让对象的创建过程更加清晰、灵活和可控。
@@ -2750,7 +2750,7 @@ public class CustomerTest {
 
 这样可以更方便地创建复杂对象，并且使得代码更加易于理解和维护。
 
-#### 建造模式的代码
+###### 建造模式的代码
 建造模式代码如下：
 
 ```java
@@ -2834,7 +2834,7 @@ public class Person {
 
 ![](./images/image_139.png)
 
-#### 使用@Builder注解自动生成建造模式的代码
+###### 使用@Builder注解自动生成建造模式的代码
 该注解可以直接帮助我们生成以上的代码。使用`@Builder`注解改造以上代码。
 
 ```java
@@ -2868,7 +2868,7 @@ public class Person {
 
 ![](./images/image_140.png)
 
-### @Singular
+##### @Singular
 @Singular注解是辅助@Builder注解的。
 
 当被建造的对象的属性是一个集合，这个集合属性使用@Singular注解进行标注的话，可以连续调用集合属性对应的方法完成多个元素的添加。如果没有这个注解，则无法连续调用方法完成多个元素的添加。代码如下：
@@ -2913,7 +2913,7 @@ public class Person {
 
 ![](./images/image_141.png)
 
-### @Slf4j
+##### @Slf4j
 Lombok 支持多种日志框架的注解，可以根据你使用的日志框架选择合适的注解。以下是 Lombok 提供的**\<font style="color:#DF2A3F;"\>部分日志注解\</font\>**及其对应的日志框架：
 
 1. `@Log4j`：
@@ -2926,7 +2926,7 @@ Lombok 支持多种日志框架的注解，可以根据你使用的日志框架�
     - 自动生成一个 `org.apache.logging.log4j.Logger` 对象。
     - 适用于 Apache Log4j 2.x 版本。
 
-#### 使用示例
+###### 使用示例
 假设我们有一个类 `ExampleClass`，并且我们想要使用 SLF4J 作为日志框架，我们可以这样使用 `@Slf4j` 注解：
 
 ```java
@@ -2949,17 +2949,17 @@ public class UserService {
 
 在这个例子中，`log` 是一个静态成员变量，表示一个 `org.slf4j.Logger` 对象。Lombok 自动生成了这个日志对象，并且你可以直接使用它来进行日志记录。
 
-#### 选择合适的注解
+###### 选择合适的注解
 选择哪个注解取决于你使用的日志框架。例如：
 
 + 如果你使用的是 SLF4J，可以选择 `@Slf4j`。
 + 如果你使用的是 Log4j 1.x，可以选择 `@Log4j`。
 + 如果你使用的是 Log4j 2.x，可以选择 `@Log4j2`。
 
-#### 注意事项
+###### 注意事项
 确保在使用这些注解之前，已经在项目中引入了相应的日志框架依赖。例如，如果你使用 SLF4J，你需要在项目中添加 SLF4J 的依赖，以及一个具体的日志实现（如 Logback）。对于其他日志框架，也需要相应地添加依赖。
 
-#### 示例依赖
+###### 示例依赖
 如果你使用 Maven 项目，并且选择了 SLF4J + Logback 的组合，可以添加以下依赖：
 
 ```xml
@@ -2983,26 +2983,26 @@ public class UserService {
 
 ![](./images/image_142.png)
 
-# MyBatis逆向生成
+### （三）MyBatis逆向生成
 MyBatis逆向工程：使用IDEA插件可以根据数据库表的设计逆向生成MyBatis的Mapper接口 与 MapperXML文件。
 
-## 安装插件`free mybatis tools`
+#### 安装插件`free mybatis tools`
 ![](./images/image_143.png)
 
-## 在IDEA中配置数据源
+#### 在IDEA中配置数据源
 ![](./images/image_144.png)
 
-## 创建数据库，创建表，准备数据
+#### 创建数据库，创建表，准备数据
 ![](./images/image_145.png)
 
-## 使用脚手架创建SpringBoot项目
+#### 使用脚手架创建SpringBoot项目
 ![](./images/image_146.png)
 
 添加依赖：mybatis依赖、mysql驱动、Lombok库
 
 ![](./images/image_147.png)
 
-## 生成MyBatis代码放到SpringBoot项目中
+#### 生成MyBatis代码放到SpringBoot项目中
 在表上右键：Mybatis-Generator
 
 ![](./images/image_148.png)
@@ -3017,7 +3017,7 @@ MyBatis逆向工程：使用IDEA插件可以根据数据库表的设计逆向生
 
 **\<font style="color:#DF2A3F;"\>\</font\>**
 
-## 编写mybatis相关配置
+#### 编写mybatis相关配置
 application.properties属性文件的配置：
 
 ```properties
@@ -3031,7 +3031,7 @@ mybatis.mapper-locations=classpath:com/powernode/springboot/repository/*.xml
 mybatis.configuration.map-underscore-to-camel-case=true
 ```
 
-## 编写测试程序
+#### 编写测试程序
 ```java
 package com.powernode.springboot;
 
@@ -3072,12 +3072,12 @@ public class Sb306SpringbootMybatisGeneratorApplication {
 
 到此，Spring Boot整合MyBatis结束！
 
-# 整合SpringMVC（SSM整合）
+### （四）整合SpringMVC（SSM整合）
 SSM整合：Spring + SpringMVC + MyBatis
 
 Spring Boot项目本身就是基于Spring框架实现的。因此SSM整合时，只需要在整合MyBatis框架之后，引入`web启动器`即可完成SSM整合。
 
-## 使用脚手架创建SpringBoot项目
+#### 使用脚手架创建SpringBoot项目
 ![](./images/image_151.png)
 
 添加依赖：web启动器、mybatis启动器、mysql驱动依赖、lombok依赖
@@ -3088,12 +3088,12 @@ Spring Boot项目本身就是基于Spring框架实现的。因此SSM整合时，
 
 ![](./images/image_153.png)
 
-## 使用`free mybatis tool`插件逆向生成MyBatis代码
+#### 使用`free mybatis tool`插件逆向生成MyBatis代码
 将`springboot`数据库中的`t_vip`表逆向生成mybatis代码。这里不再赘述。
 
 ![](./images/image_154.png)
 
-## 整合MyBatis
+#### 整合MyBatis
 1. 编写数据源的配置
 
 ```properties
@@ -3131,7 +3131,7 @@ public class Sb307SsmApplication {
 }
 ```
 
-## 编写service
+#### 编写service
 编写`VipService`接口：
 
 ```java
@@ -3175,7 +3175,7 @@ public class VipServiceImpl implements VipService {
 
 ```
 
-## 编写controller
+#### 编写controller
 编写`VipController`，代码如下：
 
 ```java
@@ -3205,7 +3205,7 @@ public class VipController {
 
 \<font style="color:#DF2A3F;"\>提示：这里使用了RESTFul编程风格，这个内容在SpringMVC课程中已经讲过。忘了的同学可以回头观看一下。\</font\>
 
-## 启动服务器测试
+#### 启动服务器测试
 执行SpringBoot项目主入口的main方法，启动Tomcat服务器：
 
 ![](./images/image_155.png)
@@ -3218,10 +3218,10 @@ public class VipController {
 
 ---
 
-## 第4章 Spring Boot自动配置
+## 四、Spring Boot自动配置
 
-# 自动配置概述
-## SpringBoot的两大核心
+### （一）自动配置概述
+#### SpringBoot的两大核心
 Spring Boot 框架的两大核心特性可以概括为“启动器”（Starter）和“自动配置”（Auto-configuration）。
 
 1. **启动器（Starter）**：  
@@ -3236,7 +3236,7 @@ Spring Boot 提供了一系列的 Starter POMs，它们是一组预定义的依�
 
 这两个特性结合在一起，使得使用 Spring Boot 开发应用程序变得更加简单快速，减少了大量的样板代码和重复配置的工作。**\<font style="color:#DF2A3F;"\>让程序员专注业务逻辑的开发，在环境方面耗费最少的时间\</font\>**。
 
-## 体会自动配置带来的便捷
+#### 体会自动配置带来的便捷
 拿SpringBoot集成MyBatis为例。
 
 以前，在没有SpringBoot框架的时候，我们用Spring集成MyBatis框架，需要进行如下的配置：
@@ -3304,7 +3304,7 @@ spring:
     type: com.zaxxer.hikari.HikariDataSource
 ```
 
-## 引入web启动器都有哪些组件会准备好
+#### 引入web启动器都有哪些组件会准备好
 通过以下代码获取spring ioc容器中的所有注册的bean，一个Bean就是一个组件：
 
 ```java
@@ -3580,7 +3580,7 @@ org.springframework.aop.config.internalAutoProxyCreator
 
 没有使用SpringBoot之前，以上的很多组件都是需要手动配置的。
 
-## 默认的包扫描规则
+#### 默认的包扫描规则
 之前我们已经说过并且测试过：springboot默认情况下只扫描`主入口类`所在包及子包下的类。
 
 这是因为`@SpringBootApplication`注解被`@ComponentScan`标注，代替spring以前的这个配置：`<context:component-scan base-packages="主入口类所在包"/>`
@@ -3597,7 +3597,7 @@ org.springframework.aop.config.internalAutoProxyCreator
 public class TestApplication {}
 ```
 
-## 默认配置
+#### 默认配置
 springboot为功能的实现提供了非常多的默认配置.
 
 例如：tomcat服务器端口号在没有配置的情况下，默认是`8080`
@@ -3637,7 +3637,7 @@ SpringBoot官方文档当中也有指导，告诉你都有哪些`属性类`，�
 
 ![](./images/image_157.png)
 
-## 自动配置是按需加载的
+#### 自动配置是按需加载的
 SpringBoot提供了非常多的自动配置类，有的是`web`相关的自动配置，有的是`mail`相关的自动配置。但是这些自动配置并不是全部生效，它是按需加载的。**\<font style="color:#DF2A3F;"\>导入了哪个启动器，则该启动器对应的自动配置类才会被加载\</font\>**。
 
 这些自动配置类在哪里？
@@ -3648,7 +3648,7 @@ SpringBoot提供了非常多的自动配置类，有的是`web`相关的自动�
 
 ![](./images/image_158.png)
 
-## SpringBoot框架提供的条件注解
+#### SpringBoot框架提供的条件注解
 如何做到按需加载的，依靠SpringBoot框架中的条件注解来实现的。
 
 Spring Boot框架中的@ConditionalOnXxx系列注解属于条件注解（Conditional Annotations），它们用于基于某些条件来决定是否应该创建一个或一组Bean。这些注解通常用在自动配置类上，以确保只有在特定条件满足时才会应用相应的配置。
@@ -3719,10 +3719,10 @@ public class MyConfig {
 
 以上程序自行测试！
 
-# 自动配置实现原理
+### （二）自动配置实现原理
 我们来深入的分析一个问题：为什么导入`web启动器`，web开发相关的自动配置就会生效？
 
-## 在程序没有开始执行之前都导入了哪些依赖
+#### 在程序没有开始执行之前都导入了哪些依赖
 在程序没有开始运行之前，我们先来分析一下，当导入`web启动器`之后，底层都一连串的导入了哪些依赖！
 
 1. 从这里开始：导入了`spring-boot-starter-web`【web启动器】
@@ -3743,7 +3743,7 @@ public class MyConfig {
 
 **\<font style="color:#DF2A3F;"\>提示：哪个自动配置类生效，就代表哪个配置文件生效，那么对应的技术就完成了整合，就可以进行对应技术的开发。\</font\>**
 
-## 从main方法开始执行之后都发生了什么
+#### 从main方法开始执行之后都发生了什么
 以上分析的是在项目结构上已经完成了相关依赖的导入，这些自动配置了导入到了项目当中，那么在运行时哪些自动配置类会被加载？哪些自动配置类会生效呢？我们接下来进行程序运行阶段的分析：
 
 1. 程序从main方法进入执行，主入口类上使用`@SpringBootApplication`进行了标注。
@@ -3806,7 +3806,7 @@ public class MyConfig {
 
 触发事件：触发自动配置导入事件，通知其他组件或监听器关于最终确定的配置类和排除的类。
 
-## 自动配置类都干了啥
+#### 自动配置类都干了啥
 **\<font style="color:#DF2A3F;"\>自动配置类导入了一堆相关的组件（一个组件一个功能），而每个组件获取配置时都是从属性类中获取，而属性类恰好又和配置文件绑定。\</font\>**
 
 以`DispatcherServletAutoConfiguration`自动配置类为例，这个自动配置类主要是配置了SpringMVC中的前端控制器。
@@ -3833,7 +3833,7 @@ public class MyConfig {
 
 因此配置Tomcat服务器需要在`application.properties`文件中使用这样的前缀配置：`server.`
 
-## 总结自动配置原理
+#### 总结自动配置原理
 1. 运行环境准备阶段
     1. 引入web启动器
     2. 最终传递引入了自动配置的jar包
@@ -3847,14 +3847,14 @@ public class MyConfig {
 
 ---
 
-## 第5章 Spring Boot的web开发
+## 五、Spring Boot的web开发
 
-# SpringBoot的web自动配置
+### （一）SpringBoot的web自动配置
 新建项目`sb3-09-web`：添加web启动器，添加Lombok依赖。
 
 ![](./images/image_172.png)
 
-## web自动配置的依赖是如何传递的
+#### web自动配置的依赖是如何传递的
 1. 首先引入了`web启动器`，如下：
 
 ```xml
@@ -3892,7 +3892,7 @@ public class MyConfig {
 
 ![](./images/image_174.png)
 
-## web自动配置的实现原理
+#### web自动配置的实现原理
 1. 从入口程序开始：
 
 ```java
@@ -3933,7 +3933,7 @@ public class Sb309WebApplication {
 
 ![](./images/image_179.png)
 
-## 通过web自动配置类逆推web配置的prefix
+#### 通过web自动配置类逆推web配置的prefix
 在自动配置列表中找到web自动配置相关的类：
 
 ![](./images/image_180.png)
@@ -3995,7 +3995,7 @@ spring.servlet.multipart.
 server.
 ```
 
-## Web自动配置都默认配置了什么
+#### Web自动配置都默认配置了什么
 查看官方文档：
 
 ![](./images/image_188.png)
@@ -4026,10 +4026,10 @@ Spring Boot 为 Spring MVC 提供了自动配置，这在大多数应用程序�
 
 如果您希望保留这些 Spring Boot MVC 定制化设置并进行更多的 MVC 定制化（如拦截器、格式化程序、视图控制器等其他功能），可以添加您自己的类型为 `WebMvcConfigurer` 的 `@Configuration` 类。**\<font style="color:#DF2A3F;"\>但不能使用\</font\>**`**<font style="color:#DF2A3F;">@EnableWebMvc</font>**`**\<font style="color:#DF2A3F;"\>注解\</font\>**。
 
-## \<font style="color:#080808;background-color:#ffffff;"\>WebMvcAutoConfiguration原理\</font\>
+#### \<font style="color:#080808;background-color:#ffffff;"\>WebMvcAutoConfiguration原理\</font\>
 通过源码分析的方式，学习WebMvc的自动配置原理。
 
-### WebMvc自动配置是否生效的条件
+##### WebMvc自动配置是否生效的条件
 ```java
 @AutoConfiguration(after = { DispatcherServletAutoConfiguration.class, TaskExecutionAutoConfiguration.class,
 		ValidationAutoConfiguration.class })
@@ -4063,8 +4063,8 @@ public class WebMvcAutoConfiguration {}
 
 如果这些条件都满足的话，那么这个自动配置类就会被激活，并进行相应的自动配置工作。
 
-### WebMvc自动配置生效后引入了两个Filter Bean
-#### 引入了\<font style="color:#080808;background-color:#ffffff;"\>HiddenHttpMethodFilter Bean\</font\>
+##### WebMvc自动配置生效后引入了两个Filter Bean
+###### 引入了\<font style="color:#080808;background-color:#ffffff;"\>HiddenHttpMethodFilter Bean\</font\>
 ```java
 @Bean
 @ConditionalOnMissingBean(HiddenHttpMethodFilter.class)
@@ -4076,7 +4076,7 @@ public OrderedHiddenHttpMethodFilter hiddenHttpMethodFilter() {
 
 这个过滤器是专门处理Rest请求的。GET POST PUT DELETE请求。
 
-#### 引入了\<font style="color:#080808;background-color:#ffffff;"\>FormContentFilter Bean\</font\>
+###### 引入了\<font style="color:#080808;background-color:#ffffff;"\>FormContentFilter Bean\</font\>
 ```java
 @Bean
 @ConditionalOnMissingBean(FormContentFilter.class)
@@ -4088,7 +4088,7 @@ public OrderedFormContentFilter formContentFilter() {
 
 OrderedFormContentFilter 是 Spring Boot 中用于处理 HTTP 请求的一个过滤器，特别是针对 PUT 和 DELETE 请求。这个过滤器的主要作用是在处理 PUT 和 DELETE 请求时，确保如果请求体中有表单格式的数据，这些数据会被正确解析并可用。
 
-### WebMvc自动配置生效后引入了WebMvcConfigurer接口的实现类
+##### WebMvc自动配置生效后引入了WebMvcConfigurer接口的实现类
 在SpringBoot框架的`WebMvcAutoConfiguration`类中提供了一个内部类：`WebMvcAutoConfigurationAdapter`
 
 ![](./images/image_189.png)
@@ -4101,7 +4101,7 @@ SpringBoot在这个类`WebMvcAutoConfigurationAdapter`中进行了一系列的Sp
 
 **\<font style="color:#DF2A3F;"\>\</font\>**
 
-#### 关于`WebMvcConfigurer`接口
+###### 关于`WebMvcConfigurer`接口
 这个接口不是SpringBoot框架提供的，是Spring MVC提供的，在Spring框架4.3版本中引入的。这个接口的作用主要是**允许开发者通过实现这个接口来定制Spring MVC的行为**。
 
 在这个接口中提供了很多方法，需要改变Spring MVC的哪个行为，则重写对应的方法即可，下面是这个接口中所有的方法，以及每个方法对应的Spring MVC行为的解释：
@@ -4145,7 +4145,7 @@ public interface WebMvcConfigurer {
 }
 ```
 
-#### `WebMvcConfigurer`接口的实现类`WebMvcAutoConfigurationAdapter`
+###### `WebMvcConfigurer`接口的实现类`WebMvcAutoConfigurationAdapter`
 `WebMvcAutoConfigurationAdapter`是Spring Boot框架提供的，实现了Spring MVC中的`WebMvcConfigurer`接口，对Spring MVC的所有行为进行了默认的配置。
 
 如果想要改变这些默认配置，应该怎么办呢？看源码：
@@ -4163,10 +4163,10 @@ public interface WebMvcConfigurer {
 + spring.mvc：\<font style="color:rgb(44, 44, 54);"\>主要用于配置 Spring MVC 的相关行为，例如路径匹配、视图解析、静态资源处理等\</font\>
 + spring.web：通常用于配置一些通用的 Web 层设置，如资源处理、安全性配置等。
 
-## 自动配置中的静态资源处理
+#### 自动配置中的静态资源处理
 web站点中的静态资源指的是：js、css、图片等。
 
-### 静态资源处理源码分析
+##### 静态资源处理源码分析
 关于**SpringBoot对静态资源处理的默认配置**，查看`WebMvcAutoConfigurationAdapter`源码，核心源码如下：
 
 ![](./images/image_193.png)
@@ -4209,7 +4209,7 @@ public void addResourceHandlers(ResourceHandlerRegistry registry) {
 }
 ```
 
-### 关于WebJars静态资源处理
+##### 关于WebJars静态资源处理
 默认规则是：当请求路径是`/webjars/**`，则会去`classpath:/META-INF/resources/webjars/`找。
 
 **WebJars介绍**
@@ -4254,7 +4254,7 @@ public void addResourceHandlers(ResourceHandlerRegistry registry) {
 
 ![](./images/image_198.png)
 
-### 关于普通静态资源处理
+##### 关于普通静态资源处理
 SpringBoot对普通静态资源处理的规则是：
 
 当请求路径是[http://localhost:8080/**](http://localhost:8080/**)，根据控制器方法优先原则，会先去找合适的控制器方法，如果没有合适的控制器方法，静态资源处理才会生效，则自动去类路径下的以下4个位置查找：
@@ -4280,7 +4280,7 @@ SpringBoot对普通静态资源处理的规则是：
 
 ![](./images/image_204.png)
 
-### 关于静态资源缓存处理
+##### 关于静态资源缓存处理
 不管是webjars的静态资源还是普通静态资源，统一都会执行以下这个方法，这个方法最后几行代码就是关于静态资源的缓存处理方式。
 
 ![](./images/image_205.png)
@@ -4317,7 +4317,7 @@ SpringBoot对普通静态资源处理的规则是：
     - 浏览器发送请求时，会将缓存中的资源的最后修改时间和服务器端资源的最后一次修改时间进行比对，如果没有变化，仍然从缓存中获取。
     - 可以通过`spring.web.resources.cache.use-last-modified=false`来进行重新配置。
 
-### 静态资源缓存测试
+##### 静态资源缓存测试
 根据之前源码分析，得知`静态资源缓存`相关的配置应该使用`spring.web.resources.cache`：
 
 ![](./images/image_208.png)
@@ -4362,8 +4362,8 @@ spring.web.resources.add-mappings=true
 
 提示，为什么显示`304`，这是因为这个配置：`spring.web.resources.cache.use-last-modified=true`
 
-### web应用的欢迎页面
-#### 欢迎页测试
+##### web应用的欢迎页面
+###### 欢迎页测试
 先说结论：只要在静态资源路径下提供`index.html`，则被当做欢迎页面。静态资源路径指的是之前的4个路径：
 
 ```plain
@@ -4390,7 +4390,7 @@ spring.web.resources.add-mappings=true
 
 ![](./images/image_220.png)
 
-#### 欢迎页源码分析
+###### 欢迎页源码分析
 在`WebMvcAutoConfiguration`类中有一个内部类`EnableWebMvcConfiguration`，这个类中有这样一段代码：
 
 ![](./images/image_221.png)
@@ -4403,7 +4403,7 @@ spring.web.resources.add-mappings=true
 
 通过以上源码追踪，得出结论：只要请求路径是`/**`的，会依次去`{ "classpath:/META-INF/resources/", "classpath:/resources/", "classpath:/static/", "classpath:/public/" }`这四个位置找`index.html`页面作为欢迎页。
 
-#### 一个小小的疑惑
+###### 一个小小的疑惑
 我们来看一下`WebMvcAutoConfiguration`的生效条件：
 
 ![](./images/image_225.png)
@@ -4429,7 +4429,7 @@ spring.web.resources.add-mappings=true
 + `WebMvcAutoConfigurationAdapter`作用是用来：修改配置的
 + `EnableWebMvcConfiguration`作用是用来：启用配置的
 
-#### favorite icon
+###### favorite icon
 favicon（也称为“收藏夹图标”或“网站图标”）是大多数现代网页浏览器的默认行为之一。当用户访问一个网站时，浏览器通常会尝试从该网站的根目录下载名为 favicon.ico 的文件，并将其用作标签页的图标。
 
 如果网站没有提供 favicon.ico 文件，浏览器可能会显示一个默认图标，或者根本不显示任何图标。为了确保良好的用户体验，网站开发者通常会在网站的根目录下放置一个 favicon.ico 文件。
@@ -4456,7 +4456,7 @@ web站点没有提供`favicon.ico`时：
 
 ![](./images/image_230.png)
 
-# SpringBoot的web手动配置(静态资源处理)
+### （二）SpringBoot的web手动配置(静态资源处理)
 如果你对SpringBoot默认的静态资源处理方式不满意。可以通过两种方式来改变这些默认的配置：
 
 + 第一种：配置文件方式
@@ -4472,7 +4472,7 @@ web站点没有提供`favicon.ico`时：
 + 第二种：编写代码方式
     - SpringMVC框架为我们提供了`WebMvcConfigurer`接口，需要改变默认的行为，可以`编写一个类`实现`WebMvcConfigurer`接口，并`对应重写`接口中的方法即可改变默认的配置行为。
 
-## 配置文件方式
+#### 配置文件方式
 要修改`访问静态资源URL的前缀`，这样配置：
 
 ```properties
@@ -4517,7 +4517,7 @@ spring.web.resources.static-locations=classpath:/static1/,classpath:/static2/
 
 因此，存储在`classpath:/META-INF/resources/`位置的静态资源会被默认加载，不受手动配置的影响。
 
-## 编写代码方式
+#### 编写代码方式
 我们在前面提到过，想要定制Spring MVC的行为，也可以编写类实现Spring MVC框架提供的一个接口`WebMvcConfigurer`，想定制哪个行为就重写哪个方法即可。
 
 编写的类只要纳入IoC容器的管理。因此有以下两种实现方式：
@@ -4525,7 +4525,7 @@ spring.web.resources.static-locations=classpath:/static1/,classpath:/static2/
 + 第一种：编写类实现`WebMvcConfigurer`接口，重写对应的方法。
 + 第二种：以组件的形式存在：编写一个方法，用`@Bean`注解标注。
 
-### 第一种方式
+##### 第一种方式
 编写配置类，对于`web`开发来说，配置类一般起名为：`WebConfig`。配置类一般存放到`config`包下，因此在SpringBoot主入口程序同级目录下新建`config`包，在`config`包下新建`WebConfig`类：
 
 ```java
@@ -4603,7 +4603,7 @@ public class WebConfig implements WebMvcConfigurer {
 
 仍然生效。
 
-### 第二种方式
+##### 第二种方式
 采用`@Bean`注解提供一个`WebMvcConfigurer`组件，代码如下：
 
 ```java
@@ -4643,7 +4643,7 @@ public class WebConfig2 {
 
 如果要弃用默认配置，仍然使用	`@EnableWebMvc`注解进行标注。自行测试！
 
-### 其他配置也这样做即可
+##### 其他配置也这样做即可
 以上对`静态资源处理`进行了手动配置，也可以做其他配置，例如拦截器：
 
 ```java
@@ -4709,7 +4709,7 @@ public class WebConfig2 {
 
 这说明拦截器生效。
 
-### 为什么只要容器中有`WebMvcConfigurer`组件即可呢
+##### 为什么只要容器中有`WebMvcConfigurer`组件即可呢
 源码分析：
 
 `WebMvcAutoConfiguration`部分源码：
@@ -4740,7 +4740,7 @@ public class WebConfig2 {
 
 注意：组合模式是GoF 23种设计模式中的结构型设计模式。
 
-# web请求的路径匹配
+### （三）web请求的路径匹配
 我们在学习SpringMVC的时候，路径匹配规则中学习了`Ant`风格的路径匹配规则。大家可以翻看一下之前的Spring MVC视频。
 
 在`Spring Boot3`中，对web请求的路径匹配提供了两种规则：
@@ -4755,7 +4755,7 @@ SpringBoot3中默认使用的是`PathPatternParser`，不需要任何配置。�
 spring.mvc.pathmatch.matching-strategy=ant_path_matcher
 ```
 
-## AntPathMatcher
+#### AntPathMatcher
 Ant风格的路径匹配规则回顾：
 
 **\<font style="color:#DF2A3F;"\>*\</font\>**	匹配任意长度的任意字符序列（不包括路径分隔符）。示例：/foo/*.html 匹配 /foo/bar.html 和 /foo/baz.html。
@@ -4798,7 +4798,7 @@ public class PathController {
 
 ![](./images/image_253.png)
 
-## PathPatternParser
+#### PathPatternParser
 项目中不做配置，或者按照以下方式配置，都是`PathPatternParser`：
 
 ```properties
@@ -4846,15 +4846,15 @@ public String path(HttpServletRequest request, @PathVariable String path){
 
 ![](./images/image_255.png)
 
-## 路径匹配相关源码
+#### 路径匹配相关源码
 底层选择路径匹配规则的源码是：
 
 ![](./images/image_256.png)
 
-# 内容协商
+### （四）内容协商
 内容协商机制是Spring MVC框架提供的，接下来主要是学习在SpringBoot中是如何支持SpringMVC内容协商机制的。
 
-## 对内容协商的理解
+#### 对内容协商的理解
 内容协商机制是指服务器根据客户端的请求来决定返回资源的最佳表示形式。
 
 白话文描述：客户端要什么格式的数据，咱后端就应该返回什么格式的数据。
@@ -4873,10 +4873,10 @@ public String path(HttpServletRequest request, @PathVariable String path){
 
 因此，在现代的开发中，不同的客户端可能需要后端系统返回不同格式的数据。总之后端应该满足这种多样化的需求。
 
-## 实现内容协商的两种方式
+#### 实现内容协商的两种方式
 通常通过HTTP请求头（如 Accept）或请求参数（如 format）来指定客户端偏好接收的内容类型（如JSON、XML等）。服务器会根据这些信息选择最合适的格式进行响应。
 
-### 通过HTTP请求头（如 Accept）
+##### 通过HTTP请求头（如 Accept）
 SpringBoot框架中，在程序员不做任何配置的情况下，优先考虑的是这种方式。
 
 服务器会根据客户端发送请求时提交的请求头中的"Accept: application/json" 或 "Accept: application/xml" 或 "Accept: text/html"来决定响应什么格式的数据。
@@ -4956,7 +4956,7 @@ public class User {
 + `Accept: application/xml`则返回XML格式的数据
 + `Accept: application/json`则返回JSON格式的数据
 
-### \<font style="color:rgb(44, 44, 54);"\>通过请求参数（如 \</font\>`<font style="color:rgb(44, 44, 54);">format</font>`\<font style="color:rgb(44, 44, 54);"\>）\</font\>
+##### \<font style="color:rgb(44, 44, 54);"\>通过请求参数（如 \</font\>`<font style="color:rgb(44, 44, 54);">format</font>`\<font style="color:rgb(44, 44, 54);"\>）\</font\>
 接下来我们使用请求参数的方式，来测试一下服务器的响应，注意：默认的请求参数名为`format`。
 
 我们仍然使用`curl`命令行工具进行测试：
@@ -4987,8 +4987,8 @@ spring.mvc.contentnegotiation.parameter-name=type
 
 ![](./images/image_260.png)
 
-## HttpMessageConverter接口
-### HttpMessageConverter的理解
+#### HttpMessageConverter接口
+##### HttpMessageConverter的理解
 `HttpMessageConverter`接口，对于这个接口来说，大家应该不陌生，在Spring MVC的课程当中咱们已经详细的学习过了。在这里简单回顾一下。
 
 `HttpMessageConverter`接口被翻译为：`Http消息转换器`。它起到转换`Http消息`的作用。
@@ -4999,7 +4999,7 @@ spring.mvc.contentnegotiation.parameter-name=type
 
 在Spring MVC中提供了很多`HttpMessageConverter`接口的实现类，不同的`Http消息转换器`具有不同的转换效果，有的负责将Java对象转换为JSON格式的字符串，有的负责将Java对象转换成XML格式的字符串。
 
-### 常见的HttpMessageConverter
+##### 常见的HttpMessageConverter
 内置的常见的`HttpMessageConverter`的实现类包括：
 
 + \<font style="color:#DF2A3F;"\>【请求】提交的表单（form）数据转换成Java对象的主要任务是由 FormHttpMessageConverter 消息转换器完成的\</font\>
@@ -5009,7 +5009,7 @@ spring.mvc.contentnegotiation.parameter-name=type
 + 【响应】将 String 直接写入到响应体的任务是由 StringHttpMessageConverter 消息转换器完成。
 + ......
 
-### 请求时通过哪些条件确定使用哪个转换器
+##### 请求时通过哪些条件确定使用哪个转换器
 请求时通常根据以下条件来确定使用哪个消息转换器：
 
 1. 请求的 Content-Type 字段：
@@ -5020,7 +5020,7 @@ Spring MVC 会检查请求的 Content-Type 字段，以确定请求体的数据�
 
 控制器方法中接收请求体的参数类型（例如 @RequestBody）。
 
-### 响应时通过哪些条件确定使用哪个转换器
+##### 响应时通过哪些条件确定使用哪个转换器
 响应时通常根据以下条件来确定使用哪个消息转换器：
 
 1. 请求提交时，请求头上的Accept字段 ：
@@ -5035,7 +5035,7 @@ Spring MVC 会检查客户端请求的 Accept 字段，以确定客户端期望�
 
 例如2：@ResponseBody + 控制器方法的返回值是User，则使用MappingJackson2HttpMessageConverter转换器。（将java对象转换成json格式的字符串写入到响应体）
 
-### 系统默认提供了哪些HttpMessageConverter
+##### 系统默认提供了哪些HttpMessageConverter
 查看源码：
 
 WebMvcAutoConfiguration.EnableWebMvcConfiguration extends DelegatingWebMvcConfiguration extends WebMvcConfigurationSupport
@@ -5086,10 +5086,10 @@ WebMvcAutoConfiguration.EnableWebMvcConfiguration extends DelegatingWebMvcConfig
 
 因此，我们只要引入相关的依赖，让类路径存在某个类，则对应的消息转换器就会被加载。
 
-## 定义自己的HttpMessageConverter
+#### 定义自己的HttpMessageConverter
 可以看到以上6个消息转换器中没有yaml相关的消息转换器，可见，如果要实现yaml格式的内容协商，yaml格式的消息转换器就需要我们自定义了。
 
-### 第一步：引入能够处理yaml格式的依赖
+##### 第一步：引入能够处理yaml格式的依赖
 任何一个能够处理yaml格式数据的库都可以，这里选择使用`jackson`的库，因为它既可以处理json，xml，又可以处理yaml。
 
 ```xml
@@ -5129,7 +5129,7 @@ public class Jackson2YamlTest {
 
 ![](./images/image_264.png)
 
-### 第二步：新增一种媒体类型yaml
+##### 第二步：新增一种媒体类型yaml
 默认支持xml和json两种媒体类型，要支持yaml格式的，需要新增一个yaml媒体类型，在springboot的配置文件中进行如下配置：
 
 ```properties
@@ -5138,7 +5138,7 @@ spring.mvc.contentnegotiation.media-types.yaml=text/yaml
 
 注意，以上`types`后面的`yaml`是媒体类型的名字，名字随意，如果媒体类型起名为`xyz`，那么发送请求时的路径应该是这样的：http://localhost:8080/detail?format=xyz
 
-### 第三步：自定义HttpMessageConverter
+##### 第三步：自定义HttpMessageConverter
 编写类`YamlHttpMessageConverter`继承`AbstractHttpMessageConverter`，代码如下：
 
 ```java
@@ -5188,7 +5188,7 @@ public class YamlHttpMessageConverter extends AbstractHttpMessageConverter<Objec
 }
 ```
 
-### 第四步：配置消息转换器
+##### 第四步：配置消息转换器
 重写`WebMvcConfigurer`接口的`configureMessageConverters`方法：
 
 ```java
@@ -5213,8 +5213,8 @@ public class WebConfig implements WebMvcConfigurer {
 
 ![](./images/image_265.png)
 
-# SpringBoot整合Thymeleaf
-## 传统web应用和前后端分离
+### （五）SpringBoot整合Thymeleaf
+#### 传统web应用和前后端分离
 如果你是做前后端分离的项目，这一章节的内容将用不上。
 
 现代开发大部分应用都会采用前后端分离的方式进行开发，前端是一个独立的系统，后端也是一个独立的系统，后端系统只给前端系统提供数据（JSON数据），不需要后端解析模板页面，前端系统拿到后端提供的数据之后，前端负责填充数据即可。因此这一章节内容作为了解。
@@ -5237,7 +5237,7 @@ public class WebConfig implements WebMvcConfigurer {
 + 性能优化：前后端可以独立优化，提升整体性能。
 + 易于测试：前后端接口明确，便于单元测试和集成测试。
 
-## SpringBoot整合Thymeleaf
+#### SpringBoot整合Thymeleaf
 Java的模板技术有很多，SpringBoot支持以下的模板技术：
 
 1. **Thymeleaf**：
@@ -5321,7 +5321,7 @@ public class HelloController {
 
 ![](./images/image_268.png)
 
-## Thymeleaf的自动配置
+#### Thymeleaf的自动配置
 Thymeleaf的自动配置类：`ThymeleafAutoConfiguration`
 
 ![](./images/image_269.png)
@@ -5336,8 +5336,8 @@ Thymeleaf的自动配置类：`ThymeleafAutoConfiguration`
 
 也就是说，默认情况下，只要放在`classpath:/templates/`目录下的`xxx.html`会被自动当做为thymeleaf的模板文件被thymeleaf模板引擎解析。因此放在`classpath:/templates/`目录下的`html`文件不是静态页面，而是动态的thymeleaf模板页面。
 
-## Thymeleaf核心语法
-### th:text 替换标签体内容
+#### Thymeleaf核心语法
+##### th:text 替换标签体内容
 注意：在根标签\<html\>中引入 xmlns:th="[http://www.thymeleaf.org"](http://www.thymeleaf.org")，在编写`th:`语法时有智能提示。
 
 `th:text`用来替换标签体内容的，例如：
@@ -5365,7 +5365,7 @@ model.addAttribute("htmlCode", "<a href='http://www.bjpowernode.com'>动力节�
 
 ![](./images/image_273.png)
 
-### th:utext 替换标签体内容
+##### th:utext 替换标签体内容
 作用和 `th:text`一样。只不过`th:utext`会将内容当做一段HTML代码解析并替换。将以上测试代码修改为：
 
 ```html
@@ -5377,7 +5377,7 @@ th:utext 语法：替换标签体中的内容
 
 ![](./images/image_274.png)
 
-### th:任意属性名 动态替换该属性的值
+##### th:任意属性名 动态替换该属性的值
 例如：我们向域中存储以下数据
 
 ```java
@@ -5397,7 +5397,7 @@ th:任意属性名 语法：动态替换属性值
 
 ![](./images/image_275.png)
 
-### th:attr 属性合并设置
+##### th:attr 属性合并设置
 + 分开设置：
 
 ```java
@@ -5424,7 +5424,7 @@ model.addAttribute("style", "color:red");
 <a th:attr="href=${hrefValue},style=${style}">动力节点</a>
 ```
 
-### th:指令
+##### th:指令
 指令非常多，具有代表性的例如：`th:if`，该指令用来控制元素`隐藏`和`显示`。
 
 在`static`静态资源目录下存放一张图片：dog1.jpg
@@ -5443,7 +5443,7 @@ model.addAttribute("style", "color:red");
 
 如果`th:if`的值修改为`false`，我们会发现隐藏了。
 
-### @{} 表达式
+##### @{} 表达式
 `${}`表达式语法是专门用来获取`model`中绑定的数据的。
 
 `@{}`表达式语法是专门用来维护URL请求路径的。它可以动态设置项目的根路径。
@@ -5488,7 +5488,7 @@ server.servlet.context-path=/myweb
 
 ![](./images/image_281.png)
 
-### thymeleaf的内置工具
+##### thymeleaf的内置工具
 内置工具很多，可以参考官方文档：[https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#strings](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#strings)
 
 ![](./images/image_282.png)
@@ -5509,7 +5509,7 @@ server.servlet.context-path=/myweb
 
 ![](./images/image_284.png)
 
-### thymeleaf也支持运算符
+##### thymeleaf也支持运算符
 例如`>`运算符，我们实现这样一个功能，如果提供的用户名长度大于6，则显示狗狗图片：
 
 ```html
@@ -5534,7 +5534,7 @@ server.servlet.context-path=/myweb
 
 还有很多其他的运算符，可参考thymeleaf官方文档。
 
-### thymeleaf的字符串拼接
+##### thymeleaf的字符串拼接
 第一种方式：使用加号 `+`
 
 ```html
@@ -5553,7 +5553,7 @@ server.servlet.context-path=/myweb
 
 ![](./images/image_288.png)
 
-### 循环遍历
+##### 循环遍历
 代码示例：
 
 ```html
@@ -5609,7 +5609,7 @@ server.servlet.context-path=/myweb
 + first：是否为第一个元素
 + last：是否为最后一个元素
 
-### 条件判断th:if
+##### 条件判断th:if
 th:if 语法用来决定元素是否显示：true显示。false隐藏。
 
 \<div th:if="true"\>我是一个div元素\</div\>，则显示该div
@@ -5623,7 +5623,7 @@ th:if 语法用来决定元素是否显示：true显示。false隐藏。
 <td th:if="${not #strings.isEmpty(user.desc)}" th:text="${user.desc}"></td>
 ```
 
-### 条件判断th:switch
+##### 条件判断th:switch
 实现一个这样的功能：如果城市编号001则显示北京，002则显示上海，003则显示广州，004则显示深圳，其他值显示未知。
 
 ```html
@@ -5636,7 +5636,7 @@ th:if 语法用来决定元素是否显示：true显示。false隐藏。
 </td>
 ```
 
-### thymeleaf属性优先级
+##### thymeleaf属性优先级
 thymeleaf的属性优先级非常重要，因为它直接决定了模板的解析和执行顺序。
 
 以下是Thymeleaf属性的优先级从高到低的列表，以表格形式展示：
@@ -5676,7 +5676,7 @@ thymeleaf的属性优先级非常重要，因为它直接决定了模板的解�
 3. **后操作**：`th:with`、`th:switch`、`th:case`、`th:remove`、`th:attr` 等用于局部变量定义、条件分支、属性操作等。
 4. **末内容**：`th:text`、`th:utext`、`th:html` 等用于设置元素的内容。
 
-### *{...} 表达式
+##### *{...} 表达式
 `*{...}` 主要用于在上下文中访问对象的属性。这种表达式通常在表单处理和对象绑定场景中使用。
 
 **语法**：`*{property}`：访问当前**\<font style="color:#DF2A3F;"\>上下文\</font\>**对象的某个属性。
@@ -5729,7 +5729,7 @@ thymeleaf的属性优先级非常重要，因为它直接决定了模板的解�
 + `${...}`：标准表达式，用于访问模型中的变量和执行简单的表达式。
 + `*{...}`：属性选择表达式，用于在上下文中访问对象的属性，通常与 `th:object` 一起使用。
 
-### 代码片段共享
+##### 代码片段共享
 片段是Thymeleaf中用于代码复用的基本机制。你可以将共享的部分提取到单独的HTML文件中，然后在其他模板中引用这些片段。
 
 页面中公共的header.html
@@ -5831,7 +5831,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
 ```
 
-## thymeleaf页面修改如何立即生效
+#### thymeleaf页面修改如何立即生效
 第一步：引入springboot提供的`dev tools`
 
 ```xml
@@ -5853,7 +5853,7 @@ spring.devtools.restart.enabled=false
 
 以上三步配合即可。
 
-# 异常处理
+### （六）异常处理
 在controller层如果程序出现了异常，并且这个异常未被捕获，springboot提供的异常处理机制将生效。
 
 Spring Boot 提供异常处理机制主要是为了提高应用的健壮性和用户体验。它的好处包括：
@@ -5863,7 +5863,7 @@ Spring Boot 提供异常处理机制主要是为了提高应用的健壮性和�
 3. **简化代码**：开发者不需要在每个可能抛出异常的方法中重复编写异常处理逻辑，减少冗余代码，使业务代码更加清晰简洁。
 4. **增强安全性**：通过控制异常信息的输出，防止敏感信息泄露，增加系统的安全性。
 
-## 自适应的错误处理机制
+#### 自适应的错误处理机制
 springboot会根据请求头的Accept字段来决定错误的响应格式。
 
 这种机制的好处就是：客户端设备自适应，提高用户的体验。
@@ -5872,10 +5872,10 @@ springboot会根据请求头的Accept字段来决定错误的响应格式。
 
 ![](./images/image_290.png)
 
-## SpringMVC的错误处理方案
+#### SpringMVC的错误处理方案
 **\<font style="color:#DF2A3F;"\>重点：如果程序员使用了SpringMVC的错误处理方案，SpringBoot的错误处理方案不生效。\</font\>**
 
-### 局部控制 @ExceptionHandler
+##### 局部控制 @ExceptionHandler
 在控制器当中编写一个方法，方法使用@ExceptionHandler注解进行标注，凡是**这个控制器**当中出现了**对应的异常**，则走这个方法来进行异常的处理。局部生效。
 
 ```java
@@ -5929,7 +5929,7 @@ public class OtherController {
 
 通过测试，确实局部生效。
 
-### 全局控制 @ControllerAdvice + @ExceptionHandler
+##### 全局控制 @ControllerAdvice + @ExceptionHandler
 也可以把以上局部生效的方法单独放到一个类当中，这个类使用@ControllerAdvice注解标注，凡是**任何控制器**当中出现了**对应的异常**，则走这个方法来进行异常的处理。全局生效。
 
 将之前的局部处理方案的代码注释掉。使用全局处理方式，编写以下类：
@@ -5955,7 +5955,7 @@ public class GlobalExceptionHandler {
 
 通过测试，确实全局生效。
 
-## SpringBoot的错误处理方案
+#### SpringBoot的错误处理方案
 **\<font style="color:#DF2A3F;"\>重点：如果SpringMVC没有对应的处理方案，会开启SpringBoot默认的错误处理方案。\</font\>**
 
 SpringBoot默认的错误处理方案如下：
@@ -5967,7 +5967,7 @@ SpringBoot默认的错误处理方案如下：
 + 第三步（通用错误页面）：去找`classpath:/templates/error.html`如果找不到则进入下一步。
 + 第四步（默认错误处理）：如果上述所有步骤都未能找到合适的错误页面，Spring Boot 会使用内置的默认错误处理机制，即 `/error` 端点。
 
-## 如何在错误页获取错误信息
+#### 如何在错误页获取错误信息
 Spring Boot 默认会在模型Model中放置以下信息：
 
 + timestamp: 错误发生的时间戳
@@ -5987,12 +5987,12 @@ server.error.include-exception=true
 server.error.include-message=always
 ```
 
-## 前后端分离项目的错误处理方案
+#### 前后端分离项目的错误处理方案
 统一使用SpringMVC的错误处理方案，定义全局的异常处理机制：@ControllerAdvice + @ExceptionHandler
 
 返回json格式的错误信息，其它的就不需要管了，因为前端接收到错误信息怎么处理是他自己的事儿。
 
-## 服务器端负责页面渲染的项目错误处理方案
+#### 服务器端负责页面渲染的项目错误处理方案
 建议使用SpringBoot的错误处理方案：
 
 1. 如果发生的异常是HTTP错误状态码：
@@ -6002,11 +6002,11 @@ server.error.include-message=always
     1. 在程序中处理具体的业务异常，自己通过程序来决定跳转到哪个错误页面。
 3. 建议提供`classpath:/templates/error.html`来处理通用错误。
 
-# 国际化（了解）
+### （七）国际化（了解）
 在Spring Boot中实现国际化（i18n）是一个常见的需求，它允许应用程序根据用户的语言和地区偏好显示不同的文本。
 
-## 实现国际化
-### 第一步：创建资源文件
+#### 实现国际化
+##### 第一步：创建资源文件
 创建包含不同语言版本的消息文件。这些文件通常放在`src/main/resources`目录下，并且以`.properties`为扩展名。例如：
 
 + `messages.properties` (默认语言，如英语)
@@ -6033,7 +6033,7 @@ welcome.message=欢迎来到我们的应用！
 welcome.message=Bienvenue dans notre application !
 ```
 
-### 第二步：在模板文件中取出消息
+##### 第二步：在模板文件中取出消息
 语法格式为：#{welcome.message}
 
 ```html
@@ -6059,7 +6059,7 @@ welcome.message=Bienvenue dans notre application !
 
 ![](./images/image_293.png)
 
-## 国际化实现原理
+#### 国际化实现原理
 做国际化的自动配置类是：`MessageSourceAutoConfiguration`
 
 ![](./images/image_294.png)
@@ -6078,7 +6078,7 @@ spring.messages.encoding=UTF-8
 
 注意：标准标识符：en_US 和 zh_CN 这样的标识符是固定的，不能更改。可以设置的是basename。
 
-## 在程序当中如何获取国际化信息
+#### 在程序当中如何获取国际化信息
 在国际化自动配置类中可以看到这样一个Bean：MessageSource，它是专门用来处理国际化的。我们可以将它注入到我们的程序中，然后调用相关方法在程序中获取国际化信息。
 
 ```java
@@ -6098,8 +6098,8 @@ public class MyController {
 }
 ```
 
-# 定制web容器
-## web服务器切换为jetty
+### （八）定制web容器
+#### web服务器切换为jetty
 springboot默认嵌入的web服务器是Tomcat，如何切换到jetty服务器？
 
 实现方式：排除Tomcat，添加Jetty依赖
@@ -6126,7 +6126,7 @@ springboot默认嵌入的web服务器是Tomcat，如何切换到jetty服务器�
 
 ```
 
-## web服务器切换原理
+#### web服务器切换原理
 从哪里可以看出springboot是直接将tomcat服务器嵌入到应用中的呢？看这个类：`ServletWebServerFactoryAutoConfiguration`
 
 ![](./images/image_295.png)
@@ -6137,7 +6137,7 @@ springboot默认嵌入的web服务器是Tomcat，如何切换到jetty服务器�
 
 生效条件是，看类路径当中是否有对应服务器相关的类，如果有则生效。`spring-boot-web-starter`这个web启动器引入的时候，大家都知道，它间接引入的是tomcat服务器的jar包。因此默认Tomcat服务器被嵌入。如果想要切换web服务器，将tomcat相关jar包排除掉，引入jetty的jar包之后，jetty服务器就会生效，这就是切换web服务器的原理。
 
-## web服务器优化
+#### web服务器优化
 通过以下源码得知，web服务器的相关配置和`ServerProperties`有关系：
 
 ![](./images/image_297.png)
@@ -6201,16 +6201,16 @@ server.tomcat.basedir=.
 
 ---
 
-## 第6章 SpringBoot实用技术整合
+## 六、SpringBoot实用技术整合
 
-# logo设置
-## 关闭logo图标
-### 配置方式
+### （一）logo设置
+#### 关闭logo图标
+##### 配置方式
 ```properties
 spring.main.banner-mode=off
 ```
 
-### 代码方式
+##### 代码方式
 第一种代码：
 
 ```java
@@ -6233,7 +6233,7 @@ new SpringApplicationBuilder()
                 .run(args);
 ```
 
-## 修改logo图标
+#### 修改logo图标
 在`src/main/resources`目录下存放一个`banner.txt`文件。文件名固定。
 
 利用一些网站生成图标：
@@ -6246,10 +6246,10 @@ new SpringApplicationBuilder()
 
 获取图标粘贴到`banner.txt`文件中运行程序即可。
 
-# PageHelper整合
+### （二）PageHelper整合
 官网地址：[https://pagehelper.github.io/](https://pagehelper.github.io/)
 
-## 引入依赖
+#### 引入依赖
 ```xml
 <dependency>
     <groupId>com.github.pagehelper</groupId>
@@ -6258,7 +6258,7 @@ new SpringApplicationBuilder()
 </dependency>
 ```
 
-## 编写代码
+#### 编写代码
 ```java
 @RestController
 public class VipController {
@@ -6278,10 +6278,10 @@ public class VipController {
 }
 ```
 
-# web层响应结果封装
+### （三）web层响应结果封装
 对于前后端分离的系统来说，为了降低沟通成本，我们有必要给前端系统开发人员返回统一格式的JSON数据。多数开发团队一般都会封装一个`R`对象来解决统一响应格式的问题。
 
-## 封装R对象
+#### 封装R对象
 ```java
 @NoArgsConstructor
 @AllArgsConstructor
@@ -6346,7 +6346,7 @@ public class R<T> {
 
 ```
 
-## 改进R对象
+#### 改进R对象
 以上`R`对象存在的问题是，难以维护，项目中可能会出现很多这样的代码：R.FAIL(400, "修改失败")。
 
 引入枚举类型进行改进：
@@ -6424,7 +6424,7 @@ public class R<T> {
 
 ```
 
-# 事务管理
+### （四）事务管理
 SpringBoot中的事务管理仍然使用的Spring框架中的事务管理机制，在代码实现上更为简单了。不需要手动配置事务管理器，SpringBoot自动配置完成了。我们只需要使用`@Transactional`注解标注需要控制事务的方法即可。另外事务的特性等仍然延用Spring框架。大家可以在老杜发布的Spring视频教程中详细学习事务管理机制。以下代码是在SpringBoot框架中进行的事务控制：
 
 ```java
@@ -6458,7 +6458,7 @@ public class AccountServiceImpl implements AccountService {
 
 我们只需要在需要控制事务的方法上，或者类上，使用`@Transactional`注解进行标注即可。然后事务的特性和之前Spring中是完全相同的。最重要的是其他的配置我们一律是不需要的。
 
-# SpringBoot打war包
+### （五）SpringBoot打war包
 第一步：将打包方式设置为war
 
 ```xml
@@ -6514,4 +6514,4 @@ public class Springboot324TransactionApplication extends SpringBootServletInitia
 第五步：执行package命令打war包
 
 第六步：配置tomcat环境，将war包放入到webapps目录下，启动tomcat服务器，并访问。
-
+

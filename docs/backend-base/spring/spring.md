@@ -1,4 +1,5 @@
-# Spring
+# Spring 学习文档
+## 一、Spring的引入
 阅读以下代码：
 ```java
 package com.powernode.oa.controller;
@@ -98,12 +99,12 @@ public class UserServiceImpl implements UserService {
 }
 
 ```
-## 1.1 OCP开闭原则
+### （一）OCP开闭原则
 这样一来就违背了开闭原则OCP。开闭原则是这样说的：在软件开发过程中应当对扩展开放，对修改关闭。也就是说，如果在进行功能扩展的时候，添加额外的类是没问题的，但因为功能扩展而修改之前运行正常的程序，这是忌讳的，不被允许的。因为一旦修改之前运行正常的程序，就会导致项目整体要进行全方位的重新测试。这是相当麻烦的过程。导致以上问题的主要原因是：代码和代码之间的耦合度太高。如下图所示：
 ![image.png](./images/1663658802926-4c783887-3bd3-4a35-b32a-b2cd57d0061c.png)
 可以很明显的看出，**上层**是依赖**下层**的。UserController依赖UserServiceImpl，而UserServiceImpl依赖UserDaoImplForMySQL，这样就会导致**下面只要改动**，**上面必然会受牵连（跟着也会改）**，所谓牵一发而动全身。这样也就同时违背了另一个开发原则：依赖倒置原则。
 
-## 1.2 依赖倒置原则DIP
+### （二）依赖倒置原则DIP
 依赖倒置原则(Dependence Inversion Principle)，简称DIP，主要倡导面向抽象编程，面向接口编程，不要面向具体编程，让**上层**不再依赖**下层**，下面改动了，上面的代码不会受到牵连。这样可以大大降低程序的耦合度，耦合度低了，扩展力就强了，同时代码复用性也会增强。（**软件七大开发原则都是在为解耦合服务**）
 你可能会说，上面的代码已经面向接口编程了呀：
 ![image.png](./images/1663663167652-73de3acd-61de-4f32-8a78-6c7698e910d3.png)
@@ -121,7 +122,7 @@ public class UserServiceImpl implements UserService {
 Spring可以new出来UserDaoImplForMySQL对象，也可以new出来UserDaoImplForOracle对象，并且还可以让new出来的dao对象和service对象产生关系（产生关系其实本质上就是给属性赋值）。
 很显然，这种方式是将对象的创建权/管理权交出去了，不再使用硬编码的方式了。同时也把对象关系的管理权交出去了，也不再使用硬编码的方式了。像这种把对象的创建权交出去，把对象关系的管理权交出去，被称为控制反转。
 
-## 1.3 控制反转IoC
+### （三）控制反转IoC
 控制反转（Inversion of Control，缩写为IoC），是面向对象编程中的一种设计思想，可以用来降低代码之间的耦合度，符合依赖倒置原则。
 控制反转的核心是：**将对象的创建权交出去，将对象和对象之间关系的管理权交出去，由第三方容器来负责创建与维护**。
 控制反转常见的实现方式：依赖注入（Dependency Injection，简称DI）
@@ -132,8 +133,8 @@ Spring可以new出来UserDaoImplForMySQL对象，也可以new出来UserDaoImplFo
 
 而Spring框架就是一个实现了IoC思想的框架。
 IoC可以认为是一种**全新的设计模式**，但是理论和时间成熟相对较晚，并没有包含在GoF中。（GoF指的是23种设计模式）
-# 二、Spring概述
-## 2.1 Spring简介
+## 二、Spring概述
+### （一）Spring简介
 ![image.png](./images/1663722326376-02a67b9e-f80f-4717-ac33-1253723135f3.png)
 来自百度百科
 > Spring是一个开源框架，它由Rod Johnson创建。它是为了解决企业应用开发的复杂性而创建的。
@@ -144,7 +145,7 @@ IoC可以认为是一种**全新的设计模式**，但是理论和时间成熟�
 
 
 
-## 2.2 Spring8大模块
+### （二）Spring8大模块
 注意：Spring5版本之后是8个模块。在Spring5中新增了WebFlux模块。
 ![image.png](./images/1663726169861-b5acb757-17e0-4d3d-a811-400eb7edd1b3.png)
 
@@ -182,7 +183,7 @@ Spring Framework 中包含的原始 Web 框架 Spring Web MVC 是专门为 Servl
 
 Web 上下文模块建立在应用程序上下文模块之上，为基于 Web 的应用程序提供了上下文，提供了Spring和其它Web框架的集成，比如Struts、WebWork。还提供了一些面向服务支持，例如：实现文件上传的multipart请求。
 
-## 2.3 Spring特点
+### （三）Spring特点
 
 1. 轻量
    1. 从大小与开销两方面而言Spring都是轻量的。完整的Spring框架可以在一个大小只有1MB多的JAR文件里发布。并且Spring所需的处理开销也是微不足道的。
@@ -198,7 +199,7 @@ Web 上下文模块建立在应用程序上下文模块之上，为基于 Web �
 
 所有Spring的这些特征使你能够编写更干净、更可管理、并且更易于测试的代码。它们也为Spring中的各种模块提供了基础支持。
 
-## 2.4 本教程软件版本
+### （四）本教程软件版本
 
 - IDEA工具：2022.1.4
 - JDK：Java17**（Spring6要求JDK最低版本是Java17）**
@@ -206,8 +207,8 @@ Web 上下文模块建立在应用程序上下文模块之上，为基于 Web �
 - Spring：6.0.0-M2
 - JUnit：4.13.2
 
-# 三、Spring的入门程序
-## 3.1 Spring的下载
+## 三、Spring的入门程序
+### （一）Spring的下载
 官网地址：[https://spring.io/](https://spring.io/)
 ![image.png](./images/1663750070460-6f435325-6d12-42fe-85be-886f92c7c40f.png)
 官网地址（中文）：[http://spring.p2hp.com/](http://spring.p2hp.com/)
@@ -251,7 +252,7 @@ docs：spring框架的API帮助文档
 libs：spring框架的jar文件（**用spring框架就是用这些jar包**）
 schema：spring框架的XML配置文件相关的约束文件
 
-## 3.2 Spring的jar文件
+### （二）Spring的jar文件
 打开libs目录，会看到很多jar包：
 ![image.png](./images/1663809473261-c5c10c35-7407-44d4-81da-8f0baa236179.png)
 spring-core-5.3.9.jar：字节码（**这个是支撑程序运行的jar包**）
@@ -308,7 +309,7 @@ spring-core-5.3.9-sources.jar：源码
 </dependencies>
 ```
 
-## 3.3 第一个Spring程序
+### （三）第一个Spring程序
 **前期准备**：
 
 - 打开IDEA创建Empty Project：spring6
@@ -470,7 +471,7 @@ public class Spring6Test {
 ```
 **第七步：运行测试程序**
 ![image.png](./images/1663818370960-22cf8670-7e79-48d2-b4fe-008ead1a6607.png)
-## 3.4 第一个Spring程序详细剖析
+### （四）第一个Spring程序详细剖析
 ```xml
 <bean id="userBean" class="com.powernode.spring6.bean.User"/>
 ```
@@ -692,7 +693,7 @@ System.out.println(vipBean);
 ```
 BeanFactory是Spring容器的超级接口。ApplicationContext是BeanFactory的子接口。
 
-## 3.5 Spring6启用Log4j2日志框架
+### （五）Spring6启用Log4j2日志框架
 从Spring5之后，Spring框架支持集成的日志框架是Log4j2.如何启用日志框架：
 第一步：引入Log4j2的依赖
 ```xml
@@ -739,8 +740,8 @@ BeanFactory是Spring容器的超级接口。ApplicationContext是BeanFactory的�
 Logger logger = LoggerFactory.getLogger(FirstSpringTest.class);
 logger.info("我是一条日志消息");
 ```
-# 四、Spring对IoC的实现
-## 4.1 IoC 控制反转
+## 四、Spring对IoC的实现
+### （一）IoC 控制反转
 
 - 控制反转是一种思想。
 - 控制反转是为了降低程序耦合度，提高程序扩展力，达到OCP原则，达到DIP原则。
@@ -750,7 +751,7 @@ logger.info("我是一条日志消息");
 - 控制反转这种思想如何实现呢？
    - DI（Dependency Injection）：依赖注入
 
-## 4.2 依赖注入
+### （二）依赖注入
 依赖注入实现了控制反转的思想。
 **Spring通过依赖注入的方式来完成Bean管理的。**
 **Bean管理说的是：Bean对象的创建，以及Bean对象中属性的赋值（或者叫做Bean对象之间关系的维护）。**
@@ -766,7 +767,7 @@ logger.info("我是一条日志消息");
 
 新建模块：spring6-002-dependency-injection
 
-### 4.2.1 set注入
+#### set注入
 set注入，基于set方法实现的，底层会通过反射机制调用属性对应的set方法然后给属性赋值。这种方式要求属性必须对外提供set方法。
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -964,7 +965,7 @@ public class UserService {
 ```
 **总结：set注入的核心实现原理：通过反射机制调用set方法来给属性赋值，让两个对象之间产生关系。**
 
-### 4.2.2 构造注入
+#### 构造注入
 核心原理：通过调用构造方法来给属性赋值。
 ```java
 package com.powernode.spring6.dao;
@@ -1116,8 +1117,8 @@ spring配置文件：
 
 Spring在装配方面做的还是比较健壮的。
 
-## 4.3 set注入专题
-### 4.3.1 注入外部Bean
+### （三）set注入专题
+#### 注入外部Bean
 在之前4.2.1中使用的案例就是注入外部Bean的方式。
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1134,7 +1135,7 @@ Spring在装配方面做的还是比较健壮的。
 </beans>
 ```
 外部Bean的特点：bean定义到外面，在property标签中使用ref属性进行注入。通常这种方式是常用。
-### 4.3.2 注入内部Bean
+#### 注入内部Bean
 内部Bean的方式：在bean标签中嵌套bean标签。
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1162,7 +1163,7 @@ public void testInnerBean(){
 ![image.png](./images/1664443574869-143a6d21-9b3f-4eaa-bd9c-6d9b0e9908b5.png)
 这种方式作为了解。
 
-### 4.3.3 注入简单类型
+#### 注入简单类型
 我们之前在进行注入的时候，对象的属性是另一个对象。
 ```java
 public class UserService{
@@ -1553,7 +1554,7 @@ public void testAllSimpleType(){
 
 
 
-### 4.3.4 级联属性赋值（了解）
+#### 级联属性赋值（了解）
 ```java
 package com.powernode.spring6.beans;
 
@@ -1668,7 +1669,7 @@ public void testCascade(){
 
 
 
-### 4.3.5 注入数组
+#### 注入数组
 **当数组中的元素是简单类型**：
 ```java
 package com.powernode.spring6.beans;
@@ -1832,7 +1833,7 @@ public void testArray(){
 
 
 
-### 4.3.6 注入List集合
+#### 注入List集合
 List集合：有序可重复
 ```java
 package com.powernode.spring6.beans;
@@ -1893,7 +1894,7 @@ public void testCollection(){
 ![image.png](./images/1665199057422-a5f94a7c-711e-4846-9d69-2caf05d11e88.png)
 **注意：注入List集合的时候使用list标签，如果List集合中是简单类型使用value标签，反之使用ref标签。**
 
-### 4.3.7 注入Set集合
+#### 注入Set集合
 Set集合：无序不可重复
 ```java
 package com.powernode.spring6.beans;
@@ -1957,7 +1958,7 @@ public class People {
 
 
 
-### 4.3.8 注入Map集合
+#### 注入Map集合
 ```java
 package com.powernode.spring6.beans;
 
@@ -2022,7 +2023,7 @@ public class People {
 
 
 
-### 4.3.9 注入Properties
+#### 注入Properties
 java.util.Properties继承java.util.Hashtable，所以Properties也是一个Map集合。
 ```java
 package com.powernode.spring6.beans;
@@ -2086,7 +2087,7 @@ public class People {
 
 
 
-### 4.3.10 注入null和空字符串
+#### 注入null和空字符串
 注入空字符串使用：\<value/> 或者 value=""
 注入null使用：\<null/> 或者 不为该属性赋值
 
@@ -2177,7 +2178,7 @@ public void testNull(){
 执行结果：
 ![image.png](https://cdn.nlark.com/yuque/0/2022/png/21376908/1665202218759-f35ed2da-e136-4ef0-92e5-8ae4ea029620.png#averageHue=%23887862&clientId=ufc7e21e2-2cbb-4&from=paste&height=116&id=n18Ze&originHeight=116&originWidth=454&originalType=binary&ratio=1&rotation=0&showTitle=false&size=9606&status=done&style=shadow&taskId=u9ad79395-c316-45f2-86cc-f03852ce598&title=&width=454)
 
-### 4.3.11 注入的值中含有特殊符号
+#### 注入的值中含有特殊符号
 XML中有5个特殊字符，分别是：<、>、'、"、&
 以上5个特殊符号在XML中会被特殊对待，会被当做XML语法的一部分进行解析，如果这些特殊符号直接出现在注入的字符串当中，会报错。
 ![image.png](./images/1665209144602-479d8a8d-d79d-4da8-bb13-6a9c7e76a949.png)
@@ -2262,7 +2263,7 @@ public void testSpecial(){
 执行结果：
 ![image.png](./images/1665210754241-75f884a4-a77b-4918-b398-9f7be2a58873.png)
 
-## 4.4 p命名空间注入
+### （四）p命名空间注入
 目的：简化配置。
 使用p命名空间注入的前提条件包括两个：
 
@@ -2324,7 +2325,7 @@ public void testP(){
 ![image.png](./images/1665215713205-fcebda06-c4bb-486b-a2d7-6a238088625b.png)
 所以p命名空间实际上是对set注入的简化。
 
-## 4.5 c命名空间注入
+### （五）c命名空间注入
 c命名空间是简化构造方法注入的。
 使用c命名空间的两个前提条件：
 第一：需要在xml配置文件头部添加信息：xmlns:c="http://www.springframework.org/schema/c"
@@ -2388,7 +2389,7 @@ public void testC(){
 所以，c命名空间是依靠构造方法的。
 **注意：不管是p命名空间还是c命名空间，注入的时候都可以注入简单类型以及非简单类型。**
 
-## 4.6 util命名空间
+### （六）util命名空间
 使用util命名空间可以让**配置复用**。
 使用util命名空间的前提是：在spring配置文件头部添加配置信息。如下：
 ![image.png](./images/1665218059794-30411b76-a22c-4339-ab60-acad8f02ab28.png)
@@ -2485,9 +2486,9 @@ public void testUtil(){
 执行结果：
 ![image.png](./images/1665218430727-c81e399e-294e-4bb5-b98b-2c8875b0884f.png)
 
-## 4.7 基于XML的自动装配
+### （七）基于XML的自动装配
 Spring还可以完成自动化的注入，自动化注入又被称为自动装配。它可以根据**名字**进行自动装配，也可以根据**类型**进行自动装配。
-### 4.7.1 根据名称自动装配
+#### 根据名称自动装配
 ```java
 package com.powernode.spring6.dao;
 
@@ -2610,7 +2611,7 @@ public class UserService {
 这说明，如果根据名称装配(byName)，底层会调用set方法进行注入。
 例如：setAge() 对应的名字是age，setPassword()对应的名字是password，setEmail()对应的名字是email。
 
-### 4.7.2 根据类型自动装配
+#### 根据类型自动装配
 ```java
 package com.powernode.spring6.dao;
 
@@ -2695,7 +2696,7 @@ public void testAutowireByType(){
 ![image.png](./images/1665537341888-57af14a1-eeb4-4070-8713-b4368003251d.png)
 测试结果说明了，当byType进行自动装配的时候，配置文件中某种类型的Bean必须是唯一的，不能出现多个。
 
-## 4.8 Spring引入外部属性配置文件
+### （八）Spring引入外部属性配置文件
 我们都知道编写数据源的时候是需要连接数据库的信息的，例如：driver url username password等信息。这些信息可以单独写到一个属性配置文件中吗，这样用户修改起来会更加的方便。当然可以。
 第一步：写一个数据源类，提供相关属性。
 ```java
@@ -2798,8 +2799,8 @@ public void testProperties(){
 ```
 执行结果：
 ![image.png](./images/1665540422630-223562fd-e97b-40fe-96e7-df2c8744e2c2.png)
-# 五、Bean的作用域
-## 5.1 singleton
+## 五、Bean的作用域
+### （一）singleton
 默认情况下，Spring的IoC容器创建的Bean对象是单例的。来测试一下：
 ```java
 package com.powernode.spring6.beans;
@@ -2867,7 +2868,7 @@ public void testScope(){
 ![image.png](./images/1665220250081-036fe814-8328-4b58-adf4-b3a37eb0cb4d.png)
 通过测试得知，默认情况下，Bean对象的创建是在初始化Spring上下文的时候就完成的。
 
-## 5.2 prototype
+### （二）prototype
 如果想让Spring的Bean对象以多例的形式存在，可以在bean标签中指定scope属性的值为：**prototype**，这样Spring会在每一次执行getBean()方法的时候创建Bean对象，调用几次则创建几次。
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -2930,7 +2931,7 @@ public void testScope(){
 ![image.png](./images/1665221074412-9b48c6e3-44f0-492c-a712-37b4baa24341.png)
 通过测试得知，没有指定scope属性时，默认是singleton单例的。
 
-## 5.3 其它scope
+### （三）其它scope
 **scope属性的值不止两个，它一共包括8个选项：**
 
 - singleton：默认的，单例。
@@ -2988,7 +2989,7 @@ public void testCustomScope(){
 ![image.png](./images/1665297614749-ae92b97d-85fd-4792-af87-e72d35784187.png)
 
 
-# 六、GoF之工厂模式
+## 六、GoF之工厂模式
 
 - 设计模式：一种可以被重复利用的解决方案。
 - GoF（Gang of Four），中文名——四人组。
@@ -3024,13 +3025,13 @@ public void testCustomScope(){
       - 解释器模式
 - 工厂模式是解决对象创建问题的，所以工厂模式属于创建型设计模式。这里为什么学习工厂模式呢？这是因为Spring框架底层使用了大量的工厂模式。
 
-## 6.1 工厂模式的三种形态
+### （一）工厂模式的三种形态
 工厂模式通常有三种形态：
 
 - 第一种：**简单工厂模式（Simple Factory）：不属于23种设计模式之一。简单工厂模式又叫做：静态 工厂方法模式。简单工厂模式是工厂方法模式的一种特殊实现。**
 - 第二种：工厂方法模式（Factory Method）：是23种设计模式之一。
 - 第三种：抽象工厂模式（Abstract Factory）：是23种设计模式之一。
-## 6.2 简单工厂模式
+### （二）简单工厂模式
 简单工厂模式的角色包括三个：
 
 - 抽象产品 角色
@@ -3184,7 +3185,7 @@ public class Client {
 
 **Spring中的BeanFactory就使用了简单工厂模式。**
 
-## 6.3 工厂方法模式
+### （三）工厂方法模式
 工厂方法模式既保留了简单工厂模式的优点，同时又解决了简单工厂模式的缺点。
 工厂方法模式的角色包括：
 
@@ -3399,7 +3400,7 @@ public class Client {
 
 - 每次增加一个产品时，都需要增加一个具体类和对象实现工厂，使得系统中类的个数成倍增加，在一定程度上增加了系统的复杂度，同时也增加了系统具体类的依赖。这并不是什么好事。
 
-## 6.4 抽象工厂模式（了解）
+### （四）抽象工厂模式（了解）
 抽象工厂模式相对于工厂方法模式来说，就是工厂方法模式是针对一个产品系列的，而抽象工厂模式是针对多个产品系列的，即工厂方法模式是一个产品系列一个工厂类，而抽象工厂模式是多个产品系列一个工厂类。
 抽象工厂模式特点：抽象工厂模式是所有形态的工厂模式中最为抽象和最具一般性的一种形态。抽象工厂模式是指当有多个抽象角色时，使用的一种工厂模式。抽象工厂模式可以向客户端提供一个接口，使客户端在不必指定产品的具体的情况下，创建多个产品族中的产品对象。它有多个抽象产品类，每个抽象产品类可以派生出多个具体产品类，一个抽象工厂类，可以派生出多个具体工厂类，每个具体工厂类可以创建多个具体产品类的实例。每一个模式都是针对一定问题的解决方案，工厂方法模式针对的是一个产品等级结构；而抽象工厂模式针对的是多个产品等级结果。
 抽象工厂中包含4个角色：
@@ -3654,14 +3655,14 @@ public class Client {
 - 缺点：产品族扩展非常困难，要增加一个系列的某一产品，既要在AbstractFactory里加代码，又要在具体的里面加代码。
 
 
-# 七、Bean的实例化方式
+## 七、Bean的实例化方式
 Spring为Bean提供了多种实例化方式，通常包括4种方式。（也就是说在Spring中为Bean对象的创建准备了多种方案，目的是：更加灵活）
 
 - 第一种：通过构造方法实例化
 - 第二种：通过简单工厂模式实例化
 - 第三种：通过factory-bean实例化
 - 第四种：通过FactoryBean接口实例化
-## 7.1 通过构造方法实例化
+### （一）通过构造方法实例化
 我们之前一直使用的就是这种方式。默认情况下，会调用Bean的无参数构造方法。
 ```java
 package com.powernode.spring6.bean;
@@ -3717,7 +3718,7 @@ public class SpringInstantiationTest {
 执行结果：
 ![image.png](./images/1665373293580-f86edf28-3303-44bd-a9a1-855dcd575e0d.png)
 
-## 7.2 通过简单工厂模式实例化
+### （二）通过简单工厂模式实例化
 第一步：定义一个Bean
 ```java
 package com.powernode.spring6.bean;
@@ -3765,7 +3766,7 @@ public void testSimpleFactory(){
 执行结果：
 ![image.png](./images/1665373835672-90312dd8-81e3-4d0a-8b2d-06f90a3e9203.png)
 
-## 7.3 通过factory-bean实例化
+### （三）通过factory-bean实例化
 这种方式本质上是：通过工厂方法模式进行实例化。
 第一步：定义一个Bean
 ```java
@@ -3815,7 +3816,7 @@ public void testSelfFactoryBean(){
 执行结果：
 ![image.png](./images/1665374686365-c2f211e2-8594-4994-8b37-09259057ad8d.png)
 
-## 7.4 通过FactoryBean接口实例化
+### （四）通过FactoryBean接口实例化
 以上的第三种方式中，factory-bean是我们自定义的，factory-method也是我们自己定义的。
 在Spring中，当你编写的类直接实现FactoryBean接口之后，factory-bean不需要指定了，factory-method也不需要指定了。
 factory-bean会自动指向实现FactoryBean接口的类，factory-method会自动指向getObject()方法。
@@ -3886,17 +3887,17 @@ public void testFactoryBean(){
 ![image.png](./images/1665382305162-81e16b33-be0f-4256-ae49-89a59c946823.png)
 **FactoryBean在Spring中是一个接口。被称为“工厂Bean”。“工厂Bean”是一种特殊的Bean。所有的“工厂Bean”都是用来协助Spring框架来创建其他Bean对象的。**
 
-## 7.5 BeanFactory和FactoryBean的区别
-### 7.5.1 BeanFactory
+### （五）BeanFactory和FactoryBean的区别
+#### BeanFactory
 Spring IoC容器的顶级对象，BeanFactory被翻译为“Bean工厂”，在Spring的IoC容器中，“Bean工厂”负责创建Bean对象。
 BeanFactory是工厂。
-### 7.5.2 FactoryBean
+#### FactoryBean
 FactoryBean：它是一个Bean，是一个能够**辅助Spring**实例化其它Bean对象的一个Bean。
 在Spring中，Bean可以分为两类：
 
 - 第一类：普通Bean
 - 第二类：工厂Bean（记住：工厂Bean也是一种Bean，只不过这种Bean比较特殊，它可以辅助Spring实例化其它Bean对象。）
-## 7.6 注入自定义Date
+### （六）注入自定义Date
 我们前面说过，java.util.Date在Spring中被当做简单类型，简单类型在注入的时候可以直接使用value属性或value标签来完成。但我们之前已经测试过了，对于Date类型来说，采用value属性或value标签赋值的时候，对日期字符串的格式要求非常严格，必须是这种格式的：Mon Oct 10 14:30:26 CST 2022。其他格式是不会被识别的。如以下代码：
 ```java
 package com.powernode.spring6.bean;
@@ -3999,21 +4000,21 @@ public class DateFactoryBean implements FactoryBean<Date> {
 ```
 执行测试程序：
 ![image.png](./images/1665384407377-3fb70ee0-09d6-4d44-904a-10af88cb1a2a.png)
-# 八、Bean的生命周期
-## 8.1 什么是Bean的生命周期
+## 八、Bean的生命周期
+### （一）什么是Bean的生命周期
 Spring其实就是一个管理Bean对象的工厂。它负责对象的创建，对象的销毁等。
 所谓的生命周期就是：对象从创建开始到最终销毁的整个过程。
 什么时候创建Bean对象？
 创建Bean对象的前后会调用什么方法？
 Bean对象什么时候销毁？
 Bean对象的销毁前后调用什么方法？
-## 8.2 为什么要知道Bean的生命周期
+### （二）为什么要知道Bean的生命周期
 其实生命周期的本质是：在哪个时间节点上调用了哪个类的哪个方法。
 我们需要充分的了解在这个生命线上，都有哪些特殊的时间节点。
 只有我们知道了特殊的时间节点都在哪，到时我们才可以确定代码写到哪。
 我们可能需要在某个特殊的时间点上执行一段特定的代码，这段代码就可以放到这个节点上。当生命线走到这里的时候，自然会被调用。
 
-## 8.3 Bean的生命周期之5步
+### （三）Bean的生命周期之5步
 Bean生命周期的管理，可以参考Spring的源码：**AbstractAutowireCapableBeanFactory类的doCreateBean()方法。**
 Bean生命周期可以粗略的划分为五大步：
 
@@ -4109,7 +4110,7 @@ public class BeanLifecycleTest {
 - 第二：ClassPathXmlApplicationContext类才有close()方法。
 - 第三：配置文件中的init-method指定初始化方法。destroy-method指定销毁方法。
 
-## 8.4 Bean生命周期之7步
+### （四）Bean生命周期之7步
 在以上的5步中，第3步是初始化Bean，如果你还想在初始化前和初始化后添加代码，可以加入“Bean后处理器”。
 编写一个类实现BeanPostProcessor类，并且重写before和after方法：
 ```java
@@ -4150,7 +4151,7 @@ public class LogBeanPostProcessor implements BeanPostProcessor {
 如果加上Bean后处理器的话，Bean的生命周期就是7步了：
 ![image.png](./images/1665393936765-0ea5dcdd-859a-4ac5-9407-f06022c498b9.png)
 
-## 8.5 Bean生命周期之10步
+### （五）Bean生命周期之10步
 如果根据源码跟踪，可以划分更细粒度的步骤，10步：
 ![image.png](./images/1665394697870-15de433a-8d50-4b31-9b75-b2ca7090c1c6.png)
 上图中检查Bean是否实现了Aware的相关接口是什么意思？
@@ -4264,7 +4265,7 @@ public class LogBeanPostProcessor implements BeanPostProcessor {
 
 对于SpringBean的生命周期，掌握之前的7步即可。够用。
 
-## 8.6 Bean的作用域不同，管理方式不同
+### （六）Bean的作用域不同，管理方式不同
 Spring 根据Bean的作用域来选择管理方式。
 
 - 对于singleton作用域的Bean，Spring 能够精确地知道该Bean何时被创建，何时初始化完成，以及何时被销毁；
@@ -4294,7 +4295,7 @@ Spring 根据Bean的作用域来选择管理方式。
 ![image.png](./images/1665395807399-a3b71b4d-d871-4230-8fe4-b939ed03b301.png)
 通过测试一目了然。只执行了前8步，第9和10都没有执行。
 
-## 8.7 自己new的对象如何让Spring管理
+### （七）自己new的对象如何让Spring管理
 有些时候可能会遇到这样的需求，某个java对象是我们自己new的，然后我们希望这个对象被Spring容器管理，怎么实现？
 ```java
 package com.powernode.spring6.bean;
@@ -4345,8 +4346,8 @@ public class RegisterBeanTest {
 ![image.png](./images/1666262245551-b00bbba7-4107-4d44-8441-fbcd6f799293.png)
 
 
-# 九、Bean的循环依赖问题
-## 9.1 什么是Bean的循环依赖
+## 九、Bean的循环依赖问题
+### （一）什么是Bean的循环依赖
 A对象中有B属性。B对象中有A属性。这就是循环依赖。我依赖你，你也依赖我。
 比如：丈夫类Husband，妻子类Wife。Husband中有Wife的引用。Wife中有Husband的引用。
 ![image.png](./images/1665452274046-82594b87-2974-4e08-a6ab-2218d001d14f.png)
@@ -4381,7 +4382,7 @@ public class Wife {
 
 ```
 
-## 9.2 singleton下的set注入产生的循环依赖
+### （二）singleton下的set注入产生的循环依赖
 我们来编写程序，测试一下在singleton+setter的模式下产生的循环依赖，Spring是否能够解决？
 ```java
 package com.powernode.spring6.bean;
@@ -4503,7 +4504,7 @@ public class CircularDependencyTest {
 ![image.png](./images/1665453201014-160bb88e-08d4-4d37-a1d9-44d4911a32df.png)
 **通过测试得知：在singleton + set注入的情况下，循环依赖是没有问题的。Spring可以解决这个问题。**
 
-## 9.3 prototype下的set注入产生的循环依赖
+### （三）prototype下的set注入产生的循环依赖
 我们再来测试一下：prototype+set注入的方式下，循环依赖会不会出现问题？
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -4533,7 +4534,7 @@ Caused by: org.springframework.beans.factory.**BeanCurrentlyInCreationException*
 为什么两个Bean都是prototype时会出错呢？
 ![image.png](./images/1665454469042-69668f45-5d71-494f-8537-18142d354abd.png)
 
-## 9.4 singleton下的构造注入产生的循环依赖
+### （四）singleton下的构造注入产生的循环依赖
 我们再来测试一下singleton + 构造注入的方式下，spring是否能够解决这种循环依赖。
 ```java
 package com.powernode.spring6.bean2;
@@ -4640,7 +4641,7 @@ Caused by: org.springframework.beans.factory.**BeanCurrentlyInCreationException*
 为什么呢？
 **主要原因是因为通过构造方法注入导致的：因为构造方法注入会导致实例化对象的过程和对象属性赋值的过程没有分离开，必须在一起完成导致的。**
 
-## 9.5 Spring解决循环依赖的机理
+### （五）Spring解决循环依赖的机理
 Spring为什么可以解决set + singleton模式下循环依赖？
 根本的原因在于：这种方式可以做到将“实例化Bean”和“给Bean属性赋值”这两个动作分开去完成。
 实例化Bean的时候：调用无参数构造方法来完成。**此时可以先不给属性赋值，可以提前将该Bean对象“曝光”给外界。**
@@ -4661,8 +4662,8 @@ _**Cache of singleton factories: bean name to ObjectFactory. **_**单例工厂�
 从源码中可以看到，spring会先从一级缓存中获取Bean，如果获取不到，则从二级缓存中获取Bean，如果二级缓存还是获取不到，则从三级缓存中获取之前曝光的ObjectFactory对象，通过ObjectFactory对象获取Bean实例，这样就解决了循环依赖的问题。
 **总结：**
 **Spring只能解决setter方法注入的单例bean之间的循环依赖。ClassA依赖ClassB，ClassB又依赖ClassA，形成依赖闭环。Spring在创建ClassA对象后，不需要等给属性赋值，直接将其曝光到bean缓存当中。在解析ClassA的属性时，又发现依赖于ClassB，再次去获取ClassB，当解析ClassB的属性时，又发现需要ClassA的属性，但此时的ClassA已经被提前曝光加入了正在创建的bean的缓存中，则无需创建新的的ClassA的实例，直接从缓存中获取即可。从而解决循环依赖问题。**
-# 十、回顾反射机制
-## 10.1 分析方法四要素
+## 十、回顾反射机制
+### （一）分析方法四要素
 我们先来看一下，不使用反射机制调用一个方法需要几个要素的参与。
 有一个这样的类：
 ```java
@@ -4721,7 +4722,7 @@ public class ReflectTest01 {
 - 传什么参数（"admin", "admin123"）
 - 返回什么值（success）
 
-## 10.2 获取Method
+### （二）获取Method
 要使用反射机制调用一个方法，首先你要获取到这个方法。
 在反射机制中Method实例代表的是一个方法。那么怎么获取Method实例呢？
 有这样一个类：
@@ -4789,7 +4790,7 @@ Method logoutMethod = clazz.getDeclaredMethod("logout");
 ```
 因为这个方法形式参数的个数是0个。所以只需要提供方法名就行了。你学会了吗？
 
-## 10.3 调用Method
+### （三）调用Method
 要让一个方法调用的话，就关联到四要素了：
 
 - 调用哪个对象的
@@ -4896,7 +4897,7 @@ public class ReflectTest03 {
 执行结果：
 ![image.png](./images/1665471647046-386be2b3-e848-4a3d-82ea-7faf1c802a04.png)
 
-## 10.4 假设你知道属性名
+### （四）假设你知道属性名
 假设有这样一个类：
 ```java
 package com.powernode.reflect;
@@ -4985,10 +4986,10 @@ public class UserTest {
 给User的name属性赋值zhangsan，这个大家可以尝试自己完成哦！！！
 
 
-# 十一、手写Spring框架
+## 十一、手写Spring框架
 Spring IoC容器的实现原理：工厂模式 + 解析XML + 反射机制。
 我们给自己的框架起名为：myspring（我的春天）
-## 第一步：创建模块myspring
+### （一）创建模块myspring
 采用Maven方式新建Module：myspring
 ![image.png](./images/1665475207334-bd779f04-b490-4237-9ab1-306989458f22.png)
 打包方式采用jar，并且引入dom4j和jaxen的依赖，因为要使用它解析XML文件，还有junit依赖。
@@ -5031,7 +5032,7 @@ Spring IoC容器的实现原理：工厂模式 + 解析XML + 反射机制。
 </project>
 ```
 
-## 第二步：准备好我们要管理的Bean
+### （二）准备好我们要管理的Bean
 准备好我们要管理的Bean（**这些Bean在将来开发完框架之后是要删除的**）
 注意包名，不要用org.myspringframework包，因为这些Bean不是框架内置的。是将来使用我们框架的程序员提供的。
 ```java
@@ -5139,7 +5140,7 @@ public class User {
 
 ```
 
-## 第三步：准备myspring.xml配置文件
+### （三）准备myspring.xml配置文件
 将来在框架开发完毕之后，这个文件也是要删除的。因为这个配置文件的提供者应该是使用这个框架的程序员。
 文件名随意，我们这里叫做：myspring.xml
 文件放在类路径当中即可，我们这里把文件放到类的根路径下。
@@ -5163,7 +5164,7 @@ public class User {
 ```
 使用value给简单属性赋值。使用ref给非简单属性赋值。
 
-## 第四步：编写ApplicationContext接口
+### （四）编写ApplicationContext接口
 ApplicationContext接口中提供一个getBean()方法，通过该方法可以获取Bean对象。
 注意包名：这个接口就是myspring框架中的一员了。
 ```java
@@ -5186,7 +5187,7 @@ public interface ApplicationContext {
 
 ```
 
-## 第五步：编写ClassPathXmlApplicationContext
+### （五）编写ClassPathXmlApplicationContext
 ClassPathXmlApplicationContext是ApplicationContext接口的实现类。该类从类路径当中加载myspring.xml配置文件。
 ```java
 package org.myspringframework.core;
@@ -5206,7 +5207,7 @@ public class ClassPathXmlApplicationContext implements ApplicationContext{
 
 ```
 
-## 第六步：确定采用Map集合存储Bean
+### （六）确定采用Map集合存储Bean
 确定采用Map集合存储Bean实例。Map集合的key存储beanId，value存储Bean实例。Map\<String,Object>
 在ClassPathXmlApplicationContext类中添加Map\<String,Object>属性。
 并且在ClassPathXmlApplicationContext类中添加构造方法，该构造方法的参数接收myspring.xml文件。
@@ -5245,7 +5246,7 @@ public class ClassPathXmlApplicationContext implements ApplicationContext{
 
 ```
 
-## 第七步：解析配置文件实例化所有Bean
+### （七）解析配置文件实例化所有Bean
 在ClassPathXmlApplicationContext的构造方法中解析配置文件，获取所有bean的类名，通过反射机制调用无参数构造方法创建Bean。并且将Bean对象存放到Map集合中。
 ```java
 /**
@@ -5282,7 +5283,7 @@ public ClassPathXmlApplicationContext(String resource) {
 }
 ```
 
-## 第八步：测试能否获取到Bean
+### （八）测试能否获取到Bean
 编写测试程序。
 ```java
 package com.powernode.myspring.test;
@@ -5314,7 +5315,7 @@ public class MySpringTest {
 通过测试Bean已经实例化成功了，属性的值是null，这是我们能够想到的，毕竟我们调用的是无参数构造方法，所以属性都是默认值。
 下一步就是我们应该如何给Bean的属性赋值呢？
 
-## 第九步：给Bean的属性赋值
+### （九）给Bean的属性赋值
 通过反射机制调用set方法，给Bean的属性赋值。
 继续在ClassPathXmlApplicationContext构造方法中编写代码。
 ```java
@@ -5457,11 +5458,11 @@ public class ClassPathXmlApplicationContext implements ApplicationContext{
 执行测试程序：
 ![image.png](./images/1665481050714-a41f73d9-67bb-40b9-9137-601a0775450d.png)
 
-## 第十步：打包发布
+### （十）打包发布
 将多余的类以及配置文件删除，使用maven打包发布。
 ![image.png](./images/1665481384984-b9b107a7-6566-473a-95df-fc7fcb613f18.png)
 ![image.png](./images/1665481462831-bbd5bfd3-d647-4c04-990a-9c39a4116d21.png)
-## 第十一步：站在程序员角度使用myspring框架
+### （十一）站在程序员角度使用myspring框架
 新建模块：myspring-test
 ![image.png](./images/1665481605553-46ba6264-a360-4700-a696-1aa536c44cf1.png)
 引入myspring框架的依赖：
@@ -5581,8 +5582,8 @@ public class MySpringTest {
 ```
 执行结果
 ![image.png](./images/1665482096446-2015f7a8-3e86-4d74-a26b-a3d417c250fa.png)
-# 十二、Spring IoC注解式开发
-## 12.1 回顾注解
+## 十二、Spring IoC注解式开发
+### （一）回顾注解
 注解的存在主要是为了简化XML的配置。**Spring6倡导全注解开发**。
 我们来回顾一下：
 
@@ -5704,7 +5705,7 @@ public class Test {
 执行结果：
 ![image.png](./images/1665543007882-24036142-350b-4209-bb20-46a61e35716d.png)
 
-## 12.2 声明Bean的注解
+### （二）声明Bean的注解
 负责声明Bean的注解，常见的包括四个：
 
 - @Component
@@ -5805,7 +5806,7 @@ public @interface Repository {
 他们都是只有一个value属性。value属性用来指定bean的id，也就是bean的名字。
 ![image.png](./images/1665545099269-ebd7e446-bc2f-4442-89b8-3f513e546a8b.png)
 
-## 12.3 Spring注解的使用
+### （三）Spring注解的使用
 如何使用以上的注解呢？
 
 - 第一步：加入aop的依赖
@@ -6013,7 +6014,7 @@ public class AnnotationTest {
 执行测试程序：
 ![image.png](./images/1665546777022-4eb8c5e3-22ed-4baf-8722-a5fa98df253d.png)
 
-## 12.4 选择性实例化Bean
+### （四）选择性实例化Bean
 假设在某个包下有很多Bean，有的Bean上标注了Component，有的标注了Controller，有的标注了Service，有的标注了Repository，现在由于某种特殊业务的需要，只允许其中所有的Controller参与Bean管理，其他的都不实例化。这应该怎么办呢？
 ```java
 package com.powernode.spring6.bean3;
@@ -6103,14 +6104,14 @@ public void testChoose(){
 执行测试程序：
 ![image.png](./images/1665556372417-14f2208c-4151-4bcd-9f22-80db5e3ed837.png)
 
-## 12.5 负责注入的注解
+### （五）负责注入的注解
 @Component @Controller @Service @Repository 这四个注解是用来声明Bean的，声明后这些Bean将被实例化。接下来我们看一下，如何给Bean的属性赋值。给Bean属性赋值需要用到这些注解：
 
 - @Value
 - @Autowired
 - @Qualifier
 - @Resource
-### 12.5.1 @Value
+#### @Value
 当属性的类型是简单类型时，可以使用@Value注解进行注入。
 ```java
 package com.powernode.spring6.bean4;
@@ -6228,7 +6229,7 @@ public class User {
 ![image.png](./images/1665557643220-1010bea9-5578-4388-8868-4beb11dfbe95.png)
 通过测试得知：@Value注解可以出现在属性上、setter方法上、以及构造方法的形参上。可见Spring给我们提供了多样化的注入。太灵活了。
 
-### 12.5.2 @Autowired与@Qualifier
+#### @Autowired与@Qualifier
 @Autowired注解可以用来注入**非简单类型**。被翻译为：自动连线的，或者自动装配。
 单独使用@Autowired注解，**默认根据类型装配**。【默认是byType】
 看一下它的源码：
@@ -6518,7 +6519,7 @@ public class UserService {
 - 当带参数的构造方法只有一个，@Autowired注解可以省略。
 - @Autowired注解默认根据类型注入。如果要根据名称注入的话，需要配合@Qualifier注解一起使用。
 
-### 12.5.3 @Resource
+#### @Resource
 @Resource注解也可以完成非简单类型注入。那它和@Autowired注解有什么区别？
 
 - @Resource注解是JDK扩展包中的，也就是说属于JDK的一部分。所以该注解是标准注解，更加具有通用性。(JSR-250标准中制定的注解类型。JSR是Java规范提案。)
@@ -6695,7 +6696,7 @@ public class UserService {
 ![image.png](./images/1665623611980-a66591e7-bd29-4327-a43c-6c6492c8612f.png)
 一句话总结@Resource注解：默认byName注入，没有指定name时把属性名当做name，根据name找不到时，才会byType注入。byType注入时，某种类型的Bean只能有一个。
 
-## 12.6 全注解式开发
+### （六）全注解式开发
 所谓的全注解开发就是不再使用spring配置文件了。写一个配置类来代替配置文件。
 ```java
 package com.powernode.spring6.config;
@@ -6721,11 +6722,11 @@ public void testNoXml(){
 ```
 执行结果：
 ![image.png](./images/1665624710824-61ee0ae9-ae96-49bf-b189-4a1f358e084a.png)
-# 十三、JdbcTemplate
+## 十三、JdbcTemplate
 JdbcTemplate是Spring提供的一个JDBC模板类，是对JDBC的封装，简化JDBC代码。
 当然，你也可以不用，可以让Spring集成其它的ORM框架，例如：MyBatis、Hibernate等。
 接下来我们简单来学习一下，使用JdbcTemplate完成增删改查。
-## 13.1 环境准备
+### （一）环境准备
 数据库表：t_user
 ![image.png](./images/1665633536319-466a1b96-90ff-4a87-82ad-fb14f32a8d12.png)
 IDEA中新建模块：spring6-007-jdbc
@@ -6975,7 +6976,7 @@ public class MyDataSource implements DataSource {
 ```
 到这里环境就准备好了。
 
-## 13.2 新增
+### （二）新增
 编写测试程序：
 ```java
 package com.powernode.spring6.test;
@@ -7011,7 +7012,7 @@ update方法有两个参数：
 - 第一个参数：要执行的SQL语句。（SQL语句中可能会有占位符 ? ）
 - 第二个参数：可变长参数，参数的个数可以是0个，也可以是多个。一般是SQL语句中有几个问号，则对应几个参数。
 
-## 13.3 修改
+### （三）修改
 ```java
 @Test
 public void testUpdate(){
@@ -7027,7 +7028,7 @@ public void testUpdate(){
 执行结果：
 ![image.png](./images/1665642952562-a030937f-b3f5-4018-b92e-02d25ab390d7.png)
 
-## 13.4 删除
+### （四）删除
 ```java
 @Test
 public void testDelete(){
@@ -7043,7 +7044,7 @@ public void testDelete(){
 执行结果：
 ![image.png](./images/1665643115536-fb7949b8-9bcd-4d45-8032-40c3658911fd.png)
 
-## 13.5 查询一个对象
+### （五）查询一个对象
 ```java
 @Test
 public void testSelectOne(){
@@ -7064,7 +7065,7 @@ queryForObject方法三个参数：
 - 第二个参数：Bean属性值和数据库记录行的映射对象。在构造方法中指定映射的对象类型。
 - 第三个参数：可变长参数，给sql语句的占位符问号传值。
 
-## 13.6 查询多个对象
+### （六）查询多个对象
 ```java
 @Test
 public void testSelectAll(){
@@ -7080,7 +7081,7 @@ public void testSelectAll(){
 执行结果：
 ![image.png](./images/1665644613140-cc029b6f-7dbe-40fa-896c-ba8674da014c.png)
 
-## 13.7 查询一个值
+### （七）查询一个值
 ```java
 @Test
 public void testSelectOneValue(){
@@ -7096,7 +7097,7 @@ public void testSelectOneValue(){
 执行结果：
 ![image.png](./images/1665644735494-3aff4263-8172-4e33-b5e4-564dda88a704.png)
 
-## 13.8 批量添加
+### （八）批量添加
 ```java
 @Test
 public void testAddBatch(){
@@ -7121,7 +7122,7 @@ public void testAddBatch(){
 执行结果：
 ![image.png](./images/1665645369060-9a473341-e4d2-4c26-bdd4-7d83fd93cc82.png)
 
-## 13.9 批量修改
+### （九）批量修改
 ```java
 @Test
 public void testUpdateBatch(){
@@ -7145,7 +7146,7 @@ public void testUpdateBatch(){
 执行结果：
 ![image.png](./images/1665645613528-7edf2796-3f40-4c6d-bedc-9022fb16d7da.png)
 
-## 13.10 批量删除
+### （十）批量删除
 ```java
 @Test
 public void testDeleteBatch(){
@@ -7168,7 +7169,7 @@ public void testDeleteBatch(){
 执行结果：
 ![image.png](./images/1665645815657-de657db3-cb20-4758-a40e-2c049175d89e.png)
 
-## 13.11 使用回调函数
+### （十一）使用回调函数
 使用回调函数，可以参与的更加细节：
 ```java
 @Test
@@ -7199,7 +7200,7 @@ public void testCallback(){
 执行结果：
 ![image.png](./images/1665646365875-6ff081a4-74a0-469d-a3ed-b579235743ee.png)
 
-## 13.12 使用德鲁伊连接池
+### （十二）使用德鲁伊连接池
 之前数据源是用我们自己写的。也可以使用别人写好的。例如比较牛的德鲁伊连接池。
 第一步：引入德鲁伊连接池的依赖。（毕竟是别人写的）
 ```xml
@@ -7232,8 +7233,8 @@ public void testCallback(){
 ![image.png](./images/1665647176481-660d65ae-f65a-4448-a34d-81ec96ee3b08.png)
 
 
-# 十四、GoF之代理模式
-## 14.1 对代理模式的理解
+## 十四、GoF之代理模式
+### （一）对代理模式的理解
 **生活场景1**：牛村的牛二看上了隔壁村小花，牛二不好意思直接找小花，于是牛二找来了媒婆王妈妈。这里面就有一个非常典型的代理模式。牛二不能和小花直接对接，只能找一个中间人。其中王妈妈是代理类，牛二是目标类。王妈妈代替牛二和小花先见个面。（现实生活中的婚介所）【在程序中，对象A和对象B无法直接交互时。】
 **生活场景2**：你刚到北京，要租房子，可以自己找，也可以找链家帮你找。其中链家是代理类，你是目标类。你们两个都有共同的行为：找房子。不过链家除了满足你找房子，另外会收取一些费用的。(现实生活中的房产中介)【在程序中，功能需要增强时。】
 **西游记场景**：八戒和高小姐的故事。八戒要强抢民女高翠兰。悟空得知此事之后怎么做的？悟空幻化成高小姐的模样。代替高小姐与八戒会面。其中八戒是客户端程序。悟空是代理类。高小姐是目标类。那天夜里，在八戒眼里，眼前的就是高小姐，对于八戒来说，他是不知道眼前的高小姐是悟空幻化的，在他内心里这就是高小姐。所以悟空代替高小姐和八戒亲了嘴儿。这是非常典型的代理模式实现的保护机制。**代理模式中有一个非常重要的特点：对于客户端程序来说，使用代理对象时就像在使用目标对象一样。【在程序中，目标需要被保护时】**
@@ -7253,7 +7254,7 @@ public void testCallback(){
 - 静态代理
 - 动态代理
 
-## 14.2 静态代理
+### （二）静态代理
 现在有这样一个接口和实现类：
 ```java
 package com.powernode.mall.service;
@@ -7509,7 +7510,7 @@ public class Client {
 以上就是代理模式中的静态代理，其中OrderService接口是代理类和目标类的共同接口。OrderServiceImpl是目标类。OrderServiceProxy是代理类。
 大家思考一下：如果系统中业务接口很多，一个接口对应一个代理类，显然也是不合理的，会导致类爆炸。怎么解决这个问题？动态代理可以解决。因为在动态代理中可以在内存中动态的为我们生成代理类的字节码。代理类不需要我们写了。类爆炸解决了，而且代码只需要写一次，代码也会得到复用。
 
-## 14.3 动态代理
+### （三）动态代理
 在程序运行阶段，在内存中动态生成代理类，被称为动态代理，目的是为了减少代理类的数量。解决代码复用的问题。
 在内存当中动态生成类的技术常见的包括：
 
@@ -7517,7 +7518,7 @@ public class Client {
 - CGLIB动态代理技术：CGLIB(Code Generation Library)是一个开源项目。是一个强大的，高性能，高质量的Code生成类库，它可以在运行期扩展Java类与实现Java接口。它既可以代理接口，又可以代理类，**底层是通过继承的方式实现的**。性能比JDK动态代理要好。**（底层有一个小而快的字节码处理框架ASM。）**
 - Javassist动态代理技术：Javassist是一个开源的分析、编辑和创建Java字节码的类库。是由东京工业大学的数学和计算机科学系的 Shigeru Chiba （千叶 滋）所创建的。它已加入了开放源代码JBoss 应用服务器项目，通过使用Javassist对字节码操作为JBoss实现动态"AOP"框架。
 
-### 14.3.1 JDK动态代理
+#### JDK动态代理
 我们还是使用静态代理中的例子：一个接口和一个实现类。
 ```java
 package com.powernode.mall.service;
@@ -7824,7 +7825,7 @@ public class Client {
 执行结果：
 ![image.png](./images/1665716690080-a1fac908-d6d8-4605-b24d-2fd9fd19a7e6.png)
 
-### 14.3.2 CGLIB动态代理
+#### CGLIB动态代理
 CGLIB既可以代理接口，又可以代理类。底层采用继承的方式实现。所以被代理的目标类不能使用final修饰。
 使用CGLIB，需要引入它的依赖：
 ```xml
@@ -7983,14 +7984,14 @@ public class Client {
 
 执行结果：
 ![image.png](./images/1665719690752-0b38d1ec-f4fd-4a8e-878c-3496da353fe2.png)
-# 十五、面向切面编程AOP
+## 十五、面向切面编程AOP
 IoC使软件组件松耦合。AOP让你能够捕捉系统中经常使用的功能，把它转化成组件。
 AOP（Aspect Oriented Programming）：面向切面编程，面向方面编程。（AOP是一种编程技术）
 AOP是对OOP的补充延伸。
 AOP底层使用的就是动态代理来实现的。
 Spring的AOP使用的动态代理是：JDK动态代理 + CGLIB动态代理技术。Spring在这两种动态代理中灵活切换，如果是代理接口，会默认使用JDK动态代理，如果要代理某个类，这个类没有实现接口，就会切换使用CGLIB。当然，你也可以强制通过一些配置让Spring只使用CGLIB。
 
-## 15.1 AOP介绍
+### （一）AOP介绍
 一般一个系统当中都会有一些系统服务，例如：日志、事务管理、安全等。这些系统服务被称为：**交叉业务**
 这些**交叉业务**几乎是通用的，不管你是做银行账户转账，还是删除用户数据。日志、事务管理、安全，这些都是需要做的。
 如果在每一个业务处理过程当中，都掺杂这些交叉业务代码进去的话，存在两方面问题：
@@ -8010,7 +8011,7 @@ Spring的AOP使用的动态代理是：JDK动态代理 + CGLIB动态代理技术
 
 
 
-## 15.2 AOP的七大术语
+### （二）AOP的七大术语
 ```java
 public class UserService{
     public void do1(){
@@ -8062,7 +8063,7 @@ public class UserService{
 通过下图，大家可以很好的理解AOP的相关术语：
 ![image.png](./images/1665735638342-44194599-66e2-4c02-a843-8a8b3ba5b0c8.png)
 
-## 15.3 切点表达式
+### （三）切点表达式
 切点表达式用来定义通知（Advice）往哪些方法上切入。
 切入点表达式语法格式：
 ```
@@ -8115,7 +8116,7 @@ execution(* com.powernode.mall..*(..))
 execution(* *(..))
 ```
 
-## 15.4 使用Spring的AOP
+### （四）使用Spring的AOP
 Spring对AOP的实现包括以下3种方式：
 
 - **第一种方式：Spring框架结合AspectJ框架实现的AOP，基于注解方式。**
@@ -8126,7 +8127,7 @@ Spring对AOP的实现包括以下3种方式：
 什么是AspectJ？（Eclipse组织的一个支持AOP的框架。AspectJ框架是独立于Spring框架之外的一个框架，Spring框架用了AspectJ） 
 AspectJ项目起源于帕洛阿尔托（Palo Alto）研究中心（缩写为PARC）。该中心由Xerox集团资助，Gregor Kiczales领导，从1997年开始致力于AspectJ的开发，1998年第一次发布给外部用户，2001年发布1.0 release。为了推动AspectJ技术和社团的发展，PARC在2003年3月正式将AspectJ项目移交给了Eclipse组织，因为AspectJ的发展和受关注程度大大超出了PARC的预期，他们已经无力继续维持它的发展。
 
-### 15.4.1 准备工作
+#### 准备工作
 使用Spring+AspectJ的AOP需要引入的依赖如下：
 ```xml
 <!--spring context依赖-->
@@ -8162,8 +8163,8 @@ Spring配置文件中添加context命名空间和aop命名空间
 </beans>
 ```
 
-### 15.4.2 基于AspectJ的AOP注解式开发
-#### 实现步骤
+#### 基于AspectJ的AOP注解式开发
+##### 实现步骤
 第一步：定义目标类以及目标方法
 ```java
 package com.powernode.spring6.service;
@@ -8285,7 +8286,7 @@ public class AOPTest {
 运行结果：
 ![5F9597E7-7930-4384-95C2-CF64C9DDA9F3.png](./images/1665843923087-e1116f09-2470-46cb-b21a-1526f62cab50.png)
 
-#### 通知类型
+##### 通知类型
 通知类型包括：
 
 - 前置通知：@Before 目标方法执行之前的通知
@@ -8395,7 +8396,7 @@ public class OrderService {
 通过测试得知，当发生异常之后，最终通知也会执行，因为最终通知@After会出现在finally语句块中。
 出现异常之后，**后置通知**和**环绕通知的结束部分**不会执行。
 
-#### 切面的先后顺序
+##### 切面的先后顺序
 我们知道，业务流程当中不一定只有一个切面，可能有的切面控制事务，有的记录日志，有的进行安全控制，如果多个切面的话，顺序如何控制：**可以使用@Order注解来标识切面类，为@Order注解的value指定一个整数型的数字，数字越小，优先级越高**。
 再定义一个切面类，如下：
 ```java
@@ -8490,7 +8491,7 @@ public class MyAspect {
 通过修改@Order注解的整数值来切换顺序，执行测试程序：
 ![5F9597E7-7930-4384-95C2-CF64C9DDA9F3.png](./images/1665893833282-2cbc59cc-15a5-44c4-bb20-cbdac65a750d.png)
 
-#### 优化使用切点表达式
+##### 优化使用切点表达式
 观看以下代码中的切点表达式：
 ```java
 package com.powernode.spring6.service;
@@ -8596,7 +8597,7 @@ public class MyAspect {
 执行测试程序：
 ![5F9597E7-7930-4384-95C2-CF64C9DDA9F3.png](https://cdn.nlark.com/yuque/0/2022/png/21376908/1665893833282-2cbc59cc-15a5-44c4-bb20-cbdac65a750d.png#averageHue=%23313131&clientId=u34f8a484-08bc-4&from=ui&height=323&id=SQAHo&originHeight=648&originWidth=994&originalType=binary&ratio=1&rotation=0&showTitle=false&size=145756&status=done&style=shadow&taskId=uabd655b1-4b27-47f9-8ee1-fd1dfe91e7f&title=&width=496)
 
-#### 全注解式开发AOP
+##### 全注解式开发AOP
 就是编写一个类，在这个类上面使用大量注解来代替spring的配置文件，spring配置文件消失了，如下：
 ```java
 package com.powernode.spring6.service;
@@ -8623,7 +8624,7 @@ public void testAOPWithAllAnnotation(){
 执行结果如下：
 ![5F9597E7-7930-4384-95C2-CF64C9DDA9F3.png](https://cdn.nlark.com/yuque/0/2022/png/21376908/1665893833282-2cbc59cc-15a5-44c4-bb20-cbdac65a750d.png#averageHue=%23313131&clientId=u34f8a484-08bc-4&from=ui&height=323&id=LSG4d&originHeight=648&originWidth=994&originalType=binary&ratio=1&rotation=0&showTitle=false&size=145756&status=done&style=shadow&taskId=uabd655b1-4b27-47f9-8ee1-fd1dfe91e7f&title=&width=496)
 
-### 15.4.3 基于XML配置方式的AOP（了解）
+#### 基于XML配置方式的AOP（了解）
 第一步：编写目标类
 ```java
 package com.powernode.spring6.service;
@@ -8704,7 +8705,7 @@ public class AOPTest3 {
 执行结果：
 ![5F9597E7-7930-4384-95C2-CF64C9DDA9F3.png](./images/1665902800121-49540c48-d6c2-4909-874d-e1a485e67ea5.png)
 
-## 15.5 AOP的实际案例：事务处理
+### （五）AOP的实际案例：事务处理
 项目中的事务控制是在所难免的。在一个业务流程当中，可能需要多条DML语句共同完成，为了保证数据的安全，这多条DML语句要么同时成功，要么同时失败。这就需要添加事务控制的代码。例如以下伪代码：
 ```java
 class 业务类1{
@@ -8937,7 +8938,7 @@ public class AOPTest2 {
 ![5F9597E7-7930-4384-95C2-CF64C9DDA9F3.png](./images/1665899075177-6660d491-06d4-4296-b69a-b54716179c9d.png)
 通过测试可以看到，所有的业务方法都添加了事务控制的代码。
 
-## 15.6 AOP的实际案例：安全日志
+### （六）AOP的实际案例：安全日志
 需求是这样的：项目开发结束了，已经上线了。运行正常。客户提出了新的需求：凡事在系统中进行修改操作的，删除操作的，新增操作的，都要把这个人记录下来。因为这几个操作是属于危险行为。例如有业务类和业务方法：
 ```java
 package com.powernode.spring6.biz;
@@ -9035,8 +9036,8 @@ public void testSecurity(){
 ```
 执行结果：
 ![5F9597E7-7930-4384-95C2-CF64C9DDA9F3.png](./images/1665901327786-9bfab382-61a3-4d1e-abe5-728b242eb3a2.png)
-# 十六、Spring对事务的支持
-## 16.1 事务概述
+## 十六、Spring对事务的支持
+### （一）事务概述
 
 - 什么是事务
    - 在一个业务流程当中，通常需要多条DML（insert delete update）语句共同联合才能完成，这多条DML语句必须同时成功，或者同时失败，这样才能保证数据的安全。
@@ -9053,7 +9054,7 @@ public void testSecurity(){
    - I 隔离性：事务和事务之间因为有隔离性，才可以保证互不干扰。
    - D 持久性：持久性是事务结束的标志。
 
-## 16.2 引入事务场景
+### （二）引入事务场景
 以银行账户转账为例学习事务。两个账户act-001和act-002。act-001账户向act-002账户转账10000，必须同时成功，或者同时失败。（一个减成功，一个加成功， 这两条update语句必须同时成功，或同时失败。）
 连接数据库的技术采用Spring框架的JdbcTemplate。
 采用三层架构搭建：
@@ -9130,19 +9131,19 @@ public void testSecurity(){
 </project>
 ```
 
-### 第一步：准备数据库表
+#### 第一步：准备数据库表
 表结构：
 ![image.png](./images/1666496097440-75d21db2-588b-4f6a-bd40-149c3de6f27d.png)
 表数据：
 ![image.png](./images/1666496136146-5cc1d848-0ad4-425d-a1fc-8b59b5d0b91f.png)
-### 第二步：创建包结构
+#### 第二步：创建包结构
 com.powernode.bank.pojo
 com.powernode.bank.service
 com.powernode.bank.service.impl
 com.powernode.bank.dao
 com.powernode.bank.dao.impl
 
-### 第三步：准备POJO类
+#### 第三步：准备POJO类
 ```java
 package com.powernode.bank.pojo;
 
@@ -9191,7 +9192,7 @@ public class Account {
 
 ```
 
-### 第四步：编写持久层
+#### 第四步：编写持久层
 ```java
 package com.powernode.bank.dao;
 
@@ -9261,7 +9262,7 @@ public class AccountDaoImpl implements AccountDao {
 
 ```
 
-### 第五步：编写业务层
+#### 第五步：编写业务层
 ```java
 package com.powernode.bank.service;
 
@@ -9325,7 +9326,7 @@ public class AccountServiceImpl implements AccountService {
 
 ```
 
-### 第六步：编写Spring配置文件
+#### 第六步：编写Spring配置文件
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -9350,7 +9351,7 @@ public class AccountServiceImpl implements AccountService {
 </beans>
 ```
 
-### 第七步：编写表示层（测试程序）
+#### 第七步：编写表示层（测试程序）
 ```java
 package com.powernode.spring6.test;
 
@@ -9386,7 +9387,7 @@ public class BankTest {
 数据变化：
 ![image.png](./images/1666497727323-b2ca34c9-99c6-4b23-8d3b-8dbe3009d3e9.png)
 
-### 模拟异常
+#### 模拟异常
 ```java
 package com.powernode.bank.service.impl;
 
@@ -9439,15 +9440,15 @@ public class AccountServiceImpl implements AccountService {
 ![image.png](./images/1666497824308-bdd8f11f-8f99-4195-81c4-c37721627f4c.png)
 **丢了1万。**
 
-## 16.3 Spring对事务的支持
-### Spring实现事务的两种方式
+### （三）Spring对事务的支持
+#### Spring实现事务的两种方式
 
 - 编程式事务
    - 通过编写代码的方式来实现事务的管理。
 - 声明式事务
    - 基于注解方式
    - 基于XML配置方式
-### Spring事务管理API
+#### Spring事务管理API
 Spring对事务的管理底层实现方式是基于AOP实现的。采用AOP的方式进行了封装。所以Spring专门针对事务开发了一套API，API的核心接口如下：
 ![image.png](./images/1666504216275-1b6a9ac4-6958-4cdf-9323-7a79a08d059d.png)
 PlatformTransactionManager接口：spring事务管理器的核心接口。在**Spring6**中它有两个实现：
@@ -9457,7 +9458,7 @@ PlatformTransactionManager接口：spring事务管理器的核心接口。在**S
 
 如果要在Spring6中使用JdbcTemplate，就要使用DataSourceTransactionManager来管理事务。（Spring内置写好了，可以直接用。）
 
-### 声明式事务之注解实现方式
+#### 声明式事务之注解实现方式
 
 - 第一步：在spring配置文件中配置事务管理器。
 ```xml
@@ -9542,8 +9543,8 @@ public class AccountServiceImpl implements AccountService {
 ![image.png](https://cdn.nlark.com/yuque/0/2022/png/21376908/1666505321919-85dd9adb-bceb-49ef-826f-5a3ddf7699a0.png#averageHue=%23f3f2f0&clientId=uae187c3b-e934-4&from=paste&height=130&id=F4ohV&originHeight=130&originWidth=362&originalType=binary&ratio=1&rotation=0&showTitle=false&size=8347&status=done&style=shadow&taskId=u144a0931-0247-4320-aee2-fd431d1bcd8&title=&width=362)
 通过测试，发现数据没有变化，事务起作用了。
 
-### 事务属性
-#### 事务属性包括哪些
+#### 事务属性
+##### 事务属性包括哪些
 ![image.png](./images/1666506552984-8a4f9d42-73ba-4ded-853d-564d27340db5.png)
 事务中的重点属性：
 
@@ -9554,7 +9555,7 @@ public class AccountServiceImpl implements AccountService {
 - 设置出现哪些异常回滚事务
 - 设置出现哪些异常不回滚事务
 
-#### 事务传播行为
+##### 事务传播行为
 什么是事务的传播行为？
 在service类中有a()方法和b()方法，a()方法上有事务，b()方法上也有事务，当a()方法执行过程中调用了b()方法，事务是如何传递的？合并到一个事务里？还是开启一个新的事务？这就是事务传播行为。
 事务传播行为在spring框架中被定义为枚举类型：
@@ -9605,7 +9606,7 @@ public void save(Account act) {
 }
 ```
 **一定要集成Log4j2日志框架，在日志信息中可以看到更加详细的信息。**
-#### 事务隔离级别
+##### 事务隔离级别
 事务隔离级别类似于教室A和教室B之间的那道墙，隔离级别越高表示墙体越厚。隔音效果越好。
 数据库中读取数据存在的三大问题：（三大读问题）
 
@@ -9733,7 +9734,7 @@ public void testIsolation2(){
 ```
 通过执行结果可以清晰的看出隔离级别不同，执行效果不同。
 
-#### 事务超时
+##### 事务超时
 代码如下：
 ```java
 @Transactional(timeout = 10)
@@ -9769,7 +9770,7 @@ public void save(Account act) {
 ```
 **当然，如果想让整个方法的所有代码都计入超时时间的话，可以在方法最后一行添加一行无关紧要的DML语句。**
 
-#### 只读事务
+##### 只读事务
 代码如下：
 ```java
 @Transactional(readOnly = true)
@@ -9778,20 +9779,20 @@ public void save(Account act) {
 该特性的作用是：**启动spring的优化策略。提高select语句执行效率。**
 如果该事务中确实没有增删改操作，建议设置为只读事务。
 
-#### 设置哪些异常回滚事务
+##### 设置哪些异常回滚事务
 代码如下：
 ```java
 @Transactional(rollbackFor = RuntimeException.class)
 ```
 表示只有发生RuntimeException异常或该异常的子类异常才回滚。
-#### 设置哪些异常不回滚事务
+##### 设置哪些异常不回滚事务
 代码如下：
 ```java
 @Transactional(noRollbackFor = NullPointerException.class)
 ```
 表示发生NullPointerException或该异常的子类异常不回滚，其他异常则回滚。
 
-### 事务的全注解式开发
+#### 事务的全注解式开发
 编写一个类来代替配置文件，代码如下：
 ```java
 package com.powernode.bank;
@@ -9863,7 +9864,7 @@ public void testNoXml(){
 数据库表中数据：
 ![image.png](./images/1666511460275-5ede53ce-9ad1-4bce-935a-32436a46c83a.png)
 
-### 声明式事务之XML实现方式
+#### 声明式事务之XML实现方式
 配置步骤：
 
 - 第一步：配置事务管理器
@@ -9952,8 +9953,8 @@ public void testTransferXml(){
 通过测试可以看到配置XML已经起作用了。
 
 
-# 十七、Spring6整合JUnit5
-## 17.1 Spring对JUnit4的支持
+## 十七、Spring6整合JUnit5
+### （一）Spring对JUnit4的支持
 准备工作：
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -10096,7 +10097,7 @@ Spring提供的方便主要是这几个注解：
 @ContextConfiguration("classpath:spring.xml")
 在单元测试类上使用这两个注解之后，在单元测试类中的属性上可以使用@Autowired。比较方便。
 
-## 17.2 Spring对JUnit5的支持
+### （二）Spring对JUnit5的支持
 引入JUnit5的依赖，Spring对JUnit支持的依赖还是：spring-test，如下：
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -10176,8 +10177,8 @@ public class SpringJUnit5Test {
 在JUnit5当中，可以使用Spring提供的以下两个注解，标注到单元测试类上，这样在类当中就可以使用@Autowired注解了。
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration("classpath:spring.xml")
-# 十八、Spring6集成MyBatis3.5
-## 18.1 实现步骤
+## 十八、Spring6集成MyBatis3.5
+### （一）实现步骤
 
 - 第一步：准备数据库表
    - 使用t_act表（账户表）
@@ -10224,7 +10225,7 @@ public class SpringJUnit5Test {
       - 注入事务管理器
 - 第十一步：编写测试程序，并添加事务，进行测试
 
-## 18.2 具体实现
+### （二）具体实现
 
 - 第一步：准备数据库表
 
@@ -10675,7 +10676,7 @@ public class SMTest {
 ```
 **最后大家别忘了测试事务！！！！**
 
-## 18.3 Spring配置文件的import
+### （三）Spring配置文件的import
 spring配置文件有多个，并且可以在spring的核心配置文件中使用import进行引入，我们可以将组件扫描单独定义到一个配置文件中，如下：
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -10705,30 +10706,30 @@ spring配置文件有多个，并且可以在spring的核心配置文件中使�
 **注意：在实际开发中，service单独配置到一个文件中，dao单独配置到一个文件中，然后在核心配置文件中引入，养成好习惯。**
 
 
-# 十九、Spring中的八大模式
-## 19.1 简单工厂模式
+## 十九、Spring中的八大模式
+### （一）简单工厂模式
 BeanFactory的getBean()方法，通过唯一标识来获取Bean对象。是典型的简单工厂模式（静态工厂模式）；
-## 19.2 工厂方法模式
+### （二）工厂方法模式
 FactoryBean是典型的工厂方法模式。在配置文件中通过factory-method属性来指定工厂方法，该方法是一个实例方法。
-## 19.3 单例模式
+### （三）单例模式
 Spring用的是双重判断加锁的单例模式。请看下面代码，我们之前讲解Bean的循环依赖的时候见过：
 ![image.png](./images/1666663352271-4ba8d737-1e32-4f0e-b01a-aa305ad3abea.png)
 
-## 19.4 代理模式
+### （四）代理模式
 Spring的AOP就是使用了动态代理实现的。
-## 19.5 装饰器模式
+### （五）装饰器模式
 JavaSE中的IO流是非常典型的装饰器模式。
 Spring 中配置 DataSource 的时候，这些dataSource可能是各种不同类型的，比如不同的数据库：Oracle、SQL Server、MySQL等，也可能是不同的数据源：比如apache 提供的org.apache.commons.dbcp.BasicDataSource、spring提供的org.springframework.jndi.JndiObjectFactoryBean等。
 这时，能否在尽可能少修改原有类代码下的情况下，做到动态切换不同的数据源？此时就可以用到装饰者模式。
 Spring根据每次请求的不同，将dataSource属性设置成不同的数据源，以到达切换数据源的目的。
 **Spring中类名中带有：Decorator和Wrapper单词的类，都是装饰器模式。**
 
-## 19.6 观察者模式
+### （六）观察者模式
 定义对象间的一对多的关系，当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并自动更新。Spring中观察者模式一般用在listener的实现。
 Spring中的事件编程模型就是观察者模式的实现。在Spring中定义了一个ApplicationListener接口，用来监听Application的事件，Application其实就是ApplicationContext，ApplicationContext内置了几个事件，其中比较容易理解的是：ContextRefreshedEvent、ContextStartedEvent、ContextStoppedEvent、ContextClosedEvent
-## 19.7 策略模式
+### （七）策略模式
 策略模式是行为性模式，调用不同的方法，适应行为的变化 ，强调父类的调用子类的特性 。
 getHandler是HandlerMapping接口中的唯一方法，用于根据请求找到匹配的处理器。
 比如我们自己写了AccountDao接口，然后这个接口下有不同的实现类：AccountDaoForMySQL，AccountDaoForOracle。对于service来说不需要关心底层具体的实现，只需要面向AccountDao接口调用，底层可以灵活切换实现，这就是策略模式。
-## 19.8 模板方法模式
+### （八）模板方法模式
 Spring中的JdbcTemplate类就是一个模板类。它就是一个模板方法设计模式的体现。在模板类的模板方法execute中编写核心算法，具体的实现步骤在子类中完成。

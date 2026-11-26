@@ -1,8 +1,8 @@
 # Spring Util
 
-## 日志类库
+## 一、日志类库
 
-### 日志系统
+### （一）日志系统
 
 #### java.util.logging (JUL)
 
@@ -56,7 +56,7 @@ logback提供了对日志的HTTP访问功能
 
 二者都能够适配slf4j，logback与slf4j的适配应该会更好一些，毕竟省掉了一层适配库
 
-### 日志门面
+### （二）日志门面
 
 日志门面是一种提供统一日志接口的抽象层，它不负责实际的日志记录工作，而是充当应用程序与具体日志实现（如Logback、Log4j）之间的桥梁。其主要作用是让应用程序代码不直接依赖于具体的日志实现，从而能在不修改代码的情况下灵活地切换底层日志框架，解耦应用与日志系统的强耦合性
 
@@ -72,7 +72,7 @@ slf4j不需要使用logger.isDebugEnabled()来解决日志因为字符拼接产�
 
 >slf4j 库类似于 Apache Common-Logging。但是，他在编译时静态绑定真正的日志库。这点似乎很麻烦，其实也不过是导入桥接 jar 包而已
 
-### 日志库使用
+### （三）日志库使用
 
 使用日志解决方案基本可分为三步：引入 jar 包、配置、使用 API
 
@@ -496,7 +496,7 @@ public class JclTest {
 }
 ```
 
-## JSON类库
+## 二、JSON类库
 
 Java中并没有内置JSON的解析，因此使用JSON需要借助第三方类库。下面是几个常用的 JSON 解析类库：
 
@@ -504,7 +504,7 @@ Java中并没有内置JSON的解析，因此使用JSON需要借助第三方类�
 2. Jackson: 社区十分活跃且更新速度很快
 3. Gson: 谷歌开发的 JSON 库，功能十分全面
 
-### FastJson使用
+### （一）FastJson使用
 
 Fastjson 是一个 Java 库，可以将 Java 对象转换为 JSON 格式，当然它也可以将 JSON 字符串转换为 Java 对象
 
@@ -613,7 +613,7 @@ public static class VO {
 
 > FastJson存在许多漏洞，尽量不要使用
 
-### JackSon的使用
+### （二）JackSon的使用
 
 #### 依赖配置
 
@@ -680,11 +680,11 @@ public void toObj() throws JsonParseException, JsonMappingException, IOException
 - @JsonValue: 标注方法，用以替代缺省的方法，由该方法来完成json的字符输出
 - @JsonFormat(pattern = "yyyy-MM-dd")： 设置日期格式
 
-## Lombok工具库
+## 三、Lombok工具库
 
 Lombok是一款非常实用Java工具，可用来帮助开发人员消除Java的冗长代码，尤其是对于简单的Java对象（POJO）。实际上我并不推荐使用Lombok（不主动使用它）, 但是因为它有着很大的使用量，我们仍然有必要掌握它，不仅知道如何使用和它解决的问题，还要知道它的坑
 
-### Lombok配置
+### （一）Lombok配置
 
 ```xml
 <dependency>
@@ -695,7 +695,7 @@ Lombok是一款非常实用Java工具，可用来帮助开发人员消除Java的
 </dependency>
 ```
 
-### Lombok注解说明
+### （二）Lombok注解说明
 
 - val：用在局部变量前面，相当于将变量声明为final
 

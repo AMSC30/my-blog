@@ -1,4 +1,4 @@
-# Spring MVC
+# Spring MVC 学习文档
 MVC架构模式相关课程，在老杜的JavaWeb课程中已经详细的讲解了，如果没有学过的，可以看这个视频：[https://www.bilibili.com/video/BV1Z3411C7NZ](https://www.bilibili.com/video/BV1Z3411C7NZ/?share_source=copy_web&vd_source=ec35128d1000684f9b28e503d6278a41)
 MVC是一种软件架构模式（是一种软件架构设计思想，不止Java开发中用到，其它语言也需要用到），它将应用分为三块：
 
@@ -28,8 +28,8 @@ MVC架构模式的描述：前端浏览器发送请求给web服务器，web服�
 
 MVC 和三层模型都采用了分层结构来设计应用程序，都是降低耦合度，提高扩展力，提高组件复用性。区别在于：他们的关注点不同，三层模型更加关注业务逻辑组件的划分。MVC架构模式关注的是整个应用程序的层次关系和分离思想。现代的开发方式大部分都是MVC架构模式结合三层模型一起用。
 
-# 什么是SpringMVC
-## SpringMVC概述
+## 一、什么是SpringMVC
+### （一）SpringMVC概述
 SpringMVC是一个实现了MVC架构模式的Web框架，底层基于Servlet实现。SpringMVC已经将MVC架构模式实现了，因此只要我们是基于SpringMVC框架写代码，编写的程序就是符合MVC架构模式的。（**MVC的架子搭好了，我们只需要添添补补**）Spring框架中有一个子项目叫做Spring Web，Spring Web子项目当中包含很多模块，例如：
 - Spring MVC
 - Spring WebFlux
@@ -43,7 +43,7 @@ SpringMVC是一个实现了MVC架构模式的Web框架，底层基于Servlet实�
 ![163550G63-0.png](./images/1710215881989-618986f1-11c4-459a-8eaa-b58c4ee28d19.png)
 
 
-## SpringMVC帮我们做了什么
+### （二）SpringMVC帮我们做了什么
 
 SpringMVC框架帮我们做了什么，与纯粹的Servlet开发有什么区别？
 
@@ -55,7 +55,7 @@ SpringMVC框架帮我们做了什么，与纯粹的Servlet开发有什么区别�
 
 总之，与Servlet开发相比，SpringMVC框架可以帮我们节省很多时间和精力，减少代码的复杂度，更加专注于业务开发。同时，也提供了更多的功能和扩展性，可以更好地满足企业级应用的开发需求。
 
-## SpringMVC框架的特性
+### （三）SpringMVC框架的特性
 1.  轻量级：相对于其他Web框架，Spring MVC框架比较小巧轻便。（只有几个几百KB左右的Jar包文件） 
 2.  模块化：请求处理过程被分成多个模块，以模块化的方式进行处理。
    1. 控制器模块：Controller
@@ -70,7 +70,7 @@ SpringMVC框架帮我们做了什么，与纯粹的Servlet开发有什么区别�
    1. Spring MVC框架基于约定大于配置的原则，对常用的配置约定进行自动化配置。
 7.  灵活性：Spring MVC框架支持多种视图技术，如JSP、FreeMarker、Thymeleaf、FreeMarker等，针对不同的视图配置不同的视图解析器即可。
 
-# 本套教程相关版本
+## 二、本套教程相关版本
 
 - JDK版本：Java21
 - Maven版本：3.9.6
@@ -80,8 +80,8 @@ SpringMVC框架帮我们做了什么，与纯粹的Servlet开发有什么区别�
 - IDEA版本：2023.3
 - Thymeleaf版本：3.1.2
 
-# 第一个SpringMVC程序
-## 创建Maven模块
+## 三、第一个SpringMVC程序
+### （一）创建Maven模块
 第一步：创建Empty Project，起名：springmvc。
 
 ![image.png](./images/1710230195763-9f5da726-de76-4ba3-9297-c912390a4df3.png)
@@ -131,7 +131,7 @@ SpringMVC框架帮我们做了什么，与纯粹的Servlet开发有什么区别�
 </dependencies>
 ```
 
-## 添加web支持
+### （二）添加web支持
 第一步：在main目录下创建一个webapp目录
 ![image.png](./images/1710236651417-5d2d8216-0848-41b8-9dcd-82daf9928e60.png)
 第二步：添加web.xml配置文件
@@ -143,7 +143,7 @@ SpringMVC框架帮我们做了什么，与纯粹的Servlet开发有什么区别�
 
 ![image.png](./images/1710236989434-41f9727a-6944-40ee-899c-3aa58fa1904f.png)
 
-## 配置web.xml文件
+### （三）配置web.xml文件
 Spring MVC是一个web框架，在javaweb中谁来负责接收请求，处理请求，以及响应呢？当然是Servlet。在SpringMVC框架中已经为我们写好了一个Servlet，它的名字叫做：DispatcherServlet，我们称其为前端控制器。既然是Servlet，那么它就需要在web.xml文件中进行配置：
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -177,7 +177,7 @@ DispatcherServlet是SpringMVC框架为我们提供的最核心的类，它是整
 4.  渲染视图：DispatcherServlet将调用视图引擎，将模型对象呈现为用户可以查看的HTML页面。
 5.  返回响应给客户端：DispatcherServlet将为用户生成的响应发送回浏览器，响应可以包括表单、JSON、XML、HTML以及其它类型的数。
 
-## 编写控制器FirstController
+### （四）编写控制器FirstController
 DispatcherServlet接收到请求之后，会根据请求路径分发到对应的Controller，Controller来负责处理请求的核心业务。在SpringMVC框架中Controller是一个普通的Java类（一个普通的POJO类，不需要继承任何类或实现任何接口），需要注意的是：POJO类要纳入IoC容器来管理，POJO类的生命周期由Spring来管理，因此要使用注解标注：
 ```java
 package com.powernode.springmvc.controller;
@@ -197,7 +197,7 @@ public class FirstController {
 
 ```
 
-## 配置springmvc-servlet.xml文件
+### （五）配置springmvc-servlet.xml文件
 SpringMVC框架有它自己的配置文件，该配置文件的名字默认为：\<servlet-name>-servlet.xml，默认存放的位置是WEB-INF 目录下：
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -246,7 +246,7 @@ SpringMVC框架有它自己的配置文件，该配置文件的名字默认为�
 - FreeMarker视图解析器：FreeMarkerViewResolver
 - Velocity视图解析器：VelocityViewResolver
 
-## 提供视图
+### （六）提供视图
 在WEB-INF目录下新建templates目录，在templates目录中新建html文件，例如：first.html，并提供以下代码。
 ```html
 <!DOCTYPE html>
@@ -266,7 +266,7 @@ SpringMVC框架有它自己的配置文件，该配置文件的名字默认为�
 对于每一个Thymeleaf文件来说 xmlns:th="[http://www.thymeleaf.org"](http://www.thymeleaf.org") 是必须要写的，为了方便后续开发，可以将其添加到html模板文件中：
 ![image.png](./images/1710310831388-377e7bc4-f5b2-4fa3-9410-d90bfdd894b8.png)
 
-## 控制器FirstController处理请求返回逻辑视图名称
+### （七）控制器FirstController处理请求返回逻辑视图名称
 ```java
 package com.powernode.springmvc.controller;
 
@@ -291,7 +291,7 @@ public class FirstController {
 }
 ```
 
-## 测试
+### （八）测试
 第一步：配置Tomcat服务。
 
 ![image.png](./images/1710311594124-3fb7be8b-9029-4b30-990c-78d2233fb404.png)
@@ -305,7 +305,7 @@ public class FirstController {
 后端控制台输出：
 ![image.png](./images/1710312475793-dfb94231-5efe-4a72-840f-63d72143d47f.png)
 
-## 执行流程总结
+### （九）执行流程总结
 
 1. 浏览器发送请求：http://localhost:8080/springmvc/haha
 2. SpringMVC的前端控制器DispatcherServlet接收到请。
@@ -315,7 +315,7 @@ public class FirstController {
 6. 视图解析器找）/WEB-INF/templates/first.html 文件，并进行解析，生成视图解析对象返回给前端控制器DispatcherServlet
 7. 前端控制器DispatcherServlet响应结果到浏览器。
 
-## 一个Controller可以编写多个方法
+### （十）一个Controller可以编写多个方法
 一个Controller可以提供多个方法，每个方法通常是处理对应的请求，例如：
 ```java
 @Controller
@@ -373,8 +373,8 @@ public class FirstController {
 点击超链接：other请求
 ![image.png](./images/1710313367394-acfcdb9e-576c-4cc2-8d08-2858854a947e.png)
 
-# 第二个SpringMVC程序
-## 创建Maven模块
+## 四、第二个SpringMVC程序
+### （一）创建Maven模块
 
 1. pom.xml文件中添加依。
    1. springmvc依赖
@@ -382,13 +382,13 @@ public class FirstController {
    3. servlet依赖（scope为provided）   4. thymeleaf与spring6整合依赖
 2. 打包方式war
 
-## 添加web支持
+### （二）添加web支持
 ![image.png](./images/1710315550290-18c819de-15fb-4653-a242-8ac1c8d1255d.png)
 webapp目录没有小蓝点怎么办？添加web支持
 ![image.png](./images/1710315591600-e1e8f89d-9731-40ee-b601-04c8b2923258.png)
 ![image.png](./images/1710315690201-7d425088-0775-4e64-97a3-e33c09374add.png)
 
-## 配置web.xml文件
+### （三）配置web.xml文件
 重点：SpringMVC配置文件的名字和路径是可以手动设置的，如下：
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -417,7 +417,7 @@ webapp目录没有小蓝点怎么办？添加web支持
 **通过\<init-param>来设置SpringMVC配置文件的路径和名字。在DispatcherServlet的init方法执行时设置的**
 **\<load-on-startup>1\</load-on-startup>建议加上，这样可以提高用户第一次访问的效率。表示在web服务器启动时初始化DispatcherServlet。*
 
-## 编写IndexController
+### （四）编写IndexController
 ```java
 package com.powernode.springmvc.controller;
 
@@ -441,11 +441,11 @@ public class IndexController {
 ```
 表示请求路径如果是：[http://localhost:8080/springmvc/](http://localhost:8080/springmvc/) ，则进入 /WEB-INF/templates/index.html 页面。**这就是项目的首页效果！！！！**
 
-## 在resources目录下配置springmvc.xml文件
+### （五）在resources目录下配置springmvc.xml文件
 ![image.png](./images/1710316235461-25d719f5-5b8f-4600-922a-8568d9cd63dc.png)
 配置内容和之前一样，一个是视图解析器，一个是组件扫描。
 
-## 提供视图
+### （六）提供视图
 ![image.png](./images/1710316353838-aac1cd57-12e3-47e4-8b73-2ea2a07a0954.png)
 ```html
 <!DOCTYPE html>
@@ -460,19 +460,20 @@ public class IndexController {
 </html>
 ```
 
-## 测试
+### （七）测试
 部署到web服务器，启动web服务器，打开浏览器，在地址栏上输入：[http://localhost:8080/springmvc/](http://localhost:8080/springmvc/)
 ![image.png](./images/1710317491301-4104920d-3537-40d1-b950-2ad1f3398a2d.png)
 
-# RequestMapping的作。`@RequestMapping` 注解。
+## 五、RequestMapping的作用
+`@RequestMapping` 注解。
 Spring MVC 框架中的一个控制器映射注解，用于将请求映射到相应的处理方法上。具体来说，它可以将指定 URL 的请求绑定到一个特定的方法或类上，从而实现对请求的处理和响应。
 
-# RequestMapping的出现位。
+## 六、RequestMapping的出现位置
 
 ![image.png](./images/1710318777635-df02afe3-e065-4a05-877e-3a6f8a6eea4e.png)
 通过RequestMapping的源码可以看到RequestMapping注解只能出现在类上或者方法上。
 
-# 类上与方法上结合使用
+## 七、类上与方法上结合使用
 我们先来看，在同一个web应用中，是否可以有两个完全一样的RequestMapping。测试一下：假设两个RequestMapping，其中一个是展示用户详细信息，另一个是展示商品详细信息。提供两个Controller，一个是UserController，另一个是ProductController。如下：
 ```java
 package com.powernode.springmvc.controller;
@@ -532,7 +533,8 @@ com.powernode.springmvc.controller.ProductController#toDetail() mapped.
 - 第一种方案：将方法上RequestMapping的映射路径修改的不一样。
 - 第二种方案：在类上添加RequestMapping的映射路径，以类上的RequestMapping作为命名空间，来加以区分两个不同的映射。
 
-## 第一种方。将方法上RequestMapping的映射路径修改的不一样。
+### （一）第一种方案
+将方法上RequestMapping的映射路径修改的不一样。
 
 ```java
 @RequestMapping("/user/detail")
@@ -593,7 +595,8 @@ public String toDetail(){
 ![image.png](./images/1710323998528-e38bedfd-8915-4dd5-a5ff-47c7f65df143.png)
 ![image.png](./images/1710324010676-719ba465-0cc1-49bf-a9e6-3d1375dfdc65.png)
 
-## 第二种方案在类上和方法上都使用RequestMapping注解来进行路径的映射。假设在类上映射的路径是"/a"，在方法上映射的路径是"/b"，那么整体表示映射的路径就是"/a/b"
+### （二）第二种方案
+在类上和方法上都使用RequestMapping注解来进行路径的映射。假设在类上映射的路径是"/a"，在方法上映射的路径是"/b"，那么整体表示映射的路径就是"/a/b"
 在第一种方案中，假设UserController类中有很多方法，每个方法。RequestMapping注解中都需要以"/user"开始，显然比较啰嗦，干脆将"/user"提升到类级别上，例如：```java
 package com.powernode.springmvc.controller;
 
@@ -642,9 +645,9 @@ public class ProductController {
 ```
 经过测试，程序可以正常执行！！！
 
-# RequestMapping注解的value属性
+## 八、RequestMapping注解的value属性
 
-## value属性的使用
+### （一）value属性的使用
 value属性是该注解最核心的属性，value属性填写的是请求路径，也就是说通过该请求路径与对应的控制器的方法绑定在一起。另外通过源码可以看到value属性是一个字符串数组。
 
 ![image.png](./images/1710329488513-948e1e58-9984-458f-9c01-75601de3c0c8.png)
@@ -712,7 +715,7 @@ public class RequestMappingTestController {
 ![image.png](./images/1710380869186-247c7c9d-4fa7-4896-91ac-16c227cf0751.png)
 ![image.png](./images/1710380880908-39caa3a2-020d-4f4b-821d-9a14ab6cfb03.png)
 
-## Ant风格的value
+### （二）Ant风格的value
 value是可以用来匹配路径的，路径支持模糊匹配，我们把这种模糊匹配称之为Ant风格。关于路径中的通配符包括：
 
 - ?，代表任意一个字。
@@ -809,7 +812,8 @@ public String testValueAnt(){
 ![image.png](./images/1710410734275-31609763-9ca9-46ec-b8d4-539612055ffe.png)
 ![image.png](./images/1710410746239-dcb5b607-28e9-4996-88b6-4e94b411cc6f.png)
 
-## value中的占位符（重点。到目前为止，我们的请求路径是这样的格式：uri）name1=value1&name2=value2&name3=value3
+### （三）value中的占位符（重点）
+到目前为止，我们的请求路径是这样的格式：uri）name1=value1&name2=value2&name3=value3
 其实除了这种方式，还有另外一种格式的请求路径，格式为：uri/value1/value2/value3，我们将这样的请求路径叫。
 RESTful 风格的请求路径。
 RESTful风格的请求路径在现代的开发中使用较多。
@@ -858,9 +862,9 @@ public String testRESTful(
 ![image.png](./images/1710414717194-86932dc5-5c6c-46b5-acb0-ab04778051ad.png)
 ![image.png](./images/1710414728167-7b3f3348-feb3-4b62-89c4-047c30e6f3ee.png)
 
-# RequestMapping注解的method属性
+## 九、RequestMapping注解的method属性
 
-## method属性的作用
+### （一）method属性的作用
 在Servlet当中，如果后端要求前端必须发送一个post请求，后端可以通过重写doPost方法来实现。后端要求前端必须发送一个get请求，后端可以通过重写doGet方法来实现。当重写的方法是doPost时，前端就必须发送post请求，当重写doGet方法时，前端就必须发送get请求。如果前端发送请求的方式和后端的处理方式不一致时，会出现405错误。
 HTTP状态码405，这种机制的作用是：限制客户端的请求方式，以保证服务器中数据的安全。
 假设后端程序要处理的请求是一个登录请求，为了保证登录时的用户名和密码不被显示到浏览器的地址栏上，后端程序有义务要求前端必须发送一个post请求，如果前端发送get请求，则应该拒绝。
@@ -936,7 +940,7 @@ public String testMethod(){
 
 **因此，可以看出，对于RequestMapping注解来说，多一个属性，就相当于多了一个映射的条件，如果value和method属性都有，则表示只有前端发送的请求路径 + 请求方式都满足时才能与控制器上的方法建立映射关系，只要有一个不满足，则无法建立映射关系。例如：@RequestMapping(value="/login", method = RequestMethod.POST) 表示当前端发送的请求路径为/login，并且发送请求的方式是POST的时候才会建立映射关系。如果前端发送的是get请求，或者前端发送的请求路径不是 /login，则都是无法建立映射的**
 
-## 衍生Mapping
+### （二）衍生Mapping
 对于以上的程序来说，SpringMVC提供了另一个注解，使用这个注解更加的方便，它就是：PostMapping，使用该注解时，不需要指定method属性，因为它默认采用的就是POST处理方式：修改RequestMappingTestController代码如下
 ```java
 //@RequestMapping(value="/login", method = RequestMethod.POST)
@@ -957,7 +961,8 @@ public String testMethod(){
 - **PatchMapping**：要求前端必须发送patch请求
 
 
-## web的请求方。前端向服务器发送请求的方式包括哪些？共9种，?种常用，后面作为了解。
+### （三）web的请求方式
+前端向服务器发送请求的方式包括哪些？共9种，?种常用，后面作为了解。
 - **GET：获取资源，只允许读取数据，不影响数据的状态和功能。使。
 URL 中传递参数或者在 HTTP 请求的头部使用参数，服务器返回请求的资资源**
 - **POST：向服务器提交资源，可能还会改变数据的状态和功能。通过表单等方式提交请求体，服务器接收请求体后，进行数据处理**
@@ -1013,7 +1018,8 @@ public String testMethod(){
 ![image.png](./images/1710388055974-40f19d04-9b29-459e-9821-f330066e1e2c.png)
 
 
-## GET和POST的区别在之前发布的JavaWEB视频中对HTTP请求协议的GET和POST进行了详细讲解，这里就不再赘述，大致回顾一下。HTTP请求协议之GET请求。
+### （四）GET和POST的区别
+在之前发布的JavaWEB视频中对HTTP请求协议的GET和POST进行了详细讲解，这里就不再赘述，大致回顾一下。HTTP请求协议之GET请求。
 
 ```
 GET /springmvc/login?username=lucy&userpwd=1111 HTTP/1.1                           请求。Host: localhost:8080                                                                    请求。Connection: keep-alive
@@ -1060,7 +1066,7 @@ username=lisi&userpwd=123                                                       
 
 ```
 
-### 区别是什
+#### 区别是什么
 1. get请求发送数据的时候，数据会挂在URI的后面，并且在URI后面添加一个?”，"?"后面是数据。这样会导致发送的数据回显在浏览器的地址栏上。
 [http://localhost:8080/springmvc/login?username=zhangsan&userpwd=1111](http://localhost:8080/servlet05/getServlet?username=zhangsan&userpwd=1111)
 
@@ -1074,7 +1080,7 @@ username=lisi&userpwd=123                                                       
 9. get请求支持缓存。也就是说当第二次发送get请求时，会走浏览器上次的缓存结果，不再真正的请求服务器。（有时需要避免，怎么避免：在get请求路径后添加时间戳。
 10. post请求不支持缓存。每一次发送post请求都会真正的走服务器。
 
-### 怎么选择
+#### 怎么选择
 
 1. 如果你是想从服务器上获取资源，建议使用GET请求，如果你这个请求是为了向服务器提交数据，建议使用POST请求。
 2. 大部分的form表单提交，都是post方式，因为form表单中要填写大量的数据，这些数据是收集用户的信息，一般是需要传给服务器，服务器将这些数据保。修改等。
@@ -1082,9 +1088,9 @@ username=lisi&userpwd=123                                                       
 4. 做文件上传，一定是post请求。要传的数据不是普通文本。
 5. 其他情况大部分都是使用get请求。
 
-# RequestMapping注解的params属性
+## 十、RequestMapping注解的params属性
 
-## params属性的理解
+### （一）params属性的理解
 params属性用来设置通过请求参数来映射请求。对于RequestMapping注解来说。
 - value属性是一个数组，只要满足数组中的任意一个路径，就能映射成功
 - method属性也是一个数组，只要满足数组中任意一个请求方式，就能映射成功。
@@ -1093,10 +1099,12 @@ params属性用来设置通过请求参数来映射请求。对于RequestMapping
 ![image.png](./images/1710398311030-55ee91e0-b4d0-4b43-9d65-36a552eb6d3a.png)
 
 
-## params属性的4种用：@RequestMapping(value="/login", params={**"username"**, "password"}) 表示：请求参数中必须包含 username ?password，才能与当前标注的方法进行映射：@RequestMapping(value="/login", params={**"!username"**, "password"}) 表示：请求参数中不能包含username参数，但必须包含password参数，才能与当前标注的方法进行映射：@RequestMapping(value="/login", params={**"username=admin"**, "password"}) 表示：请求参数中必须包含username参数，并且参数的值必须是admin，另外也必须包含password参数，才能与当前标注的方法进行映射：@RequestMapping(value="/login", params={**"username!=admin"**, "password"}) 表示：请求参数中必须包含username参数，但参数的值不能是admin，另外也必须包含password参数，才能与当前标注的方法进行映射
+### （二）params属性的4种用法
+@RequestMapping(value="/login", params={**"username"**, "password"}) 表示：请求参数中必须包含 username ?password，才能与当前标注的方法进行映射：@RequestMapping(value="/login", params={**"!username"**, "password"}) 表示：请求参数中不能包含username参数，但必须包含password参数，才能与当前标注的方法进行映射：@RequestMapping(value="/login", params={**"username=admin"**, "password"}) 表示：请求参数中必须包含username参数，并且参数的值必须是admin，另外也必须包含password参数，才能与当前标注的方法进行映射：@RequestMapping(value="/login", params={**"username!=admin"**, "password"}) 表示：请求参数中必须包含username参数，但参数的值不能是admin，另外也必须包含password参数，才能与当前标注的方法进行映射
 注意：如果前端提交的参数，和后端要求的请求参数不一致，则出?00错误！！***HTTP状态码400的原因：请求参数格式不正确而导致的**
 
-## 测试params属性?RequestMappingTestController 类中添加如下方法。
+### （三）测试params属性
+RequestMappingTestController 类中添加如下方法。
 
 ```java
 @RequestMapping(value="/testParams", params = {"username", "password"})
@@ -1146,20 +1154,22 @@ public String testParams(){
 ![image.png](./images/1710400640376-f181e4a5-79a3-4a55-a1d9-1d55582102e0.png)
 提示无效的请求参数，服务器无法或不会处理当前请求：params属性剩下的三种情况，自行测试！！！?
 
-# RequestMapping注解的headers属性
+## 十一、RequestMapping注解的headers属性
 
-## 认识headers属性：headers和params原理相同，用法也相同。当前端提交的请求头信息和后端要求的请求头信息一致时，才能映射成功。请求头信息怎么查看？在chrome浏览器中，F12打开控制台，找到Network，可以查看具体的请求协议和响应协议。在请求协议中可以看到请求头信息，例如：
+### （一）认识headers属性
+headers和params原理相同，用法也相同。当前端提交的请求头信息和后端要求的请求头信息一致时，才能映射成功。请求头信息怎么查看？在chrome浏览器中，F12打开控制台，找到Network，可以查看具体的请求协议和响应协议。在请求协议中可以看到请求头信息，例如：
 ![image.png](./images/1710402265257-e2b13b8d-52e7-4088-842a-4246be3e866a.png)
 请求头信息和请求参数信息一样，都是键值对形式，例如上图中。
 - Referer: http://localhost:8080/springmvc/     键是Referer，值是http://localhost:8080/springmvc/
 - Host: localhost:8080     键是Host，值是localhost:8080
 
-## headers属性的4种用法
+### （二）headers属性的4种用法
 
 @RequestMapping(value="/login", headers={**"Referer"**, "Host"}) 表示：请求头信息中必须包含Referer和Host，才能与当前标注的方法进行映射：@RequestMapping(value="/login", headers={**"Referer"**, "!Host"}) 表示：请求头信息中必须包含Referer，但不包含Host，才能与当前标注的方法进行映射：@RequestMapping(value="/login", headers={**"Referer=http://localhost:8080/springmvc/"**, "Host"}) 表示：请求头信息中必须包含Referer和Host，并且Referer的值必须是http://localhost:8080/springmvc/，才能与当前标注的方法进行映射：@RequestMapping(value="/login", headers={**"Referer!=http://localhost:8080/springmvc/"**, "Host"}) 表示：请求头信息中必须包含Referer和Host，并且Referer的值不是http://localhost:8080/springmvc/，才能与当前标注的方法进行映射。
 注意：如果前端提交的请求头信息，和后端要求的请求头信息不一致，则出?04错误！！?
 
-## 测试headers属性?RequestMappingTestController 类中添加以下方法。
+### （三）测试headers属性
+RequestMappingTestController 类中添加以下方法。
 
 ```java
 @RequestMapping(value="/testHeaders", headers = {"Referer=http://localhost:8080/springmvc/"})
@@ -1207,8 +1217,8 @@ public String testHeaders(){
 在SpringMVC中应该如何获取请求提交的数据呢？
 在SpringMVC中又应该如何获取请求头信息呢。在SpringMVC中又应该如何获取客户端提交的Cookie数据呢？
 
-# 准备
-## 创建模块，添加依。
+## 十二、准备
+### （一）创建模块，添加依赖
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1259,10 +1269,10 @@ public String testHeaders(){
 </project>
 ```
 
-## 添加web支持
+### （二）添加web支持
 ![image.png](./images/1710418588238-98865609-699f-4cb6-8ce4-d85a48da0469.png)
 
-## 编写web.xml文件
+### （三）编写web.xml文件
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
@@ -1290,7 +1300,7 @@ public String testHeaders(){
 </web-app>
 ```
 
-## 创建UserController
+### （四）创建UserController
 ```java
 package com.powernode.springmvc.controller;
 
@@ -1313,7 +1323,7 @@ public class UserController {
 }
 ```
 
-## 编写springmvc.xml
+### （五）编写springmvc.xml
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -1353,7 +1363,7 @@ public class UserController {
 </beans>
 ```
 
-## 编写register.html文件
+### （六）编写register.html文件
 ![image.png](./images/1710418693211-64c3f53c-31a0-4ccd-9f2e-0023ef97afb4.png)
 ```xml
 <!DOCTYPE html>
@@ -1369,10 +1379,10 @@ public class UserController {
 </html>
 ```
 
-## 部署测试
+### （七）部署测试
 ![image.png](./images/1710418729572-558f5f1f-b30c-48f6-be0b-be0e58ce8af9.png)
 
-# 使用原生的Servlet API进行获取
+## 十三、使用原生的Servlet API进行获取
 原生的Servlet API指的是：HttpServletRequest
 在SpringMVC当中，一个Controller类中的方法参数上如果有HttpServletRequest，SpringMVC会自动将`**当前请求对象***`传递给这个参数，因此我们可以通过这个参数来获取请求提交的数据。测试一下。
 ?register.html 中准备一个注册的表单。
@@ -1452,8 +1462,8 @@ public String register(HttpServletRequest request){
 
 **这样通过Servlet原生的API获取到提交的数据。但是这种方式不建议使用，因为方法的参数依赖Servlet原生API，Controller的测试将不能单独测试，必须依赖WEB服务器才能测试。另外，换句话说，如果在SpringMVC中使用了原生的Servlet，你为什么还要用SpringMVC框架呢！！！！！**
 
-# 使用RequestParam注解标注
-## RequestParam注解的基本使。
+## 十四、使用RequestParam注解标注
+### （一）RequestParam注解的基本使用
 RequestParam注解作用：将`请求参数`与方法上的`形参`映射。
 
 ```java
@@ -1496,7 +1506,7 @@ public String register(
 
 ![image.png](./images/1710428139767-d3888c35-e2f8-407f-accb-f744a7098148.png)
 
-## RequestParam注解的required属性
+### （二）RequestParam注解的required属性
 
 ![image.png](./images/1710465027479-caeb1d78-c92d-4fca-b9fa-80e6bcf06c7a.png)
 required属性用来设置该方法参数是否为必须的。默认情况下，这个参数。`true`，表示方法参数是必需的。如果请求中缺少对应的参数，则会抛出异常。可以将其设置为`false`，false表示不是必须的，如果请求中缺少对应的参数，则方法的参数为null。测试，修改register方法，如下：
@@ -1523,7 +1533,8 @@ required属性用来设置该方法参数是否为必须的。默认情况下，
 ![image.png](./images/1710470068447-179bdbdc-7281-4db9-96ae-8c120f826898.png)
 
 
-## RequestParam注解的defaultValue属性defaultValue属性用来设置形参的默认值，当`没有提供对应的请求参数`或者`请求参数的值是空字符串""`的时候，方法的形参会采用默认值。
+### （三）RequestParam注解的defaultValue属性
+defaultValue属性用来设置形参的默认值，当`没有提供对应的请求参数`或者`请求参数的值是空字符串""`的时候，方法的形参会采用默认值。
 
 ![image.png](./images/1710470373422-d7c95422-71b8-4662-a99b-913343b8c59e.png)
 
@@ -1549,7 +1560,8 @@ required属性用来设置该方法参数是否为必须的。默认情况下，
 ![image.png](./images/1710470647079-313b64ca-4a54-4581-8dc6-11f039e70477.png)
 
 
-# 依靠控制器方法上的形参名来接：@RequestParam 这个注解是可以省略的，如果方法形参的名字和提交数据时的name相同，则 @RequestParam 可以省略
+## 十五、依靠控制器方法上的形参名来接收
+@RequestParam 这个注解是可以省略的，如果方法形参的名字和提交数据时的name相同，则 @RequestParam 可以省略
 但有一个前提：如果你采用的是Spring6+版本，你需要在pom.xml文件中指定编译参?-parameter'，配置如下：
 ```xml
 <build>
@@ -1604,7 +1616,7 @@ public String register(String username, String password, String sex, String hobb
 ![image.png](./images/1710428821480-9f9f3a69-3697-4965-b127-e304fb9aa524.png)
 根据输出结果可以看到多个hobby是采用?”进行连接的。
 
-# 使用POJO?JavaBean接收请求参数
+## 十六、使用POJO/JavaBean接收请求参数
 以上方式大家可以看到，当提交的数据非常多时，方法的形参个数会非常多，这不是很好的设计。在SpringMVC中也可以使用POJO?JavaBean来接收请求参数。不过有一个非常重要的要求：`POJO类的属性名`必须和`请求参数的参数名`保持一致。提供以下的JavaBean。
 
 ```java
@@ -1834,7 +1846,7 @@ public class User {
 
 **通过测试可以看到：username属性没有赋上值。可见请求参数是否可以赋值到JavaBean对应的属性上，不是取决于属性名，而是setter方法**?
 
-# RequestHeader注解
+## 十七、RequestHeader注解
 该注解的作用是：将`请求头信息`映射到`方法的形参上`?和RequestParam注解功能相似，RequestParam注解的作用：将`请求参数`映射到`方法的形参`上。当然，对于RequestHeader注解来说，也有三个属性：value、required、defaultValue，和RequestParam一样，这里就不再赘述了。
 测试。
 
@@ -1853,7 +1865,7 @@ public String register(User user,
 
 ![image.png](./images/1710472685320-fa79ddc4-04e0-4f8e-b97e-56f3f28ee60f.png)
 
-# CookieValue注解
+## 十八、CookieValue注解
 该注解的作用：将`请求提交的Cookie数据`映射到`方法形参`?同样是有三个属性：value、required、defaultValue
 
 前端页面中编写发送cookie的代码：
@@ -1887,9 +1899,9 @@ public String register(User user,
 
 ![image.png](./images/1710473271244-7a95563a-fff4-458e-914f-25b314c78bd1.png)
 
-# 请求的中文乱码问。
+## 十九、请求的中文乱码问题
 
-## get请求乱码
+### （一）get请求乱码
 get请求数据在URI后面提交，这个乱码问题怎么解决呢？解决办法是找。CATALINA_HOME/config/server.xml文件，找到其中配置端口号的标。Connector>，在该标签中添加  URIEncoding="UTF-8"。但是对于高版本的Tomcat服务器来说，是不需要设置的，例如Tomcat10，Tomcat9，有如下的默认配置，在默认情况下URIEncoding使用的就是UTF-8的编码方式。
 
 ![image.png](./images/1710480361252-0f3431f2-906f-41ea-b4b9-ac9dba2d926a.png)
@@ -1936,7 +1948,7 @@ public String register(User user){
 ![image.png](./images/1710481146376-640c0e7f-6872-453a-b3ea-b34b899bf16d.png)
 ![image.png](./images/1710481162744-dba51e29-fadf-4d68-a79c-50f9fb3e951b.png)
 
-## post请求乱码
+### （二）post请求乱码
 post请求是解决请求体的中文乱码问题。解决办法大家都知道。
 
 ```java
@@ -2300,7 +2312,8 @@ protected void doFilterInternal(
 ```
 如果缺少它，仍然是会存在乱码问题的。自行测试一下！！！?
 
-# Servlet中的三个域对。请求域：request
+## 二十、Servlet中的三个域对象
+请求域：request
 会话域：session
 应用域：application
 三个域都有以下三个方法：
@@ -2314,12 +2327,12 @@ Object getAttribute(String name);
 ```
 主要是通过：setAttribute + getAttribute方法来完成在域中数据的传递和共享。
 
-## request
+### （一）request
 接口名：HttpServletRequest
 简称：request
 request对象代表了一次请求。一次请求一个request。使用请求域的业务场景：在A资源中通过转发的方式跳转到B资源，因为是转发，因此从A到B是一次请求，如果想让A资源和B资源共享同一个数据，可以将数据存储到request域中。
 
-## session
+### （二）session
 接口名：HttpSession
 简称：session
 session对象代表了一次会话。从打开浏览器开始访问，到最终浏览器关闭，这是一次完整的会话。每个会话session对象都对应一个JSESSIONID，而JSESSIONID生成后以cookie的方式存储在浏览器客户端。浏览器关闭，JSESSIONID失效，会话结束。
@@ -2327,12 +2340,13 @@ session对象代表了一次会话。从打开浏览器开始访问，到最终�
 1. 在A资源中通过重定向的方式跳转到B资源，因为是重定向，因此从A到B是两次请求，如果想让A资源和B资源共享同一个数据，可以将数据存储到session域中。
 2. 登录成功后保存用户的登录状态。
 
-## application
+### （三）application
 接口名：ServletContext
 简称：application
 application对象代表了整个web应用，服务器启动时创建，服务器关闭时销毁。对于一个web应用来说，application对象只有一个。使用应用域的业务场景：记录网站的在线人数。
 
-# request域对。在SpringMVC中，在request域中共享数据有以下几种方式：
+## 二十一、request域对象
+在SpringMVC中，在request域中共享数据有以下几种方式：
 
 1. 使用原生Servlet API方式。
 2. 使用Model接口。
@@ -2340,7 +2354,7 @@ application对象代表了整个web应用，服务器启动时创建，服务器
 4. 使用ModelMap类。
 5. 使用ModelAndView类。
 
-## 使用原生Servlet API方式
+### （一）使用原生Servlet API方式
 在Controller的方法上使用HttpServletRequest。
 
 ```java
@@ -2405,7 +2419,7 @@ public class RequestScopeTestController {
 
 这种方式当然可以，用SpringMVC框架，不建议使用原生Servlet API?
 
-## 使用Model接口
+### （二）使用Model接口
 ```java
 @RequestMapping("/testModel")
 public String testModel(Model model){
@@ -2415,7 +2429,7 @@ public String testModel(Model model){
 }
 ```
 
-## 使用Map接口
+### （三）使用Map接口
 ```java
 @RequestMapping("/testMap")
 public String testMap(Map<String, Object> map){
@@ -2425,7 +2439,7 @@ public String testMap(Map<String, Object> map){
 }
 ```
 
-## 使用ModelMap。
+### （四）使用ModelMap
 
 ```java
 @RequestMapping("/testModelMap")
@@ -2436,7 +2450,8 @@ public String testModelMap(ModelMap modelMap){
 }
 ```
 
-### Model、Map、ModelMap的关。可以在以上Model、Map、ModelMap的测试程序中将其输出，看看输出什么：
+#### Model、Map、ModelMap的关系
+可以在以上Model、Map、ModelMap的测试程序中将其输出，看看输出什么：
 ![image.png](./images/1710748328132-7ec71a48-8879-4758-824a-a9d669f1594a.png)
 看不出来什么区别，从输出结果上可以看到都是一样的。可以将其运行时类名输出：
 ![image.png](./images/1710748490407-0ab2044c-0261-498d-b55d-ce563afda27d.png)
@@ -2447,7 +2462,8 @@ public String testModelMap(ModelMap modelMap){
 可以看出ModelMap又实现了Model接口。因此表面上是采用了不同方式，底层本质上是相同的。
 SpringMVC之所以提供了这些方式，目的就是方便程序员的使用，提供了多样化的方式，可见它的重要性。
 
-## 使用ModelAndView。在SpringMVC框架中为了更好的体现MVC架构模式，提供了一个类：ModelAndView。这个类的实例封装了Model和View。也就是说这个类既封装业务处理之后的数据，也体现了跳转到哪个视图。使用它也可以完成request域数据共享。
+### （五）使用ModelAndView
+在SpringMVC框架中为了更好的体现MVC架构模式，提供了一个类：ModelAndView。这个类的实例封装了Model和View。也就是说这个类既封装业务处理之后的数据，也体现了跳转到哪个视图。使用它也可以完成request域数据共享。
 
 ```java
 @RequestMapping("/testModelAndView")
@@ -2469,7 +2485,7 @@ public ModelAndView testModelAndView(){
 3. 需要调用addObject向域中存储数据。
 4. 需要调用setViewName设置视图的名字。
 
-### ModelAndView源码分析
+#### ModelAndView源码分析
 以上我们通过了五种方式完成了request域数据共享，包括：原生Servlet API，Model、Map、ModelMap、ModelAndView
 其中后四种：Model、Map、ModelMap、ModelAndView。这四种方式在底层DispatcherServlet调用我们的Controller之后，返回的对象都是ModelAndView，这个可以通过源码进行分析。
 在以上四种方式中，拿Model举例，添加断点进行调试：
@@ -2488,13 +2504,14 @@ public ModelAndView testModelAndView(){
 
 ![image.png](./images/1710751055879-078ad592-a894-45fe-8d4d-1a74d9c8db79.png)
 
-# session域对。在SpringMVC中使用session域共享数据，实现方式有多种，其中比较常见的两种方式：
+## 二十二、session域对象
+在SpringMVC中使用session域共享数据，实现方式有多种，其中比较常见的两种方式：
 
 1. 使用原生Servlet API
 2. 使用SessionAttributes注解
 
 
-## 使用原生Servlet API
+### （一）使用原生Servlet API
 ```java
 package com.powernode.springmvc.controller;
 
@@ -2535,7 +2552,7 @@ public class SessionScopeTestController {
 <a th:href="@{/testSessionScope1}">在SpringMVC中使用原生Servlet API实现session域共享数?/a><br>
 ```
 
-## 使用SessionAttributes注解
+### （二）使用SessionAttributes注解
 使用SessionAttributes注解标注Controller。
 
 ```java
@@ -2572,7 +2589,8 @@ public class SessionScopeTestController {
 
 注意：SessionAttributes注解使用在Controller类上。标注了当key为x 或为y 时，数据将被存储到会话session中。如果没有SessionAttributes注解，默认存储到request域中。
 
-# application域对。在SpringMVC实现application域数据共享，最常见的方案就是直接使用Servlet API了：
+## 二十三、application域对象
+在SpringMVC实现application域数据共享，最常见的方案就是直接使用Servlet API了：
 ```java
 package com.powernode.springmvc.controller;
 
@@ -2619,8 +2637,9 @@ public class ApplicationScopeTestController {
 <a th:href="@{/testApplicationScope}">在SpringMVC中使用ServletAPI实现application域共享数?/a><br>
 ```
 
-# SpringMVC中视图的实现原理
-## Spring MVC视图支持可配。在Spring MVC中，视图View是支持定制的，例如我们之前在 springmvc.xml 文件中进行了如下的配置：
+## 二十四、SpringMVC中视图的实现原理
+### （一）Spring MVC视图支持可配置
+在Spring MVC中，视图View是支持定制的，例如我们之前在 springmvc.xml 文件中进行了如下的配置：
 ```xml
 <!-- 视图解析 -->
 <bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver">
@@ -2650,7 +2669,7 @@ public class ApplicationScopeTestController {
 ```
 以上的配置表明当前SpringMVC框架使用的视图View是Thymeleaf的。如果你需要换成其他的视图View，修改以上的配置即可。这样就可以非常轻松的完成视图View的扩展。这种设计是完全符合OCP开闭原则的。视图View和框架是解耦合的，耦合度低扩展能力强。视图View可以通过配置文件进行灵活切换。
 
-## Spring MVC支持的常见视。
+### （二）Spring MVC支持的常见视图
 Spring MVC支持的常见视图包括：
 
 1. InternalResourceView：内部资源视图（Spring MVC框架内置的，专门为`JSP模板语法`准备的）
@@ -2662,7 +2681,8 @@ Spring MVC支持的常见视图包括：
 7. ExcelView：Excel视图（第三方的，专门用来生成excel文件视图。
 8. ......
 
-## 实现视图机制的核心接。实现视图的核心类与接口包括：
+### （三）实现视图机制的核心接口
+实现视图的核心类与接口包括：
 
 1. DispatcherServlet类（前端控制器）?   1. 职责：在整个Spring MVC执行流程中，负责中央调度。
    2. 核心方法：doDispatch
@@ -2696,7 +2716,8 @@ Spring MVC支持的常见视图包括：
 
 
 
-## 实现视图机制的原理描。假设我们SpringMVC中使用了Thymeleaf作为视图。第一步：浏览器发送请求给web服务。第二步：Spring MVC中的DispatcherServlet接收到请。第三步：DispatcherServlet根据请求路径分发到对应的Controller
+### （四）实现视图机制的原理描述
+假设我们SpringMVC中使用了Thymeleaf作为视图。第一步：浏览器发送请求给web服务。第二步：Spring MVC中的DispatcherServlet接收到请。第三步：DispatcherServlet根据请求路径分发到对应的Controller
 第四步：DispatcherServlet调用Controller的方。第五步：Controller的方法处理业务并返回一个`逻辑视图名`给DispatcherServlet
 第六步：DispatcherServlet调用ThymeleafViewResolver的resolveViewName方法，将`逻辑视图名`转换为`物理视图名`，并创建ThymeleafView对象返回给DispatcherServlet
 第七步：DispatcherServlet再调用ThymeleafView的render方法，render方法将模板语言转换为HTML代码，响应给浏览器，完成最终的渲染。
@@ -2708,7 +2729,7 @@ Spring MVC支持的常见视图包括：
 第七步：DispatcherServlet再调用`InternalResourceView`的`render`方法，render方法将模板语言转换为HTML代码，响应给浏览器，完成最终的渲染。
 
 
-## 逻辑视图名到物理视图名的转换
+### （五）逻辑视图名到物理视图名的转换
 逻辑视图名最终转换的物理视图名是什么，取决再springmvc.xml文件中视图解析器的配置：
 假如视图解析器配置的是ThymeleafViewResolver，如下：
 ```xml
@@ -2756,7 +2777,7 @@ public String toIndex(){
 最终逻辑视图名"index" 转换为物理视图名。
 WEB-INF/templates/index.jsp
 
-# Thymeleaf视图
+## 二十五、Thymeleaf视图
 我们在学习前面内容的时候，采用的都是Thymeleaf视图。我们再来测试一下，看看底层创建的视图对象是不是`ThymeleafView`
 springmvc.xml配置内容如下。
 
@@ -2837,7 +2858,7 @@ public class IndexController {
 ![image.png](./images/1710836196992-3d3ef841-db8b-4642-aa9a-fa2ffef5ef0e.png)
 走到上图位置就可以看到底层创建的是ThymeleafView对象。
 
-# JSP视图（了解）
+## 二十六、JSP视图（了解）
 我们再来跟一下源码，看看JSP视图底层创建的是不是InternalResourceView对象。我们前面说过 InternalResourceView是SpringMVC框架内置的，翻译为内部资源视图，SpringMVC把JSP看做是内部资源。可见JSP在之前的技术栈中有很高的地位。不过，当下流行的开发中JSP使用较少，这里不再详细讲解。只是测试一下。springmvc.xml配置如下。
 
 ```xml
@@ -2891,8 +2912,8 @@ public class IndexController {
 ![image.png](./images/1710836651520-2ea9a9ba-0a71-4f3e-977c-4bce0ddfdcf8.png)
 通过测试得知：对于JSP视图来说，底层创建的视图对象是InternalResourceView?
 
-# 转发与重定向
-## 回顾转发和重定向区别
+## 二十七、转发与重定向
+### （一）回顾转发和重定向区别
 
 1. 转发是一次请求。因此浏览器地址栏上的地址不会发生变化。
 2. 重定向是两次请求。因此浏览器地址栏上的地址会发生变化。
@@ -2914,7 +2935,7 @@ public class IndexController {
    5. 因此对于重定向来说，发送了两次请求，一次是 `/webapproot/a`，另一次是`/webapproot/b`?
 以上所描述的是使用原生Servlet API来完成转发和重定向。在Spring MVC中是如何转发和重定向的呢。
 
-## forward
+### （二）forward
 在Spring MVC中默认就是转发的方式，我们之前所写的程序，都是转发的方式。只不过都是转发到Thymeleaf的模板文件xxx.html上。那么，在Spring MVC中如何转发到另一个Controller上呢？可以使用Spring MVC的`forward`
 代码实现如下。
 
@@ -2969,7 +2990,7 @@ public class IndexController {
 **这是因为**`**forward:**`** 后面的不**`**逻辑视图**`**，而是一**`**请求路径**`**。因此转发是不需要视图解析器的**
 **另外，转发使用的是InternalResourceView，也说明了转发是内部资源的跳转。（Internal是内部的意思，Resource是资源的意思。）**
 
-## redirect
+### （三）redirect
 redirect是专门完成重定向效果的。和forward语法类似，只需要将之前。`return "forward:/b"`修改。`return "redirect:/b"`即可。
 
 ```java
@@ -3027,7 +3048,7 @@ public String a(){
 ```
 可以自行测试一下！！！
 
-# \<mvc:view-controller>
+## 二十八、\<mvc:view-controller>
 `<mvc:view-controller>` 配置用于将某个请求映射到特定的视图上，即指定某一。URL 请求到一个视图资源的映射，使得这个视图资源可以被访问。它相当于是一个独立的处理程序，不需要编写任。Controller，只需要指。URL 和对应的视图名称就可以了。一般情况下，`<mvc:view-controller>` 配置可以替代一些没有业务逻辑。Controller，例如首页、错误页面等。当用户访问配置。URL 时，框架将直接匹配到对应的视图，而无需再经过其他控制器的处理。`<mvc:view-controller>` 配置的格式如下： 
 ```xml
 <mvc:view-controller path="/如何访问该页面" view-name="对应的逻辑视图名称" />
@@ -3042,20 +3063,22 @@ public String a(){
 ```
 上述配置将会匹配上访问应用程序的根路径，如：http://localhost:8080/。当用户在浏览器中访问该根路径时，就会直接渲染名。`index` 的视图。
 
-# \<mvc:annotation-driven/>
+## 二十九、\<mvc:annotation-driven/>
 在SpringMVC中，如果在springmvc.xml文件中配置了 `<mvc:view-controller>`，就需要同时在springmvc.xml文件中添加如下配置：
 ```xml
 <mvc:annotation-driven/>
 ```
 该配置的作用是：启用Spring MVC的注解。如果没有以上的配置，Controller就无法访问到。访问之前的Controller会发?404 问题。
 
-# 访问静态资。一个项目可能会包含大量的静态资源，比如：css、js、images等。由于我们DispatcherServlet的url-pattern配置的是?”，之前我们说过，这?/"代表的是除jsp请求之外的所有请求，也就是说访问应用中的静态资源，也会走DispatcherServlet，这会导?04错误，无法访问静态资源，如何解决，两种方案：
+## 三十、访问静态资源
+一个项目可能会包含大量的静态资源，比如：css、js、images等。由于我们DispatcherServlet的url-pattern配置的是?”，之前我们说过，这?/"代表的是除jsp请求之外的所有请求，也就是说访问应用中的静态资源，也会走DispatcherServlet，这会导?04错误，无法访问静态资源，如何解决，两种方案：
 
 - 使用默认 Servlet 处理静态资。
 - 使用 `mvc:resources` 标签配置静态资源处。
 这两种方式都可以。自行选择。
 
-## 使用默认Servlet处理静态资。首先需要在springmvc.xml文件中添加以下配置，开。`默认Servlet处理静态资源` 功能。
+### （一）使用默认Servlet处理静态资源
+首先需要在springmvc.xml文件中添加以下配置，开。`默认Servlet处理静态资源` 功能。
 
 ```xml
 <!-- 开启注解驱动 -->
@@ -3094,7 +3117,8 @@ Web 应用的静态资源（）HTML、CSS、JavaScript 和图片等），并将�
 ![image.png](./images/1710919337577-14f47775-113c-4316-8a15-84278d9cb6f7.png)
 因此我们只需要在springmvc.xml文件中启用这个默认的Servlet即可：`<mvc:default-servlet-handler>`
 
-## 使用 mvc:resources 标签配置静态资。访问静态资源，也可以在springmvc.xml文件中添加如下的配置。
+### （二）使用 mvc:resources 标签配置静态资源
+访问静态资源，也可以在springmvc.xml文件中添加如下的配置。
 
 ```xml
 <!-- 开启注解驱动 -->
@@ -3105,8 +3129,9 @@ Web 应用的静态资源（）HTML、CSS、JavaScript 和图片等），并将�
 ```
 表示凡是请求路径?/static/"开始的，都会去"/static/"目录下找该资源。注意：要想使。`<mvc:resources>` 配置，必须开启注解驱。`<mvc:annotation-driven />`
 
-# RESTFul编程风格
-## RESTFul是什。RESTFul是`WEB服务接口`的一种设计风格。RESTFul定义了一组约束条件和规范，可以让`WEB服务接口`更加简洁、易于理解、易于扩展、安全可靠
+## 三十一、RESTFul编程风格
+### （一）RESTFul是什么
+RESTFul是`WEB服务接口`的一种设计风格。RESTFul定义了一组约束条件和规范，可以让`WEB服务接口`更加简洁、易于理解、易于扩展、安全可靠
 RESTFul对一个`WEB服务接口`都规定了哪些东西。
 - 对请求的URL格式有约束和规范
 - 对HTTP的请求方式有约束和规。
@@ -3135,7 +3160,8 @@ RESTFul对URL的约束和规范的核心是**通过采用**`**不同的请求方
 **RESTful 的英文全称是 Representational State Transfer（表述性状态转移）。简称REST**
 表述性（Representational）是：URI + 请求方式。状态（State）是：服务器端的数据。转移（Transfer）是：变化。表述性状态转移是指：通过 URI + 请求方式 来控制服务器端数据的变化。
 
-## RESTFul风格与传统方式对。传统。URL ?RESTful URL 的区别是传统。URL 是基于方法名进行资源访问和操作，?RESTful URL 是基于资源的结构和状态进行操作的。下面是一张表格，展示两者之间的具体区别
+### （二）RESTFul风格与传统方式对比
+传统。URL ?RESTful URL 的区别是传统。URL 是基于方法名进行资源访问和操作，?RESTful URL 是基于资源的结构和状态进行操作的。下面是一张表格，展示两者之间的具体区别
 | **传统。URL** | **RESTful URL** |
 | --- | --- |
 | GET /getUserById?id=1 | GET /user/1 |
@@ -3146,10 +3172,10 @@ RESTFul对URL的约束和规范的核心是**通过采用**`**不同的请求方
 
 从上表中我们可以看出，传统的URL是基于动作的，?RESTful URL 是基于资源和状态的，因。RESTful URL 更加清晰和易于理解，这也。REST 架构风格被广泛使用的主要原因之一。
 
-## RESTFul方式演示查询
+### （三）RESTFul方式演示查询
 RESTFul规范中规定，如果要查询数据，需要发送GET请求。
 
-### 根据id查询(GET /api/user/1)
+#### 根据id查询(GET /api/user/1)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -3251,7 +3277,7 @@ public class UserController {
 ![image.png](./images/1710945874351-0ef0c930-f425-449c-9649-60de8b88958e.png)
 
 
-### 查询所。GET /api/user)
+#### 查询所有(GET /api/user)
 ```html
 <!-- 查询所 -->
 <a th:href="@{/api/user}">查询所有</a><br>
@@ -3270,7 +3296,7 @@ public String getAll(){
 
 ![image.png](./images/1710946074461-7b8a5427-3e95-495b-80c4-99b7024458a4.png)
 
-## RESTFul方式演示增加(POST /api/user)
+### （四）RESTFul方式演示增加(POST /api/user)
 RESTFul规范中规定，如果要进行保存操作，需要发送POST请求。
 
 ```html
@@ -3293,7 +3319,7 @@ public String save(){
 ![image.png](./images/1710946457841-33c623d2-75a6-4486-bfb0-472e9f3ae72e.png)
 ![image.png](./images/1710946468943-5ecc05c9-cc83-47b7-966b-8fe0df99a3f5.png)
 
-## RESTFul方式演示修改
+### （五）RESTFul方式演示修改
 RESTFul规范中规定，如果要进行保存操作，需要发送PUT请求。**如何发送PUT请求**
 **第一步：首先你必须是一个POST请求**
 **第二步：在发送POST请求的时候，提交这样的数据：**`**_method=PUT**`
@@ -3359,7 +3385,7 @@ public String update(String username){
 ![image.png](./images/1710947365236-7f8a8846-85e1-436e-b875-9012d999b21e.png)
 
 
-## HiddenHttpMethodFilter
+### （六）HiddenHttpMethodFilter
 HiddenHttpMethodFilter是Spring MVC框架提供的，专门用于RESTFul编程风格。实现原理可以通过源码查看。
 
 ![image.png](./images/1710981996209-5c66441b-0aa9-41a7-b71d-26b2ffb0f4f5.png)
@@ -3375,9 +3401,10 @@ PUT,DELETE,PATCH的时候会创建HttpMethodRequestWrapper对象。而HttpMethod
 ![image.png](./images/1710984264334-7df83331-ddbb-4ead-a58c-cb4dc6c19ef6.png)
 大家是否还记得，字符编码过滤器执行之前不能调?request.getParameter方法，如果提前调用了，乱码问题就无法解决了。因为request.setCharacterEncoding()方法的执行必须在所有request.getParameter()方法之前执行。因此这两个过滤器就有先后顺序的要求，在web.xml文件中，应该先配置CharacterEncodingFilter，然后再配置HiddenHttpMethodFilter?
 
-# 使用RESTFul实现用户管理系统
-## 静态页面准。文件包括：user.css、user_index.html、user_list.html、user_add.html、user_edit.html。代码如下：
-### user.css
+## 三十二、使用RESTFul实现用户管理系统
+### （一）静态页面准备
+文件包括：user.css、user_index.html、user_list.html、user_add.html、user_edit.html。代码如下：
+#### user.css
 ```css
 .header {
   background-color: #f2f2f2;
@@ -3494,7 +3521,7 @@ a {
 }
 ```
 
-### user_index.html
+#### user_index.html
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -3515,7 +3542,7 @@ a {
 ```
 ![image.png](./images/1710920283042-90741c89-a7c5-4270-a485-4fcbf8dfc64d.png)
 
-### user_list.html
+#### user_list.html
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -3569,7 +3596,7 @@ a {
 ```
 ![image.png](./images/1710920323233-1a150538-a36d-4a27-8dcb-1ca341b97966.png)
 
-### user_add.html
+#### user_add.html
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -3601,7 +3628,7 @@ a {
 ```
 ![image.png](./images/1710920360777-8a6a18b4-c642-466f-9291-25544643afab.png)
 
-### user_edit.html
+#### user_edit.html
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -3633,8 +3660,8 @@ a {
 ```
 ![image.png](./images/1710920389489-92688713-932b-40e2-8d8d-a626c6187c5d.png)
 
-## SpringMVC环境搭建
-### 创建module：usermgt
+### （二）SpringMVC环境搭建
+#### 创建module：usermgt
 ![image.png](./images/1710920713139-04e3d84e-1488-42cc-b936-8de84605d590.png)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -3684,11 +3711,11 @@ a {
 </project>
 ```
 
-### 添加web支持
+#### 添加web支持
 ![image.png](./images/1710920903870-9f597c85-e33b-4d65-aebe-5bfb4a6228f2.png)
 ![image.png](./images/1710920974114-73d0c44a-3f95-44d6-9abc-cb4db7ff8ab4.png)
 
-### 配置web.xml文件
+#### 配置web.xml文件
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
@@ -3752,7 +3779,7 @@ CharacterEncodingFilter
 - 再配。
 HiddenHttpMethodFilter
 
-### 配置springmvc.xml文件
+#### 配置springmvc.xml文件
 ![image.png](./images/1710921461366-720312de-7289-4ea8-98d1-67689d0d17d0.png)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -3795,7 +3822,7 @@ HiddenHttpMethodFilter
 
 ![image.png](./images/1710921862253-344bdb43-894d-4a6d-8bac-8d55b7698ee2.png)
 
-## 显示首页
+### （三）显示首页
 在应用的根下新建目录：static，将user.css文件拷贝进去。
 
 ![image.png](./images/1710922471241-f7ec47fc-9106-4d52-bd88-24b1005e99c6.png)
@@ -3815,7 +3842,7 @@ HiddenHttpMethodFilter
 部署，启动服务器，测试：
 ![image.png](./images/1710922946129-cfb0cded-a7de-4b37-9f89-38b01b642655.png)
 
-## 实现用户列表
+### （四）实现用户列表
 修改user_index.html中的超链接：
 ```html
 <!DOCTYPE html>
@@ -4017,8 +4044,9 @@ public class UserController {
 
 ![image.png](./images/1710924345455-7ed4d09c-4bf9-4a0f-9c75-a79ac2f19393.png)
 
-## 实现新增功能
-### 跳转到新增页。在用户列表页面，修改`新增用户`的超链接。
+### （五）实现新增功能
+#### 跳转到新增页面
+在用户列表页面，修改`新增用户`的超链接。
 
 ![image.png](./images/1710924492210-29f6afb3-551b-478e-adda-4b1952ba2971.png)
 将user_add.html拷贝到thymeleaf目录下，并进行代码修改如下：
@@ -4059,7 +4087,7 @@ public class UserController {
 启动服务器测试：
 ![image.png](./images/1710924719699-451900a1-ead4-463f-8536-8db72ac56b0b.png)
 
-### 实现新增功能
+#### 实现新增功能
 前端页面发送POST请求，提交表单，user_add.html代码如下。
 
 ```html
@@ -4128,7 +4156,8 @@ public void save(User user){
 ![image.png](./images/1710925396950-eb9be9ac-0640-4bef-94c0-3ca586769901.png)
 ![image.png](./images/1710925419604-76e61dc5-7490-43e2-8814-9b576f2a2e12.png)
 
-## 跳转到修改页。修改user_list.html中`修改`超链接：
+### （六）跳转到修改页面
+修改user_list.html中`修改`超链接：
 ```html
 <a th:href="@{'/user/' + ${user.id}}">修改</a>
 ```
@@ -4186,7 +4215,7 @@ public User selectById(Long id){
 启动服务器测试：
 ![image.png](./images/1710926069744-03a87f7a-fcb9-4dce-be86-32c7f8ca956d.png)
 
-## 实现修改功能
+### （七）实现修改功能
 将user_edit.html页面中的form表单修改一下，添加action，添加method，隐藏域的方式提交请求方式put，隐藏域的方式提交id。
 
 ```html
@@ -4241,7 +4270,7 @@ public void update(User user){
 ![image.png](./images/1710926528699-cec23c03-5c13-4dfb-a3cd-8c6dfcb5457a.png)
 ![image.png](./images/1710926619799-63c5955e-1933-42b5-b11a-c38c3d3d1213.png)
 
-## 实现删除功能
+### （八）实现删除功能
 删除应该发送DELETE请求，要模拟DELETE请求，就需要使用表单方式提交。因此我们点击`删除`超链接时需要采用表单方式提交。在user_list.html页面添加form表单，并且点击超链接时应该提交表单，代码如下。
 
 ```html
@@ -4337,12 +4366,12 @@ public void deleteById(Long id){
 ![image.png](./images/1710929370776-f026da63-52ce-46e7-9928-e3f7be33b089.png)
 ![image.png](./images/1710929387267-a665ee90-8917-4386-9cba-599b5871d164.png)
 
-# HttpMessageConverter
+## 三十三、HttpMessageConverter
 HttpMessageConverter是Spring MVC中非常重要的一个接口。翻译为：HTTP消息转换器。该接口下提供了很多实现类，不同的实现类有不同的转换方式。
 
 ![image.png](./images/1711000445139-8bc9f74d-6ec3-4942-8063-5a130eac64eb.png)
 
-## 什么是HTTP消息
+### （一）什么是HTTP消息
 HTTP消息其实就是HTTP协议。HTTP协议包括请求协议和响应协议。以下是一份HTTP POST请求协议。
 
 ```
@@ -4384,7 +4413,8 @@ Server: Apache/2.4.43 (Win64) OpenSSL/1.1.1g
 </html>
 ```
 
-## 转换器转换的是什。转换的是`HTTP协议`与`Java程序中的对象`之间的互相转换。请看下图：
+### （二）转换器转换的是什么
+转换的是`HTTP协议`与`Java程序中的对象`之间的互相转换。请看下图：
 ![无标：png](./images/1711002146899-deaef9c8-a3b7-425e-97b1-6ada5477c674.png)
 上图是我们之前经常写的代码。请求体中的数据是如何转换成user对象的，底层实际上使用了`HttpMessageConverter`接口的其中一个实现类`FormHttpMessageConverter`?通过上图可以看出`FormHttpMessageConverter`是负责将`请求协议`转换为`Java对象`的。
 再看下图。
@@ -4407,7 +4437,7 @@ Server: Apache/2.4.43 (Win64) OpenSSL/1.1.1g
 - ResponseEntity
 - RequestEntity
 
-# Spring MVC中的AJAX请求
+## 三十四、Spring MVC中的AJAX请求
 SpringMVC+Vue3+Thymeleaf+Axios发送一个简单的AJAX请求。
 引入Vue和Axios的js文件。
 
@@ -4555,8 +4585,8 @@ public class HelloController {
 - 不需要，我们可以使用SpringMVC中提供的HttpMessageConverter消息转换器。
 我们要向前端响应一个字符串"hello"，这：hello"就是响应协议中的响应体。我们可以使用 @ResponseBody 注解来启用对应的消息转换器。而这种消息转换器只负责将Controller返回的信息以响应体的形式写入响应协议。
 
-# @ResponseBody
-## StringHttpMessageConverter
+## 三十五、@ResponseBody
+### （一）StringHttpMessageConverter
 上面的AJAX案例，Controller的代码可以修改为。
 
 ```java
@@ -4610,7 +4640,7 @@ public class HelloController {
 - 第一种方式：自己写代码将POJO对象转换成JSON格式的字符串，用上面的方式直接return即可。
 - 第二种方式：启用`MappingJackson2HttpMessageConverter`消息转换器。
 
-## MappingJackson2HttpMessageConverter
+### （二）MappingJackson2HttpMessageConverter
 启用MappingJackson2HttpMessageConverter消息转换器的步骤如下。
 第一步：引入jackson依赖，可以将java对象转换为json格式字符。
 
@@ -4692,7 +4722,7 @@ public class HelloController {
 
 以上代码底层启用的就。MappingJackson2HttpMessageConverter 消息转换器。他的功能很强大，可以将POJO对象转换成JSON格式的字符串，响应给前端。其实这个消息转换器`MappingJackson2HttpMessageConverter`本质上只是比`StringHttpMessageConverter`多了一个json字符串的转换，其他的还是一样。
 
-# @RestController
+## 三十六、@RestController
 因为我们现代的开发方式都是基于AJAX方式的，因此 @ResponseBody 注解非常重要，很常用。为了方便，Spring MVC中提供了一个注解@RestController。这一个注解代表了：@Controller + @ResponseBody?@RestController 标注在类上即可。被它标注的Controller中所有的方法上都会自动标注@ResponseBody
 
 ```java
@@ -4719,8 +4749,8 @@ public class HelloController {
 
 ![image.png](./images/1711014419291-3b5e131c-f81f-4054-9a03-295323dee8d4.png)
 
-# @RequestBody
-## FormHttpMessageConverter
+## 三十七、@RequestBody
+### （一）FormHttpMessageConverter
 这个注解的作用是直接将请求体传递给Java程序，在Java程序中可以直接使用一个String类型的变量接收这个请求体的内容。
 在没有使用这个注解的时候：
 ```java
@@ -4752,7 +4782,7 @@ Spring MVC仍然会使。`FormHttpMessageConverter`消息转换器，将请求�
 
 ![image.png](./images/1711022270055-a1599817-6c63-4d06-bfe6-52c10bcdf3ef.png)
 
-## MappingJackson2HttpMessageConverter
+### （二）MappingJackson2HttpMessageConverter
 另外，如果在请求体中提交的是一个JSON格式的字符串，这个JSON字符串传递给Spring MVC之后，能不能将JSON字符串转换成POJO对象呢？答案是可以的。此时必须使用@RequestBody 注解来完成。并且底层使用的消息转换器是：`MappingJackson2HttpMessageConverter`。实现步骤如下：
 
 - 第一步：引入jackson依赖
@@ -4827,7 +4857,7 @@ public String send(@RequestBody User user){
 ![image.png](./images/1711024299450-33c514e9-a7b1-4010-8d9c-8bd7824a9dd6.png)
 
 
-# RequestEntity
+## 三十八、RequestEntity
 RequestEntity不是一个注解，是一个普通的类。这个类的实例封装了整个请求协议：包括请求行、请求头、请求体所有信息。出现在控制器方法的参数上。
 
 ```html
@@ -4898,7 +4928,7 @@ public String send(RequestEntity<User> requestEntity){
 ![image.png](./images/1711032010156-cb98e4a9-5238-4dd6-ac1a-81dd6198a47d.png)
 在实际的开发中，如果你需要获取更详细的请求协议中的信息。可以使用`RequestEntity`
 
-# ResponseEntity
+## 三十九、ResponseEntity
 ResponseEntity不是注解，是一个类。用该类的实例可以封装响应协议，包括：状态行、响应头、响应体。也就是说：如果你想定制属于自己的响应协议，可以使用该类。假如我要完成这样一个需求：前端提交一个id，后端根据id进行查询，如果返回null，请在前端显示404错误。如果返回不是null，则输出返回的user。
 
 ```java
@@ -4925,7 +4955,7 @@ public class UserController {
 
 ![image.png](./images/1711032830325-866fe36b-cc47-4493-b9bb-8ebd34c7a86c.png)
 
-# 文件上传
+## 四十、文件上传
 使用SpringMVC6版本**不需**添加以下依赖。
 
 ```xml
@@ -5052,7 +5082,7 @@ public class FileController {
 
 **建议：上传文件时，文件起名采用UUID。以防文件覆盖**
 
-# 文件下载
+## 四十一、文件下载
 ```html
 <!--文件下载-->
 <a th:href="@{/download}">文件下载</a>
@@ -5085,7 +5115,8 @@ public ResponseEntity<byte[]> downloadFile(HttpServletResponse response, HttpSer
 
 ![image.png](./images/1711332745775-3de01f16-df6d-41bd-bc4d-905bedf34687.png)
 
-# 什么是异常处理。Spring MVC在`处理器方法`执行过程中出现了异常，可以采用`异常处理器`进行应对。一句话概括异常处理器作用：处理器方法执行过程中出现了异常，跳转到对应的视图，在视图上展示友好信息
+## 四十二、什么是异常处理
+Spring MVC在`处理器方法`执行过程中出现了异常，可以采用`异常处理器`进行应对。一句话概括异常处理器作用：处理器方法执行过程中出现了异常，跳转到对应的视图，在视图上展示友好信息
 SpringMVC为异常处理提供了一个接口：HandlerExceptionResolver
 ![image.png](./images/1711683439894-1af197f8-20d1-401b-8704-11d51b131670.png)
 核心方法是：resolveException。该方法用来编写具体的异常处理方案。返回值ModelAndView，表示异常处理完之后跳转到哪个视图。
@@ -5093,19 +5124,20 @@ HandlerExceptionResolver 接口有两个常用的默认实现。
 - DefaultHandlerExceptionResolver
 - SimpleMappingExceptionResolver
 
-# 默认的异常处理器
+## 四十三、默认的异常处理器
 DefaultHandlerExceptionResolver 是默认的异常处理器。核心方法。
 
 ![image.png](./images/1711683759071-a2b84ecf-92c8-46e2-a040-8b5c113446f2.png)
 当请求方式和处理方式不同时，DefaultHandlerExceptionResolver的默认处理态度是：
 ![image.png](./images/1711683899955-8f7b2a54-716a-4b36-8550-e4630f695bca.png)
 
-# 自定义的异常处理。自定义异常处理器需要使用：SimpleMappingExceptionResolver
+## 四十四、自定义的异常处理
+自定义异常处理器需要使用：SimpleMappingExceptionResolver
 自定义异常处理机制有两种语法。
 - 通过XML配置文件
 - 通过注解
 
-## 配置文件方式
+### （一）配置文件方式
 ```xml
 <bean class="org.springframework.web.servlet.handler.SimpleMappingExceptionResolver">
     <property name="exceptionMappings">
@@ -5135,7 +5167,7 @@ DefaultHandlerExceptionResolver 是默认的异常处理器。核心方法。
 ```
 ![image.png](./images/1711684183329-eb0e9b03-4d1d-442e-9d6b-22384e3bd776.png)
 
-## 注解方式
+### （二）注解方式
 ```java
 @ControllerAdvice
 public class ExceptionController {
@@ -5149,7 +5181,8 @@ public class ExceptionController {
 ```
 
 
-# 拦截器概。**拦截器（Interceptor）类似于过滤器（Filter）*
+## 四十五、拦截器概述
+**拦截器（Interceptor）类似于过滤器（Filter）*
 Spring MVC的拦截器作用是在请求到达控制器之前或之后进行拦截，可以对请求和响应进行一些特定的处理。拦截器可以用于很多场景下。
 1.  登录验证：对于需要登录才能访问的网址，使用拦截器可以判断用户是否已登录，如果未登录则跳转到登录页面。
 2.  权限校验：根据用户权限对部分网址进行访问控制，拒绝未经授权的用户访问。
@@ -5163,15 +5196,17 @@ Spring MVC的拦截器作用是在请求到达控制器之前或之后进行拦�
 **Filter、Servlet、Interceptor、Controller的执行顺序：**
 ![image.png](./images/1711639953694-56fde7e8-af9f-4abc-b680-48ccf30b9df9.png)
 
-# 拦截器的创建与基本配。
+## 四十六、拦截器的创建与基本配置
 
-## 定义拦截。实现`org.springframework.web.servlet.HandlerInterceptor` 接口，共有三个方法可以进行选择性的实现。
+### （一）定义拦截器
+实现`org.springframework.web.servlet.HandlerInterceptor` 接口，共有三个方法可以进行选择性的实现。
 - preHandle：处理器方法调用之前执行
    - **只有该方法有返回值，返回值是布尔类型，true放行，false拦截**
 - postHandle：处理器方法调用之后执行
 - afterCompletion：渲染完成后执行
 
-## 拦截器基本配。在springmvc.xml文件中进行如下配置：
+### （二）拦截器基本配置
+在springmvc.xml文件中进行如下配置：
 第一种方式：
 ```xml
 <mvc:interceptors>
@@ -5196,9 +5231,9 @@ Spring MVC的拦截器作用是在请求到达控制器之前或之后进行拦�
 
 **注意：对于这种基本配置来说，拦截器是拦截所有请求的**
 
-## 拦截器部分源码分。
+### （三）拦截器部分源码分析
 
-### 方法执行顺序的源码分。
+#### 方法执行顺序的源码分析
 
 ```java
 public class DispatcherServlet extends FrameworkServlet {
@@ -5226,7 +5261,7 @@ public class DispatcherServlet extends FrameworkServlet {
 }
 ```
 
-### 拦截与放行的源码分析
+#### 拦截与放行的源码分析
 ```java
 public class DispatcherServlet extends FrameworkServlet {
     protected void doDispatch(HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -5255,7 +5290,7 @@ public class HandlerExecutionChain {
 }
 ```
 
-# 拦截器的高级配置
+## 四十七、拦截器的高级配置
 采用以上基本配置方式，拦截器是拦截所有请求路径的。如果要针对某些路径进行拦截，某些路径不拦截，可以采用高级配置：
 ```xml
 <mvc:interceptors>
@@ -5271,9 +5306,9 @@ public class HandlerExecutionChain {
 ```
 以上的配置表示，?/test 请求路径之外，剩下的路径全部拦截。
 
-# 拦截器的执行顺序
-## 执行顺序
-### 如果所有拦截器preHandle都返回true
+## 四十八、拦截器的执行顺序
+### （一）执行顺序
+#### 如果所有拦截器preHandle都返回true
 按照springmvc.xml文件中配置的顺序，自上而下调用 preHandle。
 
 ```xml
@@ -5286,7 +5321,7 @@ public class HandlerExecutionChain {
 
 ![image.png](./images/1711680479220-91b54971-fc52-47b6-a711-4425dfa1617a.png)
 
-### 如果其中一个拦截器preHandle返回false
+#### 如果其中一个拦截器preHandle返回false
 ```xml
 <mvc:interceptors>
     <ref bean="interceptor1"/>
@@ -5297,7 +5332,7 @@ public class HandlerExecutionChain {
 ![image.png](./images/1711680589053-dbc8883c-eabe-476c-a8f3-da24b4f8de70.png)
 规则：只要有一个拦截器`preHandle`返回false，任何`postHandle`都不执行。但返回false的拦截器的前面的拦截器按照逆序执行`afterCompletion`?
 
-## 源码分析
+### （二）源码分析
 DispatcherServlet。HandlerExecutionChain的部分源码：
 ```java
 public class DispatcherServlet extends FrameworkServlet {
@@ -5362,7 +5397,7 @@ public class HandlerExecutionChain {
 }
 ```
 
-# 从源码角度看执行流程
+## 四十九、从源码角度看执行流程
 以下是核心代码：
 ```java
 public class DispatcherServlet extends FrameworkServlet {
@@ -5453,7 +5488,7 @@ public interface View {
 ```
 
 
-# 从图片角度看执行流程
+## 五十、从图片角度看执行流程
 ![未命名文：png](./images/1711943505835-476f954e-ba6c-4a78-b16b-683524e25520.png)
 
 先搞明白核心类的继承关系。
@@ -5481,18 +5516,19 @@ DispatcherServlet extends FrameworkServlet extends HttpServletBean extends HttpS
 
 ![image.png](./images/1711945408231-6e96abeb-ceff-480e-9f2c-72bfa2a5d419.png)
 
-# 整个完整系统的参与。对于一个完整的web项目参与者包括：
+## 五十一、整个完整系统的参与者
+对于一个完整的web项目参与者包括：
 
 - Servlet规范的制定者（已有。
 - 实现Servlet规范的Tomcat服务器（已有。
 - Spring MVC框架的开发者（手写Spring MVC框架。
 - 编写webapp的开发者（用Spring MVC框架的人。
 
-# 基本结构搭建
-## 创建Maven模块
+## 五十二、基本结构搭建
+### （一）创建Maven模块
 ![image.png](./images/1712020799342-9ee1720f-5a83-4a2f-b5da-7fccca5b7fca.png)
 
-## 引入Servlet依赖
+### （二）引入Servlet依赖
 ```xml
 <）xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -5524,11 +5560,11 @@ DispatcherServlet extends FrameworkServlet extends HttpServletBean extends HttpS
 </project>
 ```
 
-## 配置Tomcat服务。
+### （三）配置Tomcat服务
 
 ![image.png](./images/1712020903992-0aae56a0-5652-464c-9b43-bb784f75daf2.png)
 
-## 添加web支持
+### （四）添加web支持
 ![image.png](./images/1712020961226-61820425-2590-4efe-bad2-6220d08a36ea.png)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -5539,13 +5575,13 @@ DispatcherServlet extends FrameworkServlet extends HttpServletBean extends HttpS
 </web-app>
 ```
 
-## 创建基本类和接口
+### （五）创建基本类和接口
 根据Spring MVC执行流程，目前先创建出以下的类和接口，后期如果需要其他的再添加：
 ![image.png](./images/1712024526752-2594cbc4-c663-43cf-af59-55c43be03292.png)
 
-# 部分类和接口的代码完。
+## 五十三、部分类和接口的代码完善
 
-## @Controller注解
+### （一）@Controller注解
 ```java
 package org.myspringmvc.stereotype;
 
@@ -5567,7 +5603,7 @@ public @interface Controller {
 
 ```
 
-## RequestMethod枚举（新建）
+### （二）RequestMethod枚举（新建）
 ```java
 package org.myspringmvc.web.bind.annotation;
 
@@ -5584,7 +5620,7 @@ public enum RequestMethod {
 
 ```
 
-## @RequestMapping注解
+### （三）@RequestMapping注解
 ```java
 package org.myspringmvc.web.bind.annotation;
 
@@ -5617,7 +5653,7 @@ public @interface RequestMapping {
 
 ```
 
-## HandlerMethod
+### （四）HandlerMethod
 ```java
 package org.myspringmvc.web.method;
 
@@ -5666,7 +5702,7 @@ public class HandlerMethod {
 
 ```
 
-## HandlerMapping接口
+### （五）HandlerMapping接口
 ```java
 package org.myspringmvc.web.servlet;
 
@@ -5690,7 +5726,7 @@ public interface HandlerMapping {
 
 ```
 
-## RequestMappingHandlerMapping
+### （六）RequestMappingHandlerMapping
 ```java
 package org.myspringmvc.web.servlet.mvc.method.annotation;
 
@@ -5714,7 +5750,7 @@ public class RequestMappingHandlerMapping implements HandlerMapping {
 
 ```
 
-## HandlerAdapter接口
+### （七）HandlerAdapter接口
 ```java
 package org.myspringmvc.web.servlet;
 
@@ -5742,7 +5778,7 @@ public interface HandlerAdapter {
 
 ```
 
-## RequestMappingHandlerAdapter
+### （八）RequestMappingHandlerAdapter
 ```java
 package org.myspringmvc.web.servlet.mvc.method.annotation;
 
@@ -5767,7 +5803,7 @@ public class RequestMappingHandlerAdapter implements HandlerAdapter {
 
 ```
 
-## View接口
+### （九）View接口
 ```java
 package org.myspringmvc.web.servlet;
 
@@ -5803,7 +5839,7 @@ public interface View {
 
 ```
 
-## InternalResourceView
+### （十）InternalResourceView
 ```java
 package org.myspringmvc.web.servlet.view;
 
@@ -5833,7 +5869,7 @@ public class InternalResourceView implements View {
 
 ```
 
-## ViewResolver接口
+### （十一）ViewResolver接口
 ```java
 package org.myspringmvc.web.servlet;
 
@@ -5858,7 +5894,7 @@ public interface ViewResolver {
 
 ```
 
-## InternalResourceViewResolver
+### （十二）InternalResourceViewResolver
 ```java
 package org.myspringmvc.web.servlet.view;
 
@@ -5883,7 +5919,7 @@ public class InternalResourceViewResolver implements ViewResolver {
 
 ```
 
-## DispatcherServlet
+### （十三）DispatcherServlet
 ```java
 package org.myspringmvc.web.servlet;
 
@@ -5925,7 +5961,7 @@ public class DispatcherServlet extends HttpServlet {
 
 ```
 
-## HandlerExecutionChain
+### （十四）HandlerExecutionChain
 ```java
 package org.myspringmvc.web.servlet;
 
@@ -5978,7 +6014,7 @@ public class HandlerExecutionChain {
 
 ```
 
-## HandlerInterceptor拦截器接。
+### （十五）HandlerInterceptor拦截器接口
 
 ```java
 package org.myspringmvc.web.servlet;
@@ -6006,7 +6042,7 @@ public interface HandlerInterceptor {
 
 ```
 
-## ModelMap类（新建。
+### （十六）ModelMap类（新建）
 
 ```java
 package org.myspringmvc.ui;
@@ -6031,7 +6067,7 @@ public class ModelMap extends LinkedHashMap<String, Object> {
 
 ```
 
-## ModelAndView
+### （十七）ModelAndView
 ```java
 package org.myspringmvc.web.servlet;
 
@@ -6083,8 +6119,8 @@ public class ModelAndView {
 
 ```
 
-# webapp开发者写应用
-## web.xml文件
+## 五十四、webapp开发者写应用
+### （一）web.xml文件
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
@@ -6147,7 +6183,7 @@ public class Constant {
 
 ```
 
-## 编写处理器Controller
+### （二）编写处理器Controller
 ```java
 package com.powernode.springmvc.controller;
 
@@ -6172,7 +6208,7 @@ public class UserController {
 
 ```
 
-## 编写拦截。
+### （三）编写拦截器
 
 ```java
 package com.powernode.springmvc.interceptors;
@@ -6244,7 +6280,7 @@ public class Interceptor2 implements HandlerInterceptor {
 
 ```
 
-## 编写springmvc.xml
+### （四）编写springmvc.xml
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans>
@@ -6308,7 +6344,7 @@ public class InternalResourceViewResolver implements ViewResolver {
 
 ```
 
-## 提供视图
+### （五）提供视图
 ![image.png](./images/1712029821395-5e9b0d67-f6da-4e8f-8875-45cff7eb1899.png)
 ```html
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -6322,8 +6358,8 @@ public class InternalResourceViewResolver implements ViewResolver {
 </html>
 ```
 
-# 服务器启动阶段的处理
-## 分析服务器启动阶段都需要初始化什
+## 五十五、服务器启动阶段的处理
+### （一）分析服务器启动阶段都需要初始化什么
 1. 初始化Spring容器
    1. 组件扫描包下的类纳入IoC容器的管理。
    2. 创建视图解析器对。
@@ -6333,11 +6369,11 @@ public class InternalResourceViewResolver implements ViewResolver {
 3. 初始化HandlerAdapter
 4. 初始化ViewResolver
 
-## 初始化Spring容器
+### （二）初始化Spring容器
 Spring容器：ApplicationContext
 Spring Web容器：WebApplicationContext
 
-### 组件扫描
+#### 组件扫描
 添加解析xml文件的依。
 
 ```xml
@@ -6450,7 +6486,7 @@ public class WebApplicationContext extends ApplicationContext{
 启动服务器测试：
 ![image.png](./images/1712042124851-e6e6cb3c-0701-4e37-bcec-0a3fdd4d79c0.png)
 
-### 创建视图解析器对。
+#### 创建视图解析器对象
 InternalResourceViewResolver类代码改动，添加prefix和suffix属性：
 ```java
 package org.myspringmvc.web.servlet.view;
@@ -6514,7 +6550,8 @@ beanMap.put(Constant.VIEW_RESOLVER, viewResolverObj);
 System.out.println("Spring Web容器当下状态：" + beanMap);
 ```
 
-### 创建所有的拦截器对。在ApplicationContext构造方法中继续添加如下代码。
+#### 创建所有的拦截器对象
+在ApplicationContext构造方法中继续添加如下代码。
 
 ![image.png](./images/1712045626658-02f8ddf3-e2a4-46e7-bbc2-5c154000c7c5.png)
 ```java
@@ -6531,7 +6568,7 @@ beanMap.put(Constant.INTERCEPTORS, interceptors);
 System.out.println("Spring Web容器当下状态：" + beanMap);
 ```
 
-### 初始化annotation包下所有类的实。
+#### 初始化annotation包下所有类的实例
 
 ![image.png](./images/1712048048630-7038a487-0f3d-4518-9d9f-49e320e58cdd.png)
 ```java
@@ -6558,17 +6595,17 @@ if(file.isDirectory()){
 System.out.println("Spring Web容器当下状态：" + beanMap);
 ```
 
-## 初始化HandlerMapping
+### （三）初始化HandlerMapping
 ![image.png](./images/1712050860912-9b46aa11-9b17-43df-9f38-74802dba5d59.png)
 
-## 初始化HandlerAdapter
+### （四）初始化HandlerAdapter
 ![image.png](./images/1712050860912-9b46aa11-9b17-43df-9f38-74802dba5d59.png)
 
-## 初始化ViewResolver
+### （五）初始化ViewResolver
 ![image.png](./images/1712050860912-9b46aa11-9b17-43df-9f38-74802dba5d59.png)
 
-# 根据请求流程补充代码
-## 根据请求获取处理器执行链
+## 五十六、根据请求流程补充代码
+### （一）根据请求获取处理器执行链
 ```java
 private void doDispatch(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
     try {
@@ -6735,7 +6772,7 @@ public class RequestMappingInfo {
 
 ```
 
-## 执行拦截器的preHandle
+### （二）执行拦截器的preHandle
 添加以下代码。
 
 ![image.png](./images/1712056664132-90f25f97-bc21-4aff-851b-63d222974148.png)
@@ -6756,21 +6793,22 @@ public boolean applyPreHandle(HttpServletRequest request, HttpServletResponse re
 }
 ```
 
-## 执行处理器方。DispatcherServlet中的doDispatch方法。
+### （三）执行处理器方法
+DispatcherServlet中的doDispatch方法。
 
 ![image.png](./images/1712068532880-a22a29f7-6acf-44da-9c2e-016aa01f3756.png)
 先让handle方法返回一个固定的ModelAndView，后期在详细编写 handle 方法。
 
 ![image.png](./images/1712066826429-45d064ef-6649-4b7d-a504-b485143f87b6.png)
 
-## 执行拦截器的postHandle
+### （四）执行拦截器的postHandle
 DispatcherServlet的doDispatch方法中：
 ![image.png](./images/1712067006139-fe7993eb-1745-4653-92c1-173b31254417.png)
 
 HandlerExecutionChain的方法：
 ![image.png](./images/1712068684534-c19e8af2-4a17-4997-8e5a-3c478fa95854.png)
 
-## 处理响应
+### （五）处理响应
 在DispatcherServlet。doDispatch方法中：
 ![image.png](./images/1712067254904-79ff05f1-b27e-457a-8c43-a5999d8c47d7.png)
 
@@ -6874,7 +6912,7 @@ public class InternalResourceView implements View {
 
 ```
 
-## 执行拦截器的afterCompletion
+### （六）执行拦截器的afterCompletion
 在DispatcherServlet类的doDispatch方法中：
 ![image.png](./images/1712068193170-1b47284d-c42d-45a5-ae1b-a729794a105c.png)
 
@@ -6883,7 +6921,7 @@ public class InternalResourceView implements View {
 
 ![image.png](./images/1712068277775-336dda1a-e26c-4d37-84af-545bb818f0c9.png)
 
-## 初步测试
+### （七）初步测试
 启动服务器，浏览器地址栏：http://localhost:8080/myspringmvc
 ![image.png](./images/1712068892689-b37a04ee-3e89-44a2-b018-1f3644812b71.png)
 后台效果。
@@ -6895,10 +6933,11 @@ public class InternalResourceView implements View {
 ![image.png](./images/1712068971047-6774611e-9d91-482d-88b5-8e08478de7cb.png)
 初步测试通过！！?
 
-# 调用处理器方
-# web.xml文件的替。
+## 五十七、调用处理器方法
+## 五十八、web.xml文件的替换
 
-## Servlet3.0新特。Servlet3.0新特性：web.xml文件可以不写了。在Servlet3.0的时候，规范中提供了一个接口：
+### （一）Servlet3.0新特性
+Servlet3.0新特性：web.xml文件可以不写了。在Servlet3.0的时候，规范中提供了一个接口：
 ![image.png](./images/1711700341492-8c9a85d9-bca5-484f-8d5d-c3939f48db95.png)
 服务器在启动的时候会自动从容器中。`ServletContainerInitializer`接口的实现类，自动调用它的`onStartup`方法来完成Servlet上下文的初始化。
 
@@ -6918,7 +6957,7 @@ public class InternalResourceView implements View {
 当我们编写类继承`AbstractAnnotationConfigDispatcherServletInitializer`之后，web服务器在启动的时候会根据它来初始化Servlet上下文。
 ![未命名文：png](./images/1711701535524-d2635ca6-3bae-4613-9dbb-ed6cb0b7dca6.png)
 
-## 编写WebAppInitializer
+### （二）编写WebAppInitializer
 以下这个类就是用来代替web.xml文件的：
 ```java
 package com.powernode.springmvc.config;
@@ -7022,9 +7061,9 @@ public class SpringMVCConfig {
 
 ```
 
-# Spring MVC的配。
+## 五十九、Spring MVC的配置
 
-## 组件扫描
+### （一）组件扫描
 ```java
 // 指定该类是一个配置类，可以当配置文件使用
 @Configuration
@@ -7033,7 +7072,7 @@ public class SpringMVCConfig {
 }
 ```
 
-## 开启注解驱。
+### （二）开启注解驱动
 
 ```java
 // 指定该类是一个配置类，可以当配置文件使用
@@ -7044,7 +7083,7 @@ public class SpringMVCConfig {
 }
 ```
 
-## 视图解析。
+### （三）视图解析器
 
 ```java
 // 指定该类是一个配置类，可以当配置文件使用
@@ -7083,7 +7122,7 @@ public class SpringMVCConfig {
 }
 ```
 
-## 开启默认Servlet处理
+### （四）开启默认Servlet处理
 让SpringMVCConfig类实现这个接口：`WebMvcConfigurer`
 并且重写以下的方法：
 ```java
@@ -7093,7 +7132,7 @@ public void configureDefaultServletHandling(DefaultServletHandlerConfigurer conf
 }
 ```
 
-## view-controller
+### （五）view-controller
 重写以下方法。
 
 ```java
@@ -7103,7 +7142,8 @@ public void addViewControllers(ViewControllerRegistry registry) {
 }
 ```
 
-## 异常处理。重写以下方法。
+### （六）异常处理
+重写以下方法。
 
 ```java
 @Override
@@ -7117,7 +7157,8 @@ public void configureHandlerExceptionResolvers(List<HandlerExceptionResolver> re
 }
 ```
 
-## 拦截。重写以下方法。
+### （七）拦截器
+重写以下方法。
 
 ```java
 @Override
@@ -7130,7 +7171,7 @@ public void addInterceptors(InterceptorRegistry registry) {
 
 
 
-# 引入相关依赖
+## 六十、引入相关依赖
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -7216,16 +7257,16 @@ public void addInterceptors(InterceptorRegistry registry) {
 </project>
 ```
 
-# SSM整合
-## 创建包结。
+## 六十一、SSM整合
+### （一）创建包结构
 
 ![image.png](./images/1711952550136-9bf37050-0666-41ea-8bd0-4e77c9f4c4e5.png)
 
-## 创建webapp目录
+### （二）创建webapp目录
 ![image.png](./images/1711957803441-365c51d0-e046-4230-b02d-a1c192c599ae.png)
 
-## Spring整合MyBatis
-### 编写jdbc.properties
+### （三）Spring整合MyBatis
+#### 编写jdbc.properties
 在类根路径下创建属性配置文件，配置连接数据库的信息：jdbc.properties
 ```properties
 jdbc.driver=com.mysql.cj.jdbc.Driver
@@ -7235,7 +7276,7 @@ jdbc.password=1234
 ```
 
 
-### 编写DataSourceConfig
+#### 编写DataSourceConfig
 ```java
 package com.powernode.ssm.config;
 
@@ -7279,7 +7320,7 @@ public class DataSourceConfig {
 
 ```
 
-### 编写MyBatisConfig
+#### 编写MyBatisConfig
 ```java
 package com.powernode.ssm.config;
 
@@ -7316,7 +7357,7 @@ public class MyBatisConfig {
 }
 ```
 
-### 编写SpringConfig
+#### 编写SpringConfig
 ```java
 package com.powernode.ssm.config;
 
@@ -7340,7 +7381,7 @@ public class SpringConfig {
 }
 ```
 
-## Spring整合Spring MVC
+### （四）Spring整合Spring MVC
 ### 编写WebAppInitializer（web.xml）```java
 package com.powernode.ssm.config;
 
@@ -7405,7 +7446,7 @@ public class WebAppInitializer extends AbstractAnnotationConfigDispatcherServlet
 
 ```
 
-### 编写SpringMvcConfig
+#### 编写SpringMvcConfig
 ```java
 package com.powernode.ssm.config;
 
@@ -7484,7 +7525,7 @@ public class SpringMvcConfig implements WebMvcConfigurer {
 
 ```
 
-## 添加事务控制
+### （五）添加事务控制
 第一步：在SpringConfig中开启事务管理器
 ```java
 @EnableTransactionManagement
@@ -7507,11 +7548,11 @@ public PlatformTransactionManager platformTransactionManager(DataSource dataSour
 public class UserService {}
 ```
 
-# 实现功能测试ssm整合
-## 数据库表
+## 六十二、实现功能测试ssm整合
+### （一）数据库表
 ![image.png](./images/1711957269218-f37ceadc-6aa6-4be0-9c5b-e35237cee177.png)
 
-## pojo类编。
+### （二）pojo类编写
 
 ```java
 package com.powernode.ssm.bean;
@@ -7584,7 +7625,7 @@ public class User {
 
 ```
 
-## dao编写
+### （三）dao编写
 ```java
 package com.powernode.ssm.dao;
 
@@ -7607,7 +7648,7 @@ public interface UserDao {
 
 ```
 
-## service编写
+### （四）service编写
 ```java
 package com.powernode.ssm.service;
 
@@ -7661,7 +7702,7 @@ public class UserServiceImpl implements UserService {
 }
 ```
 
-## handler编写
+### （五）handler编写
 ```java
 package com.powernode.ssm.handler;
 
@@ -7695,11 +7736,11 @@ public class UserHandler {
 
 ```
 
-## 前端发送ajax
-### 引入js文件
+### （六）前端发送ajax
+#### 引入js文件
 ![image.png](./images/1711957985712-688287fe-084c-41ed-9938-79374005a147.png)
 
-### 开启静态资源处。
+#### 开启静态资源处理
 
 ```java
 @Override
@@ -7708,7 +7749,7 @@ public void configureDefaultServletHandling(DefaultServletHandlerConfigurer conf
 }
 ```
 
-### 视图控制。
+#### 视图控制器
 
 ```java
 public void addViewControllers(ViewControllerRegistry registry) {
@@ -7716,7 +7757,7 @@ public void addViewControllers(ViewControllerRegistry registry) {
 }
 ```
 
-### 编写ajax
+#### 编写ajax
 ![image.png](./images/1711958191850-52d254f8-950b-4491-881f-3881f148d778.png)
 ```html
 <!DOCTYPE html>
