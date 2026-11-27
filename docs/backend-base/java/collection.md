@@ -1,14 +1,14 @@
 # 集合框架
 
-集合是一个长度可变的容器，提供了一系列方法来操作集合，集合中只能存放引用类型的数据，如果存放的是基本类型数据，那么会自动封装成对象。
+集合是一个长度可变的容器，提供了一系列方法来操作集合，集合中只能存放引用类型的数据，如果存放的是基本类型数据，那么会自动封装成对象（自动装箱）。
 
-单列集合：一个元素只包含一个部分
+单列集合：一个元素只包含一个部分，如 List、Set，它们的顶级接口是 Collection
 
-双列结合：一个元素含两个部分，如map包含key和value
+双列集合：一个元素含两个部分，如 Map 包含 key 和 value，它的顶级接口是 Map
 
 集合的实现类
 
-set接口、map接口和list接口都继承自collection接口，list接口下有ArrayList、LinkedList、Vector三种实现类，map接口下有HashMap、LinkedHashMap、TreeMap三种实现类，set接口下有HashSet、LinkedHashSet、TreeSet三种实现类
+List接口和Set接口（以及Queue接口）都继承自Collection接口，Map接口是独立的双列集合体系，不继承自Collection；List接口下有ArrayList、LinkedList、Vector三种实现类，Map接口下有HashMap、LinkedHashMap、TreeMap三种实现类，Set接口下有HashSet、LinkedHashSet、TreeSet三种实现类
 
 继承关系如下：
 ![集合](../images//collection.png)
@@ -47,6 +47,26 @@ int size(): 查询集合中元素的数量
 Object[] toArray(): 将集合中的元素转换为数组形式
 ```
 
+使用示例：
+
+```java
+import java.util.ArrayList;
+import java.util.Collection;
+
+public class CollectionDemo {
+    public static void main(String[] args) {
+        Collection<String> c = new ArrayList<>();
+        c.add("a");                            // 增
+        c.add("b");
+        System.out.println(c.contains("a"));   // true，查
+        System.out.println(c.size());          // 2
+        c.remove("a");                         // 删
+        System.out.println(c.isEmpty());       // false
+        Object[] arr = c.toArray();            // 转换为数组
+    }
+}
+```
+
 ## List接口
 
 List接口是继承自collection接口的有序列表，可以通过整数索引（在列表中的位置）访问元素，并在列表中搜索元素，通常允许重复元素
@@ -81,6 +101,30 @@ int indexOf(Object o)：返回此list中指定元素第一次出现的索引，�
 int lastIndexOf(Object o)：返回此list中指定元素最后一次出现的索引，如果此list不包含该元素，则返回 -1
 ```
 
+使用示例：
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class ListDemo {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add("a");
+        list.add("b");
+        list.add(1, "x");                  // 在索引1处插入，结果：[a, x, b]
+        System.out.println(list.get(0));   // a
+        list.set(0, "A");                  // 修改索引0，结果：[A, x, b]
+        System.out.println(list.indexOf("b"));      // 2
+        System.out.println(list.lastIndexOf("b"));  // 2
+        list.remove(1);                    // 删除索引1，结果：[A, b]
+
+        List<String> unmodifiable = List.of("a", "b", "c");  // 不可修改列表
+        // unmodifiable.add("d");          // 运行时抛 UnsupportedOperationException
+    }
+}
+```
+
 ## Set接口
 
 Set接口表示不包含重复元素的集合，也就是在集合中不包含满足 e1.equals(e2) 的一对元素e1和e2，最多包含一个空元素
@@ -99,6 +143,25 @@ static <E> Set<E> of(E... elements)：返回包含任意数量元素的不可修
 ```java
 boolean add(E e)：如果指定的元素不存在，则将其添加到此集合（可选操作）
 boolean addAll(Collection<? extends E> c)：将指定集合中的所有元素添加到此集合（如果它们不存在）（可选操作）
+```
+
+使用示例：
+
+```java
+import java.util.HashSet;
+import java.util.Set;
+
+public class SetDemo {
+    public static void main(String[] args) {
+        Set<String> set = new HashSet<>();
+        set.add("a");
+        set.add("a");                          // 重复元素不会被添加
+        System.out.println(set.size());        // 1
+        System.out.println(set.contains("a")); // true
+
+        Set<String> unmodifiable = Set.of("x", "y");  // 不可修改集合
+    }
+}
 ```
 
 ## ArrayList
@@ -143,7 +206,7 @@ boolean addAll(int index, Collection<? extends E> c)：将指定集合中的所�
 
 // 删
 boolean removeIf(Predicate<? super E> filter)：移除此集合中满足给定谓词的所有元素。
-protected void removeRange(int fromIndex, int toIndex)：从此list中删除索引介于 fromIndex 和 toIndex 之间的所有元素，包括在内
+protected void removeRange(int fromIndex, int toIndex)：从此list中删除索引介于 fromIndex（含）和 toIndex（不含）之间的所有元素
 
 // 改
 void trimToSize()：将此 ArrayList 实例的容量修剪为列表的当前大小
@@ -156,6 +219,28 @@ void forEach(Consumer<? super E> action)：对 Iterable 的每个元素执行给
 
 // 截取
 List<E> subList(int fromIndex, int toIndex)：返回此list中指定的 fromIndex（含）和 toIndex（不含）之间的部分的视图
+```
+
+使用示例：
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class ArrayListDemo {
+    public static void main(String[] args) {
+        ArrayList<String> list = new ArrayList<>(20); // 指定初始容量，避免频繁扩容
+        list.add("a");
+        list.add("b");
+        list.addAll(1, List.of("c", "d"));  // 从索引1开始插入，结果：[a, c, d, b]
+        System.out.println(list);           // [a, c, d, b]
+
+        List<String> sub = list.subList(1, 3);  // [c, d]，左闭右开
+        list.removeIf(s -> s.equals("a"));      // 按条件删除元素
+        list.trimToSize();                      // 容量修剪为当前大小
+        System.out.println(list);               // [c, d, b]
+    }
+}
 ```
 
 ## LinkedList
@@ -178,7 +263,7 @@ LinkedList(Collection<? extends E> c)：构造一个包含指定集合元素的�
 void add(int index, E element)：在此list中的指定位置插入指定元素
 void addFirst(E e): 在链表开头添加元素
 void addLast(E e): 在链表末尾添加元素
-boolean addAll(int index, Collection<? extends E> c)将指定集合中的所有元素插入此list，从指定位置开始
+boolean addAll(int index, Collection<? extends E> c)：将指定集合中的所有元素插入此list，从指定位置开始
 void push(E e): 添加元素到头部
 boolean offer(E e)：添加指定元素作为此list的尾部（最后一个元素）。
 boolean offerFirst(E e)：在此list的前面插入指定的元素。
@@ -200,7 +285,7 @@ E pop(): 删除链表开头的元素，并返回删除的元素
 E set(int index,E e)：修改指定位置的元素，并返回该位置之前的元素
 
 // 查
-int indexOf(E e): 查询指定元素在集合中的索引，如果元素不存在，则返回-1
+int indexOf(Object o): 查询指定元素在集合中的索引，如果元素不存在，则返回-1
 E get(int index)：获取指定位置的元素
 E getFirst(): 获取链表开头的元素
 E getLast(): 获取链表末尾的元素
@@ -210,11 +295,35 @@ E peekLast()：检索但不删除此list的最后一个元素，如果此list为
 
 ```
 
+使用示例：
+
+```java
+import java.util.LinkedList;
+
+public class LinkedListDemo {
+    public static void main(String[] args) {
+        LinkedList<String> list = new LinkedList<>();
+        list.add("b");
+        list.addFirst("a");   // 头部添加，结果：[a, b]
+        list.addLast("c");    // 尾部添加，结果：[a, b, c]
+        list.push("z");       // 头部添加，结果：[z, a, b, c]
+
+        System.out.println(list.getFirst());  // z
+        System.out.println(list.getLast());   // c
+        System.out.println(list.peek());      // z，检索但不删除
+
+        list.removeFirst();   // 删除头部
+        list.pollLast();      // 检索并删除尾部
+        System.out.println(list);  // [a, b]
+    }
+}
+```
+
 ## HashSet
 
 实现了 Set 接口，由哈希表（实际上是一个 HashMap实例）实现，它不保证集合的迭代顺序
 
-HashSet中的元素是无序、无索引的，并且不能重复，同时也是线程不安全菜单
+HashSet中的元素是无序、无索引的，并且不能重复，同时也是线程不安全的
 
 ### 构造方法
 
@@ -242,6 +351,27 @@ int size()：返回此集合中的元素数（其基数）
 
 // 转换
 Object[] toArray()：返回包含此集合中所有元素的数组
+```
+
+使用示例：
+
+```java
+import java.util.HashSet;
+import java.util.Set;
+
+public class HashSetDemo {
+    public static void main(String[] args) {
+        Set<String> set = new HashSet<>();
+        set.add("a");
+        set.add("a");        // 重复元素不会被添加
+        System.out.println(set.size());   // 1
+
+        // 是否重复依赖元素的 hashCode() 和 equals()
+        Set<String> big = new HashSet<>(20, 0.75f);  // 指定初始容量与负载因子
+        big.add("x");
+        System.out.println(big.contains("x"));  // true
+    }
+}
 ```
 
 ## LinkedHashSet
@@ -274,6 +404,23 @@ int size()：返回此集合中的元素数（其基数）
 
 // 转换
 Object[] toArray()：返回包含此集合中所有元素的数组
+```
+
+使用示例：
+
+```java
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class LinkedHashSetDemo {
+    public static void main(String[] args) {
+        Set<String> set = new LinkedHashSet<>();
+        set.add("c");
+        set.add("a");
+        set.add("b");
+        System.out.println(set);  // [c, a, b]，保持插入顺序
+    }
+}
 ```
 
 ## TreeSet
@@ -319,6 +466,35 @@ NavigableSet<E> subSet(E fromElement, boolean fromInclusive, E toElement, boolea
 SortedSet<E> subSet(E fromElement, E toElement) 返回此集合的部分视图，其元素范围从 fromElement（含）到 toElement（不含）。
 SortedSet<E> tailSet(E fromElement) 返回此集合中元素大于或等于 fromElement 的部分的视图。
 NavigableSet<E> tailSet(E fromElement, boolean inclusive) 返回此集合的部分视图，其元素大于（或等于，如果 inclusive 为真） fromElement
+```
+
+使用示例：
+
+```java
+import java.util.Comparator;
+import java.util.TreeSet;
+
+public class TreeSetDemo {
+    public static void main(String[] args) {
+        TreeSet<Integer> set = new TreeSet<>();
+        set.add(3);
+        set.add(1);
+        set.add(2);
+        System.out.println(set);          // [1, 2, 3]，按自然顺序排序
+
+        System.out.println(set.first());  // 1
+        System.out.println(set.last());   // 3
+        System.out.println(set.ceiling(2));  // 2，大于等于给定元素的最小元素
+        System.out.println(set.floor(2));    // 2，小于等于给定元素的最大元素
+        System.out.println(set.higher(2));   // 3，严格大于
+        System.out.println(set.lower(2));    // 1，严格小于
+
+        // 使用比较器自定义排序（降序）
+        TreeSet<Integer> desc = new TreeSet<>(Comparator.reverseOrder());
+        desc.addAll(set);
+        System.out.println(desc);         // [3, 2, 1]
+    }
+}
 ```
 
 ## Map接口
@@ -368,6 +544,34 @@ int size()：返回此map中键值映射的数量
 default void forEach(BiConsumer<? super K,? super V> action)：对此map中的每个条目执行给定的操作，直到处理完所有条目或操作引发异常
 ```
 
+使用示例：
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class MapDemo {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        map.put("a", 1);                              // 增
+        map.put("b", 2);
+        System.out.println(map.get("a"));             // 1，查
+        System.out.println(map.getOrDefault("c", 0)); // 0
+
+        map.putIfAbsent("a", 100);   // key 已存在，不覆盖
+        map.replace("b", 20);        // 改
+
+        for (Map.Entry<String, Integer> e : map.entrySet()) {  // 遍历
+            System.out.println(e.getKey() + "=" + e.getValue());
+        }
+
+        System.out.println(map.containsKey("a"));  // true
+        System.out.println(map.values());          // [1, 20]
+        map.remove("a");                           // 删
+    }
+}
+```
+
 ## HashMap
 
 具有key唯一，无序无索引，线程不安全，可以存null键null值的特点，底层结构是hash表
@@ -385,23 +589,86 @@ HashMap(Map<? extends K,? extends V> m)：构造一个新的 HashMap，其映射
 
 与Map接口实例方法一致
 
-## linkedHashMap
+使用示例：
 
-继承自hashMap，有序无索引，线程不安全，可以存null键null值，底层结构式hash表+双向链表
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class HashMapDemo {
+    public static void main(String[] args) {
+        Map<String, String> map = new HashMap<>(16, 0.75f);  // 初始容量与负载因子
+        map.put(null, "nullKey");   // HashMap 允许一个 null 键
+        map.put("a", null);         // 允许 null 值
+        System.out.println(map.get(null));   // nullKey
+        System.out.println(map.size());      // 2
+
+        map.forEach((k, v) -> System.out.println(k + "=" + v));  // 遍历
+    }
+}
+```
+
+## LinkedHashMap
+
+继承自HashMap，有序无索引（保持插入顺序，或按访问顺序），线程不安全，可以存null键null值，底层结构是hash表+双向链表
 
 常用方法同HashMap
 
-## HashTable
+使用示例：
+
+```java
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class LinkedHashMapDemo {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new LinkedHashMap<>();
+        map.put("c", 3);
+        map.put("a", 1);
+        map.put("b", 2);
+        System.out.println(map);   // {c=3, a=1, b=2}，保持插入顺序
+
+        // 第三个参数 accessOrder 为 true 时按访问顺序排列（最近访问的排在最后）
+        Map<String, Integer> accessOrder = new LinkedHashMap<>(16, 0.75f, true);
+        accessOrder.put("x", 1);
+        accessOrder.put("y", 2);
+        accessOrder.get("x");
+        System.out.println(accessOrder);  // {y=2, x=1}
+    }
+}
+```
+
+## Hashtable
 
 key唯一，value可重复，无序无索引，线程安全，不可以存null键null值，底层结构是hash表
 
 常用方法同HashMap
 
+> 注意：Hashtable 的每个方法都加了 synchronized（线程安全），因此性能低于 HashMap；新代码中通常用 HashMap 或 ConcurrentHashMap 代替
+
+使用示例：
+
+```java
+import java.util.Hashtable;
+import java.util.Map;
+
+public class HashtableDemo {
+    public static void main(String[] args) {
+        Map<String, Integer> table = new Hashtable<>();
+        table.put("a", 1);
+        System.out.println(table.get("a"));   // 1
+
+        // table.put(null, 1);     // 抛 NullPointerException，不允许 null 键
+        // table.put("b", null);   // 抛 NullPointerException，不允许 null 值
+    }
+}
+```
+
 ## Properties
 
 Properties类表示一组持久属性，可以保存到流中或从流中加载，属性列表中的每个键及其对应的值都是一个字符串
 
-继承自hashTable，key不能重复，value可重复，无序无索引，线程安全，不可以存null键null值，底层结构是hash表
+继承自Hashtable，key不能重复，value可重复，无序无索引，线程安全，不可以存null键null值，底层结构是hash表
 
 ### 构造方法
 
@@ -428,6 +695,47 @@ String getProperty(String key): 获取指定key对应的value
 String getProperty(String key, String defaultValue): 获取指定key对应的value，如果key不存在，返回默认值
 ```
 
+使用示例：
+
+```java
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Properties;
+
+public class PropertiesDemo {
+    public static void main(String[] args) throws IOException {
+        Properties p = new Properties();
+        p.load(new FileInputStream("config.properties"));  // 从流中加载属性
+
+        System.out.println(p.getProperty("name"));              // 查
+        System.out.println(p.getProperty("age", "默认值"));      // key 不存在时返回默认值
+        p.setProperty("name", "Tom");                           // 改
+        System.out.println(p.stringPropertyNames());            // 获取所有 key
+    }
+}
+```
+
 ## TreeMap
 
-key唯一，可对key进行排序，value可重复，无序无索引，线程不安全，不可以存null键null值，底层结构是红黑树
+key唯一，可对key进行排序，value可重复，无索引，线程不安全，不可以存null键（可以存null值），底层结构是红黑树
+
+使用示例：
+
+```java
+import java.util.Map;
+import java.util.TreeMap;
+
+public class TreeMapDemo {
+    public static void main(String[] args) {
+        TreeMap<String, Integer> map = new TreeMap<>();
+        map.put("c", 3);
+        map.put("a", 1);
+        map.put("b", 2);
+        System.out.println(map);   // {a=1, b=2, c=3}，按 key 自然排序
+
+        System.out.println(map.firstKey());  // a
+        System.out.println(map.lastKey());   // c
+        // map.put(null, 1);       // 抛 NullPointerException，不允许 null 键
+    }
+}
+```
