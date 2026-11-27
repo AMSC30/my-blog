@@ -45,7 +45,7 @@ String s5 = new String(new StringBuilder("abc"));   // "abc"
 ### 静态方法
 
 1. static String format(String format, Object... args)：使用指定的格式字符串和参数返回格式化字符串
-2. static String valueOf([boolean b|char[] c|char c|byte b|short s|int i|long l|float f|double d])：返回参数的字符串表示形式
+2. static String valueOf([boolean b|char[] c|char c|byte b|short s|int i|long l|float f|double d|Object obj])：返回参数的字符串表示形式
 3. static String join(CharSequence delimiter, CharSequence... elements)：返回由CharSequence元素的副本与指定delimiter的副本连接在一起组成的新字符串
 
 ```java
@@ -55,6 +55,25 @@ System.out.println(formatted);
 System.out.println(String.valueOf(3.14));            // "3.14"
 System.out.println(String.join("-", "a", "b", "c")); // "a-b-c"
 ```
+
+valueOf 会按参数类型返回对应的字符串表示形式：
+
+```java
+System.out.println(String.valueOf(true));                      // "true"
+System.out.println(String.valueOf('A'));                       // "A"
+System.out.println(String.valueOf(new char[]{'a', 'b', 'c'})); // "abc"
+System.out.println(String.valueOf((byte) 1));                  // "1"
+System.out.println(String.valueOf((short) 12));                // "12"
+System.out.println(String.valueOf(100));                       // "100"
+System.out.println(String.valueOf(100L));                      // "100"
+System.out.println(String.valueOf(3.14f));                     // "3.14"
+System.out.println(String.valueOf(3.14));                      // "3.14"
+
+Object obj = null;
+System.out.println(String.valueOf(obj));   // "null"，valueOf(Object) 传入 null 不会抛异常
+```
+
+> 说明：valueOf 没有 byte、short 的重载，传入 byte/short 时会按宽化转换调用 valueOf(int)；valueOf(Object) 传入 null 时返回字符串 "null"，而 obj.toString() 会抛 NullPointerException
 
 ### 比较方法
 
