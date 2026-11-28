@@ -232,6 +232,29 @@ System.out.println(sb.substring(0, 3));        // 截取子串
 12. StringBuilder append(String str)：将指定的字符串附加到此字符序列。
 13. StringBuilder append(StringBuffer sb)：将指定的 StringBuffer 附加到此序列
 
+```java
+// append：把各种类型的数据追加到序列末尾，返回 this（支持链式调用）
+System.out.println(new StringBuilder().append(true));                        // true
+System.out.println(new StringBuilder().append('A'));                         // A
+System.out.println(new StringBuilder().append(new char[]{'a', 'b'}));        // ab
+System.out.println(new StringBuilder().append(new char[]{'a', 'b', 'c'}, 1, 2)); // bc，取子数组
+System.out.println(new StringBuilder().append(3.14));                        // 3.14
+System.out.println(new StringBuilder().append(2.5f));                        // 2.5
+System.out.println(new StringBuilder().append(100));                         // 100
+System.out.println(new StringBuilder().append(200L));                          // 200
+CharSequence cs = "seq";
+System.out.println(new StringBuilder().append(cs));                          // seq
+System.out.println(new StringBuilder().append("0123456", 1, 4));             // 123，取子序列
+System.out.println(new StringBuilder().append(new Object()));                // java.lang.Object@xxxx（未重写 toString 时）
+System.out.println(new StringBuilder().append("str"));                       // str
+System.out.println(new StringBuilder().append(new StringBuffer("buf")));     // buf
+
+// 链式调用
+StringBuilder sb = new StringBuilder();
+sb.append("Hello").append(',').append("World");
+System.out.println(sb);   // Hello,World
+```
+
 ### 插入方法
 
 1. StringBuilder insert(int offset, boolean b)：将 boolean 参数的字符串表示形式插入此序列。
@@ -247,10 +270,35 @@ System.out.println(sb.substring(0, 3));        // 截取子串
 11. StringBuilder insert(int offset, Object obj)：将 Object 参数的字符串表示形式插入此字符序列。
 12. StringBuilder insert(int offset, String str)：将字符串插入此字符序列
 
+```java
+// insert：在指定索引处插入数据，返回 this
+System.out.println(new StringBuilder("abc").insert(1, true));                    // atruebc
+System.out.println(new StringBuilder("abc").insert(1, 'X'));                     // aXbc
+System.out.println(new StringBuilder("abc").insert(1, new char[]{'X', 'Y'}));    // aXYbc
+System.out.println(new StringBuilder("abc").insert(1, new char[]{'p', 'X', 'Y', 'q'}, 1, 2)); // aXYbc，取子数组
+System.out.println(new StringBuilder("abc").insert(1, 3.14));                    // a3.14bc
+System.out.println(new StringBuilder("abc").insert(1, 2.5f));                    // a2.5bc
+System.out.println(new StringBuilder("abc").insert(1, 100));                     // a100bc
+System.out.println(new StringBuilder("abc").insert(1, 200L));                    // a200bc
+System.out.println(new StringBuilder("abc").insert(1, (CharSequence) "XY"));     // aXYbc
+System.out.println(new StringBuilder("abc").insert(1, "0123456", 1, 4));         // a123bc，取子序列
+System.out.println(new StringBuilder("abc").insert(1, new Object()));            // ajava.lang.Object@xxxxbc
+System.out.println(new StringBuilder("abc").insert(1, "XY"));                    // aXYbc
+```
+
 ### 删除方法
 
 1. StringBuilder delete(int start, int end)：删除此序列的子字符串中的字符（含 start，不含 end）。
 2. StringBuilder deleteCharAt(int index)：删除此序列中指定位置的 char
+
+```java
+// delete：删除 [start, end) 区间的字符；deleteCharAt：删除指定索引处的字符
+StringBuilder sb = new StringBuilder("0123456789");
+sb.delete(2, 5);        // 删除索引 2~4（'2'、'3'、'4'）
+System.out.println(sb); // 0156789
+sb.deleteCharAt(0);     // 删除索引 0（'0'）
+System.out.println(sb); // 156789
+```
 
 ### 查询方法
 
@@ -263,6 +311,18 @@ System.out.println(sb.substring(0, 3));        // 截取子串
 7. int lastIndexOf(String str, int fromIndex)：返回最后一次出现的指定子字符串在此字符串中的索引，从指定索引开始向后搜索。
 8. int length()：返回长度（字符数）
 
+```java
+StringBuilder sb = new StringBuilder("hello");
+System.out.println(sb.capacity());          // 21，等于 16 + "hello" 的长度 5
+System.out.println(sb.charAt(1));           // e
+System.out.println(sb.codePointAt(1));      // 101，字符 'e' 的代码点
+System.out.println(sb.indexOf("l"));        // 2
+System.out.println(sb.indexOf("l", 3));     // 3
+System.out.println(sb.lastIndexOf("l"));    // 3
+System.out.println(sb.lastIndexOf("l", 2)); // 2，从索引 2 向前搜索
+System.out.println(sb.length());            // 5
+```
+
 ### 修改方法
 
 1. StringBuilder replace(int start, int end, String str)：用指定的 String 中的字符替换此序列的子字符串中的字符。
@@ -272,6 +332,20 @@ System.out.println(sb.substring(0, 3));        // 截取子串
 5. String substring(int start)：返回一个新的 String，其中包含当前包含在此字符序列中的字符子序列。
 6. String substring(int start, int end)：返回一个新的 String，其中包含当前包含在此序列中的字符子序列
 7. String toString()：返回表示此序列中数据的字符串
+
+```java
+StringBuilder sb = new StringBuilder("hello");
+sb.replace(1, 3, "EL");   // 用 "EL" 替换 [1,3) 区间，结果 hELlo
+System.out.println(sb);   // hELlo
+sb.reverse();             // 反转字符序列
+System.out.println(sb);   // ollEH
+sb.setCharAt(0, 'O');     // 修改索引 0 处的字符
+System.out.println(sb);   // OllEH
+sb.setLength(2);          // 将长度设为 2，超出部分被截断
+System.out.println(sb);   // Ol
+System.out.println(sb.substring(0, 1));  // "O"，左闭右开
+System.out.println(sb.toString());       // "Ol"
+```
 
 ## StringBuffer
 
