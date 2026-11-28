@@ -22,8 +22,8 @@ System.out.println(a.equals(c));  // true，equals 比较的是内容
 
 1. 通过字面值创建String对象:String s = "hello";
 2. 通过有参构造传入字符串创建:String s = new String("hello");
-3. 通过char数组创建String对象:String s = new String(char[] {'h','e','l','l','o'},int offset, int count);
-4. 通过字节数组创建String对象:String s = new String(byte[] {104,101,108,108,111},int offset, int length);
+3. 通过char数组创建String对象:String s = new String(char\[] {'h','e','l','l','o'},int offset, int count);
+4. 通过字节数组创建String对象:String s = new String(byte\[] {104,101,108,108,111},int offset, int length);
 5. 通过字符串生成器创建String对象:String s = new String(StringBuilder builder);
 6. 通过字符串缓冲器创建String对象:String s = new String(StringBuffer buffer);
 
@@ -45,7 +45,7 @@ String s5 = new String(new StringBuilder("abc"));   // "abc"
 ### 静态方法
 
 1. static String format(String format, Object... args)：使用指定的格式字符串和参数返回格式化字符串
-2. static String valueOf([boolean b|char[] c|char c|byte b|short s|int i|long l|float f|double d|Object obj])：返回参数的字符串表示形式
+2. static String valueOf(\[boolean b|char\[] c|char c|byte b|short s|int i|long l|float f|double d|Object obj])：返回参数的字符串表示形式
 3. static String join(CharSequence delimiter, CharSequence... elements)：返回由CharSequence元素的副本与指定delimiter的副本连接在一起组成的新字符串
 
 ```java
@@ -103,7 +103,7 @@ System.out.println("abc".equals(x));   // true，equals 比较的是内容
 6. int lastIndexOf(String s)：获取指定字符串在字符串中最后一次出现的索引（从末尾向前搜索）
 7. int lastIndexOf(String s, int fromIndex)：从指定索引开始向前搜索，返回指定字符串最后一次出现的索引
 8. String substring(int beginIndex)：获取指定索引开始到字符串末尾的子字符串
-9. String substring(int beginIndex, int endIndex)：获取 [beginIndex, endIndex) 区间的子字符串（含 beginIndex，不含 endIndex）
+9. String substring(int beginIndex, int endIndex)：获取 \[beginIndex, endIndex) 区间的子字符串（含 beginIndex，不含 endIndex）
 
 ```java
 String s = "hello";
@@ -119,13 +119,11 @@ System.out.println(s.substring(1, 3));  // "el"，左闭右开
 
 ### 修改方法
 
-1. String toLowerCase()：将字符串转换为小写
-2. String toUpperCase()：将字符串转换为大写
-3. String trim()：去除字符串首尾的空白字符（码点小于等于 U+0020 的字符）
-4. String replace(char oldChar, char newChar)：替换字符串中指定的字符
-5. String replace(CharSequence target, CharSequence replacement)：替换字符串中指定的字符序列
-6. String replaceAll(String regex, String replacement)：用正则表达式替换字符串中所有匹配的内容
-7. String replaceFirst(String regex, String replacement)：替换字符串中指定的正则表达式的第一个匹配项
+1. String trim()：去除字符串首尾的空白字符（码点小于等于 U+0020 的字符）
+2. String replace(char oldChar, char newChar)：替换字符串中指定的字符
+3. String replace(CharSequence target, CharSequence replacement)：替换字符串中指定的字符序列
+4. String replaceAll(String regex, String replacement)：用正则表达式替换字符串中所有匹配的内容
+5. String replaceFirst(String regex, String replacement)：替换字符串中指定的正则表达式的第一个匹配项
 
 > 补充：Java 11 新增 strip()、stripLeading()、stripTrailing()，可去除 Unicode 意义上的空白字符，比 trim() 更通用
 
@@ -143,11 +141,13 @@ System.out.println("a1b2c3".replaceFirst("\\d", "*")); // a*b2c3
 
 ### 转换方法
 
-1. String[] split(String regex)：按正则表达式分割字符串，返回一个字符串数组
-2. char[] toCharArray()：将字符串转换为字符数组
-3. byte[] getBytes(Charset charset)：使用给定的 charset 将此 String 编码为字节序列，并将结果存储到新的字节数组中
-4. byte[] getBytes()：使用平台的默认字符集将此 String 编码为字节序列，并将结果存储到新的字节数组中
-5. void getChars(int srcBegin, int srcEnd, char[] dst, int dstBegin)：将此字符串中的字符复制到目标字符数组中
+1. String\[] split(String regex)：按正则表达式分割字符串，返回一个字符串数组
+2. char\[] toCharArray()：将字符串转换为字符数组
+3. byte\[] getBytes(Charset charset)：使用给定的 charset 将此 String 编码为字节序列，并将结果存储到新的字节数组中
+4. byte\[] getBytes()：使用平台的默认字符集将此 String 编码为字节序列，并将结果存储到新的字节数组中
+5. void getChars(int srcBegin, int srcEnd, char\[] dst, int dstBegin)：将此字符串中的字符复制到目标字符数组中
+6. String toLowerCase()：将字符串转换为小写
+7. String toUpperCase()：将字符串转换为大写
 
 ```java
 String[] parts = "a,b,c".split(",");       // ["a", "b", "c"]
@@ -220,8 +220,8 @@ System.out.println(sb.substring(0, 3));        // 截取子串
 
 1. StringBuilder append(boolean b)：将 boolean 参数的字符串表示形式附加到序列中。
 2. StringBuilder append(char c)：将 char 参数的字符串表示形式附加到此序列。
-3. StringBuilder append(char[] str)：将 char 数组参数的字符串表示形式附加到此序列。
-4. StringBuilder append(char[] str, int offset, int len)：将 char 数组参数的子数组的字符串表示形式附加到此序列。
+3. StringBuilder append(char\[] str)：将 char 数组参数的字符串表示形式附加到此序列。
+4. StringBuilder append(char\[] str, int offset, int len)：将 char 数组参数的子数组的字符串表示形式附加到此序列。
 5. StringBuilder append(double d)：将 double 参数的字符串表示形式附加到此序列。
 6. StringBuilder append(float f)：将 float 参数的字符串表示附加到此序列。
 7. StringBuilder append(int i)：将 int 参数的字符串表示形式附加到此序列。
@@ -259,8 +259,8 @@ System.out.println(sb);   // Hello,World
 
 1. StringBuilder insert(int offset, boolean b)：将 boolean 参数的字符串表示形式插入此序列。
 2. StringBuilder insert(int offset, char c) 将 char 参数的字符串表示形式插入此序列。
-3. StringBuilder insert(int offset, char[] str)：将 char 数组参数的字符串表示形式插入到此序列中。
-4. StringBuilder insert(int index, char[] str, int offset, int len)：将 str 数组参数的子数组的字符串表示形式插入到此序列中。
+3. StringBuilder insert(int offset, char\[] str)：将 char 数组参数的字符串表示形式插入到此序列中。
+4. StringBuilder insert(int index, char\[] str, int offset, int len)：将 str 数组参数的子数组的字符串表示形式插入到此序列中。
 5. StringBuilder insert(int offset, double d)：将 double 参数的字符串表示形式插入此序列。
 6. StringBuilder insert(int offset, float f)：将 float 参数的字符串表示形式插入此序列。
 7. StringBuilder insert(int offset, int i)：将第二个 int 参数的字符串表示形式插入此序列。
@@ -309,7 +309,8 @@ System.out.println(sb); // 156789
 5. int indexOf(String str, int fromIndex)：从指定索引开始，返回第一次出现的指定子字符串在此字符串中的索引
 6. int lastIndexOf(String str)：返回最后一次出现的指定子字符串在此字符串中的索引。
 7. int lastIndexOf(String str, int fromIndex)：返回最后一次出现的指定子字符串在此字符串中的索引，从指定索引开始向后搜索。
-8. int length()：返回长度（字符数）
+8. String toString()：返回表示此序列中数据的字符串
+9. int length()：返回长度（字符数）
 
 ```java
 StringBuilder sb = new StringBuilder("hello");
@@ -331,7 +332,6 @@ System.out.println(sb.length());            // 5
 4. void setLength(int newLength)：设置字符序列的长度
 5. String substring(int start)：返回一个新的 String，其中包含当前包含在此字符序列中的字符子序列。
 6. String substring(int start, int end)：返回一个新的 String，其中包含当前包含在此序列中的字符子序列
-7. String toString()：返回表示此序列中数据的字符串
 
 ```java
 StringBuilder sb = new StringBuilder("hello");
