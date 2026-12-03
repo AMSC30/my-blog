@@ -1,1 +1,1 @@
-export default ['mapper', 'dynamic-sql', 'config', 'mybatis-mapper']
+export default ['intro', 'mapper', 'mybatis-mapper', 'dynamic-sql', 'cache', 'config']
