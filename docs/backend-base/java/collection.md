@@ -47,7 +47,7 @@ int size(): 查询集合中元素的数量
 Object[] toArray(): 将集合中的元素转换为数组形式
 ```
 
-使用示例：
+**使用场景**：当方法需要接收任意单列集合（List、Set 等）时，参数类型可用 Collection 接收；集合支持 for-each、Iterator、forEach 等多种遍历方式
 
 ```java
 import java.util.ArrayList;
@@ -63,6 +63,35 @@ public class CollectionDemo {
         c.remove("a");                         // 删
         System.out.println(c.isEmpty());       // false
         Object[] arr = c.toArray();            // 转换为数组
+    }
+}
+```
+
+```java
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+
+public class CollectionIterateDemo {
+    public static void main(String[] args) {
+        Collection<String> c = new ArrayList<>(List.of("a", "b", "c"));
+
+        // 1. for-each，最常用
+        for (String s : c) {
+            System.out.println(s);
+        }
+
+        // 2. Iterator：遍历过程中删除元素必须用迭代器的 remove()
+        Iterator<String> it = c.iterator();
+        while (it.hasNext()) {
+            if ("b".equals(it.next())) {
+                it.remove();   // 安全删除，避免 ConcurrentModificationException
+            }
+        }
+
+        // 3. forEach + Lambda
+        c.forEach(System.out::println);
     }
 }
 ```
@@ -101,7 +130,7 @@ int indexOf(Object o)：返回此list中指定元素第一次出现的索引，�
 int lastIndexOf(Object o)：返回此list中指定元素最后一次出现的索引，如果此list不包含该元素，则返回 -1
 ```
 
-使用示例：
+**使用场景**：需要元素有序、可通过索引访问、允许重复时使用，如按顺序保存一批数据、按下标查询或修改
 
 ```java
 import java.util.ArrayList;
@@ -145,7 +174,7 @@ boolean add(E e)：如果指定的元素不存在，则将其添加到此集合�
 boolean addAll(Collection<? extends E> c)：将指定集合中的所有元素添加到此集合（如果它们不存在）（可选操作）
 ```
 
-使用示例：
+**使用场景**：需要去重（元素不可重复）时使用，如统计不重复的元素、对列表去重后再处理
 
 ```java
 import java.util.HashSet;
@@ -160,6 +189,22 @@ public class SetDemo {
         System.out.println(set.contains("a")); // true
 
         Set<String> unmodifiable = Set.of("x", "y");  // 不可修改集合
+    }
+}
+```
+
+```java
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class SetScenarioDemo {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of("a", "b", "a", "c", "b"));
+        Set<String> set = new HashSet<>(list);   // 利用 Set 的不可重复特性去重
+        System.out.println(set);        // [a, b, c]（顺序不保证）
+        System.out.println(set.size()); // 3
     }
 }
 ```
@@ -221,7 +266,7 @@ void forEach(Consumer<? super E> action)：对 Iterable 的每个元素执行给
 List<E> subList(int fromIndex, int toIndex)：返回此list中指定的 fromIndex（含）和 toIndex（不含）之间的部分的视图
 ```
 
-使用示例：
+**使用场景**：查询（随机访问）多、增删少时使用。底层是数组，按下标访问效率高（O(1)）；但中间插入/删除需要移动元素（O(n)），若频繁在中间增删应改用 LinkedList
 
 ```java
 import java.util.ArrayList;
@@ -295,7 +340,7 @@ E peekLast()：检索但不删除此list的最后一个元素，如果此list为
 
 ```
 
-使用示例：
+**使用场景**：频繁在头部/尾部增删元素，或需要把集合当作队列（FIFO）、栈（LIFO）使用时
 
 ```java
 import java.util.LinkedList;
@@ -315,6 +360,27 @@ public class LinkedListDemo {
         list.removeFirst();   // 删除头部
         list.pollLast();      // 检索并删除尾部
         System.out.println(list);  // [a, b]
+    }
+}
+```
+
+```java
+import java.util.Deque;
+import java.util.LinkedList;
+
+public class LinkedListScenarioDemo {
+    public static void main(String[] args) {
+        // 当作队列：先进先出（FIFO）
+        Deque<String> queue = new LinkedList<>();
+        queue.offerLast("a");
+        queue.offerLast("b");
+        System.out.println(queue.pollFirst());  // a
+
+        // 当作栈：后进先出（LIFO）
+        Deque<String> stack = new LinkedList<>();
+        stack.push("a");
+        stack.push("b");
+        System.out.println(stack.pop());        // b
     }
 }
 ```
@@ -353,7 +419,7 @@ int size()：返回此集合中的元素数（其基数）
 Object[] toArray()：返回包含此集合中所有元素的数组
 ```
 
-使用示例：
+**使用场景**：只需去重、或需要快速判断某元素是否存在（平均 O(1)），且不关心元素顺序时
 
 ```java
 import java.util.HashSet;
@@ -406,7 +472,7 @@ int size()：返回此集合中的元素数（其基数）
 Object[] toArray()：返回包含此集合中所有元素的数组
 ```
 
-使用示例：
+**使用场景**：既要去重、又要保留元素的插入顺序时（HashSet 不保证顺序，TreeSet 会按大小排序）
 
 ```java
 import java.util.LinkedHashSet;
@@ -468,7 +534,7 @@ SortedSet<E> tailSet(E fromElement) 返回此集合中元素大于或等于 from
 NavigableSet<E> tailSet(E fromElement, boolean inclusive) 返回此集合的部分视图，其元素大于（或等于，如果 inclusive 为真） fromElement
 ```
 
-使用示例：
+**使用场景**：需要元素自动排序、或按范围查询（有序集合）时，如排行榜、按分数区间筛选
 
 ```java
 import java.util.Comparator;
@@ -493,6 +559,26 @@ public class TreeSetDemo {
         TreeSet<Integer> desc = new TreeSet<>(Comparator.reverseOrder());
         desc.addAll(set);
         System.out.println(desc);         // [3, 2, 1]
+    }
+}
+```
+
+```java
+import java.util.TreeSet;
+
+public class TreeSetScenarioDemo {
+    public static void main(String[] args) {
+        TreeSet<Integer> set = new TreeSet<>();
+        set.add(10);
+        set.add(20);
+        set.add(30);
+        set.add(40);
+
+        System.out.println(set.headSet(30));     // [10, 20]，严格小于 30
+        System.out.println(set.tailSet(30));     // [30, 40]，大于等于 30
+        System.out.println(set.subSet(15, 35));  // [20, 30]，[15, 35)
+        System.out.println(set.first());         // 10
+        System.out.println(set.higher(20));      // 30
     }
 }
 ```
@@ -544,7 +630,7 @@ int size()：返回此map中键值映射的数量
 default void forEach(BiConsumer<? super K,? super V> action)：对此map中的每个条目执行给定的操作，直到处理完所有条目或操作引发异常
 ```
 
-使用示例：
+**使用场景**：需要按键快速查找对应的值（键值对映射）时；Map 支持 entrySet、keySet、values 等多种遍历方式
 
 ```java
 import java.util.HashMap;
@@ -572,6 +658,38 @@ public class MapDemo {
 }
 ```
 
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class MapIterateDemo {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        map.put("a", 1);
+        map.put("b", 2);
+        map.put("c", 3);
+
+        // 1. entrySet 遍历（推荐，一次取出键和值）
+        for (Map.Entry<String, Integer> e : map.entrySet()) {
+            System.out.println(e.getKey() + "=" + e.getValue());
+        }
+
+        // 2. keySet 遍历（再用 get 取值）
+        for (String key : map.keySet()) {
+            System.out.println(key + "=" + map.get(key));
+        }
+
+        // 3. values 只遍历所有值
+        for (Integer v : map.values()) {
+            System.out.println(v);
+        }
+
+        // 4. forEach + Lambda
+        map.forEach((k, v) -> System.out.println(k + "=" + v));
+    }
+}
+```
+
 ## HashMap
 
 具有key唯一，无序无索引，线程不安全，可以存null键null值的特点，底层结构是hash表
@@ -589,7 +707,7 @@ HashMap(Map<? extends K,? extends V> m)：构造一个新的 HashMap，其映射
 
 与Map接口实例方法一致
 
-使用示例：
+**使用场景**：需要键值映射、且不关心顺序时的首选实现，如缓存、计数统计、按 key 快速查找
 
 ```java
 import java.util.HashMap;
@@ -608,13 +726,29 @@ public class HashMapDemo {
 }
 ```
 
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class HashMapScenarioDemo {
+    public static void main(String[] args) {
+        // 统计每个单词出现的次数
+        Map<String, Integer> count = new HashMap<>();
+        for (String word : new String[]{"a", "b", "a", "c", "a"}) {
+            count.put(word, count.getOrDefault(word, 0) + 1);
+        }
+        System.out.println(count);  // {a=3, b=1, c=1}
+    }
+}
+```
+
 ## LinkedHashMap
 
 继承自HashMap，有序无索引（保持插入顺序，或按访问顺序），线程不安全，可以存null键null值，底层结构是hash表+双向链表
 
 常用方法同HashMap
 
-使用示例：
+**使用场景**：需要 Map 保持插入顺序（或访问顺序）时，例如记录配置项的先后顺序；配合 accessOrder=true 与重写 removeEldestEntry 还能实现简单的 LRU 缓存
 
 ```java
 import java.util.LinkedHashMap;
@@ -646,7 +780,7 @@ key唯一，value可重复，无序无索引，线程安全，不可以存null�
 
 > 注意：Hashtable 的每个方法都加了 synchronized（线程安全），因此性能低于 HashMap；新代码中通常用 HashMap 或 ConcurrentHashMap 代替
 
-使用示例：
+**使用场景**：早期 JDK 提供的线程安全 Map，现已基本被 ConcurrentHashMap 取代，通常只在维护遗留代码时遇到
 
 ```java
 import java.util.Hashtable;
@@ -695,7 +829,7 @@ String getProperty(String key): 获取指定key对应的value
 String getProperty(String key, String defaultValue): 获取指定key对应的value，如果key不存在，返回默认值
 ```
 
-使用示例：
+**使用场景**：读取或保存 .properties 配置文件（键和值都是字符串），常用于加载数据库连接、框架等配置信息
 
 ```java
 import java.io.FileInputStream;
@@ -719,7 +853,7 @@ public class PropertiesDemo {
 
 key唯一，可对key进行排序，value可重复，无索引，线程不安全，不可以存null键（可以存null值），底层结构是红黑树
 
-使用示例：
+**使用场景**：需要按键排序、或按范围查询键值对时，如按时间/编号区间检索数据
 
 ```java
 import java.util.Map;
@@ -736,6 +870,26 @@ public class TreeMapDemo {
         System.out.println(map.firstKey());  // a
         System.out.println(map.lastKey());   // c
         // map.put(null, 1);       // 抛 NullPointerException，不允许 null 键
+    }
+}
+```
+
+```java
+import java.util.TreeMap;
+
+public class TreeMapScenarioDemo {
+    public static void main(String[] args) {
+        TreeMap<Integer, String> map = new TreeMap<>();
+        map.put(1, "a");
+        map.put(2, "b");
+        map.put(3, "c");
+        map.put(4, "d");
+
+        System.out.println(map.firstKey());    // 1
+        System.out.println(map.lastKey());     // 4
+        System.out.println(map.headMap(3));    // {1=a, 2=b}，严格小于 3
+        System.out.println(map.tailMap(3));    // {3=c, 4=d}，大于等于 3
+        System.out.println(map.subMap(2, 4));  // {2=b, 3=c}，[2, 4)
     }
 }
 ```
